@@ -1,0 +1,18 @@
+{
+  "title": "June 2025 shutdown study · June 28 sample",
+  "citation": "https://github.com/UPB-SysSec/InsightsIntoAnIranianInternetShutdownPcaps/tree/fdc44a8e2172e7bf1c311dad7740bcbea8a4c5cf",
+  "observed_at": "2025-06-28",
+  "vantage": "Paderborn study capture with measurement addresses replaced",
+  "scope": "REA checked the first 4,500 input frames in the published June 28 file and returned all 532 matching DNS, TLS handshake or HTTP response frames.",
+  "observations": [
+    "The selected frames include 432 DNS query flags and 100 TLS ClientHello fields.",
+    "No DNS reply flag, server handshake field or HTTP response code appeared in this selected window."
+  ],
+  "limitations": "The June 17 and June 28 prefixes cover different samples. Missing fields in this interval leave the result inconclusive for the wider network and give no evidence about which device made a decision.",
+  "schema": "filtering-evidence/v1",
+  "id": "june2025-after",
+  "origin": "public",
+  "usage": "Publicly released academic measurement. Local analysis and citation. Raw recordings are kept out of the application and any shared deliverable.",
+  "capture_sha256": "8bc68965946ea16adb10ef249d5e99bd3cab380c4e81793059016c177c07dfb6",
+  "rea_evidence_id": "ev_a2d8da8ab9fdfaad32523f82d7f164b3ad16e13bd470a8874fcfc1de03dde0a6"
+}

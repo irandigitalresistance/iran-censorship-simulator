@@ -1,0 +1,18 @@
+{
+  "title": "Encrypted connection study · Iran sample",
+  "citation": "https://github.com/UPB-SysSec/EchCensorshipResults/tree/42f025783fb2900acd99b7e6dad0b531bca8d583",
+  "observed_at": "FOCI 2025 study dataset",
+  "vantage": "Public Iran experiment with measurement addresses replaced",
+  "scope": "REA returned nine frames matching the selected DNS, TLS handshake and HTTP response fields within its bounded read.",
+  "observations": [
+    "The selected fields show four DNS query flags, two DNS reply flags and two TLS ClientHello records.",
+    "One selected packet had HTTP status 403. DNS outcomes, handshake observations and HTTP results can be reported separately."
+  ],
+  "limitations": "The small sample establishes visible stages at the recorded point. The analysis does not establish encrypted page contents, the implementing software or the cause of a missing reply.",
+  "schema": "filtering-evidence/v1",
+  "id": "iran-encrypted-dns",
+  "origin": "public",
+  "usage": "Publicly released academic measurement. Local analysis and citation. Raw recordings are kept out of the application and any shared deliverable.",
+  "capture_sha256": "9f8d48a6a418410201041bb45d251daba099475e5d4dca7a0ded2a51611b4668",
+  "rea_evidence_id": "ev_90dcf696cf55e1b5581c362eccdfe8e9762ec7dc1149e02b3fab971e7f215f8d"
+}

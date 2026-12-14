@@ -1,0 +1,19 @@
+{
+  "title": "June 2025 shutdown study · June 17 sample",
+  "citation": "https://github.com/UPB-SysSec/InsightsIntoAnIranianInternetShutdownPcaps/tree/fdc44a8e2172e7bf1c311dad7740bcbea8a4c5cf",
+  "observed_at": "2025-06-17",
+  "vantage": "Paderborn study capture with measurement addresses replaced",
+  "scope": "REA checked the first 4,500 input frames in the published June 17 file, with all 1,256 matching DNS, TLS handshake or HTTP response frames returned.",
+  "observations": [
+    "The selected frames include 1,031 DNS query flags and 42 reply flags. The 42 decoded reply codes were NOERROR.",
+    "REA decoded 161 TLS ClientHello fields and 22 HTTP status fields. The HTTP field values included 19 instances of 403 and three of 301.",
+    "The lab separately reproduces DNS outcome differences, a visible TLS handshake attempt and an HTTP rejection."
+  ],
+  "limitations": "These are field counts in one capture prefix. Retries may recur and queries and replies were not paired. A 403 or a missing reply alone cannot identify a cause or establish a nationwide filtering rule.",
+  "schema": "filtering-evidence/v1",
+  "id": "june2025-before",
+  "origin": "public",
+  "usage": "Publicly released academic measurement. Local analysis and citation. Raw recordings are kept out of the application and any shared deliverable.",
+  "capture_sha256": "b0ec829e76d5c5f166a9addc8435f05a16fb7320a505fbace55a484ab7aa0882",
+  "rea_evidence_id": "ev_14b170db3e2984d9261017b017e7a89f72dcb64979539d2d5b70e81c0412ef7a"
+}

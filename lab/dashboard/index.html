@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Filtering Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/research.css">
+  <script defer src="/guide.js"></script>
+  <script defer src="/experiments.js"></script>
+  <script defer src="/feedback.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="brandbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div><strong>Filtering Lab</strong><small>Iran internet research</small></div>
+    </div>
+    <nav aria-label="Workspace">
+      <button data-page="live" aria-current="page">Live network</button>
+      <button data-page="methods">Methods</button>
+      <button data-page="history">History</button>
+      <button data-page="runs">Saved experiments</button>
+      <button data-page="evidence">Research evidence</button>
+      <button data-page="feedback" id="show-feedback-review" hidden>Volunteer feedback</button>
+    </nav>
+    <div class="online"><span class="dot"></span><span id="online">Connecting</span></div>
+  </header>
+  <main>
+    <section id="page-live" class="workspace">
+      <header class="hero">
+        <div><h1>Network overview</h1><p>Compare domestic and simulated international access across providers and regions.</p></div>
+        <div class="run-id"><small>EXPERIMENT</small><strong id="run-id">Ready to start</strong></div>
+      </header>
+      <div class="metrics" aria-label="Experiment statistics">
+        <div class="metric"><small>Client nodes</small><strong id="metric-clients">9</strong><span>3 providers × 3 regions</span></div>
+        <div class="metric"><small>Packets at gateway</small><strong id="metric-packets">—</strong><span id="metric-forwarded">Gateway capture observations</span></div>
+        <div class="metric"><small>Filter decisions</small><strong id="metric-decisions">—</strong><span id="metric-method">Logged blocks in this run</span></div>
+        <div class="metric"><small>Recording storage</small><strong id="metric-storage">—</strong><span id="metric-free">Across saved experiments</span></div>
+      </div>
+      <section class="panel control">
+        <div class="panel-head"><div><h2>Control plane</h2><p id="control-note">Choose a scenario to establish a baseline, apply the change, and capture recovery.</p></div><span class="pill" id="phase">Idle</span></div>
+        <form id="experiment" class="experiment">
+          <label>Scenario<select id="scenario" required></select></label>
+          <label>Affected clients<select id="scope" required></select></label>
+          <label>Seconds per phase<input type="number" min="3" max="600" value="30" id="seconds" required></label>
+          <label class="switch"><input type="checkbox" id="automatic" checked> Auto advance</label>
+          <button type="submit" class="primary" id="start">Start recording</button>
+        </form>
+        <div class="control-extras" id="control-extras">
+          <button type="button" id="show-builder" aria-expanded="false" aria-controls="builder">Build an experiment</button>
+          <button type="button" id="generate-feedback" aria-describedby="feedback-help" disabled>Generate feedback</button>
+          <button type="button" id="find-methods" class="table-link">Explore methods</button>
+          <small id="experiment-estimate" hidden></small>
+        </div>
+        <span id="feedback-help" class="sr-only">Run a short probe recording and prepare a ZIP for manual sharing.</span>
+        <div class="run-actions" id="run-actions" hidden>
+          <span id="acknowledgements">Waiting for nodes</span>
+          <button type="button" id="apply" data-action="apply">Apply change</button>
+          <button type="button" id="restore" data-action="restore">Restore baseline</button>
+          <button type="button" id="revise" hidden>Change methods</button>
+          <button type="button" id="stop" data-action="stop">End recording</button>
+        </div>
+        <ol class="run-sequence" id="run-sequence" aria-label="Experiment steps" hidden></ol>
+        <div class="feedback-recording" id="feedback-recording" hidden>
+          <div><h3>Feedback recording</h3><p id="feedback-recording-status" role="status"></p></div>
+          <a id="feedback-download" class="table-link" download hidden>Download feedback ZIP</a>
+        </div>
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <section class="panel builder" id="builder" aria-labelledby="builder-title" hidden>
+        <header class="panel-head">
+          <div><h2 id="builder-title" tabindex="-1">Build an experiment</h2><p>Each step applies its own settings. The controller adds a healthy baseline and a recovery phase.</p></div>
+          <button type="button" id="close-builder">Close</button>
+        </header>
+        <form id="builder-form">
+          <div class="builder-fields">
+            <label>Preset<select id="builder-preset"></select></label>
+            <label>Recording name<input id="builder-name" type="text" maxlength="90" required value="Combined experiment"></label>
+            <label>Persistent download<select id="builder-transfer" aria-label="Persistent download"></select></label>
+            <label>Baseline and recovery, seconds<input id="builder-seconds" type="number" min="3" max="600" value="8" required></label>
+            <label class="switch"><input id="builder-auto" type="checkbox" checked> Auto advance</label>
+          </div>
+          <p id="builder-reference" class="builder-reference" hidden></p>
+          <div id="builder-steps"></div>
+          <div class="builder-actions">
+            <small id="builder-estimate" hidden></small>
+            <button type="button" id="builder-add-step">Add a step</button>
+            <button type="submit" class="primary" id="builder-start">Start combined recording</button>
+          </div>
+        </form>
+      </section>
+      <div class="overview">
+        <section class="panel">
+          <div class="panel-head"><div><h2>Client reachability</h2><p>Latest new requests. Select a client to inspect its traffic.</p></div>
+            <div class="matrix-filters">
+              <label class="small-control"><span class="sr-only">Compare site</span><select id="matrix-site"></select></label>
+              <label class="small-control"><span class="sr-only">Compare protocol</span><select id="matrix-protocol"><option>HTTP</option><option>HTTPS</option></select></label>
+              <label class="small-control"><span class="sr-only">Compare step or phase</span><select id="matrix-phase"><option value="">Latest</option><option value="baseline">Baseline</option><option value="experiment">Experiment</option><option value="recovery">Recovery</option></select></label>
+            </div>
+          </div>
+          <div class="matrix-scroll" id="matrix"></div>
+          <div class="legend"><span><i class="dot ok"></i>Reachable</span><span><i class="dot blocked"></i>Restricted</span><span><i class="dot failed"></i>Unavailable</span><span><i class="dot"></i>Awaiting traffic</span></div>
+        </section>
+        <section class="panel path-panel">
+          <div class="panel-head"><div><h2>Route and inspection</h2><p id="route-client">Select a client to inspect a request.</p></div></div>
+          <ol class="routes" aria-label="Selected client route">
+            <li><span class="route-marker"></span><div><strong id="path-client">North client</strong><small id="path-router">Through Router A</small></div></li>
+            <li><span class="route-marker"></span><div><strong>Domestic resolver</strong><small id="path-dns">Looks up the selected site</small></div><span class="route-status" id="path-dns-state">—</span></li>
+            <li id="gateway-path-row"><span class="route-marker"></span><div><strong>Inspection gateway</strong><small>Simulated international route</small></div><span class="route-status" id="path-gateway-state">—</span></li>
+            <li><span class="route-marker"></span><div><strong id="path-target">Selected destination</strong><small id="path-outside">Choose a test site and protocol</small></div><span class="route-status" id="path-result">—</span></li>
+          </ol>
+          <div class="route-footer" id="path-trace" hidden></div>
+          <div id="changes" class="last-change">Waiting for an experiment.</div>
+        </section>
+      </div>
+      <section class="panel step-evidence" id="step-evidence" aria-labelledby="step-evidence-title" hidden>
+        <div class="panel-head"><div><h2 id="step-evidence-title">Settings and observed effects</h2><p id="step-evidence-note"></p></div></div>
+        <div id="step-evidence-content"></div>
+      </section>
+      <section class="panel traffic">
+        <div class="panel-head"><div><h2>Traffic and decisions</h2><p id="traffic-note">Choose a request to follow DNS, connection setup, and observed packets.</p></div></div>
+        <div class="filters">
+          <label>Client<select id="filter-client"></select></label>
+          <label>Protocol<select id="filter-protocol"></select></label>
+          <label>Event<select id="filter-kind">
+            <option value="visible">Recent events</option><option value="probe">Client requests</option>
+            <option value="decision">Filter decisions</option><option value="packet">Packet observations</option>
+            <option value="transfer">Persistent transfers</option><option value="traffic">Traffic shaping</option>
+            <option value="change">Control changes</option><option value="ack">Node acknowledgements</option>
+            <option value="route">Routing changes</option>
+            <option value="condition">Applied conditions</option>
+            <option value="capture">Recorder health</option>
+          </select></label>
+          <label>Location<select id="filter-site"></select></label>
+        </div>
+        <div id="traffic" class="table-scroll"></div>
+      </section>
+    </section>
+    <section id="page-methods" class="workspace" hidden>
+      <header class="research-hero">
+        <div><p class="section-label">Field guide</p><h1>Where a connection can fail</h1><p>Follow traffic from the provider to the website. Explore observed restrictions in Iran, the evidence behind them, and the lab experiments that reproduce their effects.</p></div>
+        <div class="hero-meta" id="catalog-date"></div>
+      </header>
+      <div class="catalog-counts" id="catalog-counts" aria-label="Catalog totals"></div>
+      <p id="catalog-confidence" class="catalog-confidence" aria-live="polite"></p>
+      <section class="panel catalog" aria-label="Methods catalog">
+        <header class="panel-head research-filters">
+          <label>Find a method<input id="method-query" type="search" placeholder="DNS, routing, timeout…"></label>
+          <label>Family<select id="method-family"></select></label>
+          <label>Evidence<select id="method-confidence"><option value="">All levels</option><option value="observed">Measured</option><option value="inferred">Inferred</option><option value="hypothesis">Hypothesis</option></select></label>
+          <label>Source year<select id="method-year"></select></label>
+          <label>Source provider<select id="method-provider"></select></label>
+        </header>
+        <div class="catalog-layout">
+          <div class="mobile-research-navigation"><label>Method to explain<select id="method-picker" aria-label="Method to explain"></select></label></div>
+          <aside class="catalog-tree" id="method-tree" aria-label="Methods by family"></aside>
+          <article class="catalog-detail" id="method-detail" aria-live="polite"></article>
+        </div>
+      </section>
+    </section>
+    <section id="page-history" class="workspace" hidden>
+      <header class="research-hero">
+        <div><p class="section-label">Dated observations</p><h1>History and playback</h1><p>Compare reports from different periods and providers, then study one condition or follow changes in a recorded lab run.</p></div>
+      </header>
+      <section class="panel timeline-panel" aria-label="Filter historical observations">
+        <header class="panel-head research-filters">
+          <label>Period<select id="history-year"></select></label>
+          <label>Provider<select id="history-provider"></select></label>
+          <label>Compare with<select id="history-compare"></select></label>
+        </header>
+        <div id="history-comparison" class="timeline-comparison" hidden></div>
+      </section>
+      <div class="history-layout">
+        <div class="panel mobile-research-navigation"><label>Historical event<select id="history-picker" aria-label="Historical event"></select></label></div>
+        <section id="history-timeline" class="panel timeline" aria-label="Historical timeline"></section>
+        <article id="history-detail" class="panel history-detail" aria-live="polite"></article>
+      </div>
+    </section>
+    <section id="page-runs" class="workspace" hidden>
+      <header class="hero"><div><h1>Saved experiments</h1><p>Review outcomes or export the original captures with their run settings and event history.</p></div></header>
+      <p id="saved-notice" role="status" hidden></p>
+      <div class="panel"><div id="saved" class="table-scroll"></div></div>
+      <section class="panel compare"><div class="panel-head"><div><h2>Compare runs</h2><p>See how request and filter counts differ across two recorded experiments.</p></div></div>
+        <div class="filters"><label>First run<select id="compare-a"></select></label><label>Second run<select id="compare-b"></select></label>
+        <button type="button" id="compare">Compare</button></div><div id="comparison" class="table-scroll"></div>
+      </section>
+    </section>
+    <section id="page-evidence" class="workspace" hidden>
+      <header class="hero"><div><h1>Research evidence</h1><p>Offline observations used to compare the simulated network with published measurements.</p></div></header>
+      <div id="reference-list" class="reference-list"></div>
+      <div id="reference-pages" class="guide-meta" hidden>
+        <button type="button" id="reference-next">Load more evidence</button>
+        <span id="reference-count"></span>
+      </div>
+    </section>
+    <section id="page-feedback" class="workspace" hidden>
+      <header class="research-hero">
+        <div><p class="section-label">Reports from volunteers</p><h1>Volunteer feedback</h1><p>Import a report ZIP, review the comparison, and decide whether a tested change should be used in future runs.</p></div>
+      </header>
+      <section class="panel report-import" aria-labelledby="feedback-import-title">
+        <div>
+          <h2 id="feedback-import-title">Import a report</h2>
+          <p>The lab refreshes the comparison after validation and can queue a separate local trial when there is enough evidence. Detailed reports expire 30 days after their first successful import.</p>
+        </div>
+        <form id="feedback-import-form">
+          <label>Volunteer report ZIP<input type="file" id="feedback-zip" accept=".zip,application/zip" required></label>
+          <button type="submit" class="primary" id="feedback-import">Import ZIP</button>
+        </form>
+      </section>
+      <p id="feedback-notice" class="notice" role="status" hidden></p>
+      <section class="panel feedback-panel" aria-labelledby="review-heading"><header class="panel-head"><div><h2 id="review-heading">Tests and decisions</h2><p>Adoption requires owner approval of the settings that were tested.</p></div></header><div id="feedback-jobs"></div></section>
+      <section class="panel feedback-panel" aria-labelledby="report-heading"><header class="panel-head"><div><h2 id="report-heading">Imported observations</h2><p>Network verification and individual test outcomes are recorded separately.</p></div></header><div id="feedback-reports"></div></section>
+      <section class="panel feedback-panel" aria-labelledby="version-heading"><header class="panel-head"><div><h2 id="version-heading">Approved revisions</h2><p>Restoring a version applies to future runs. Saved recordings retain their own settings.</p></div></header><div id="feedback-presets"></div></section>
+    </section>
+  </main>
+  <dialog id="trace">
+    <header><div><small>TRAFFIC EVIDENCE</small><h2 id="trace-title">Request trace</h2></div><button id="close-trace" aria-label="Close trace">Close</button></header>
+    <div id="trace-meta"></div>
+    <div id="trace-events"></div>
+  </dialog>
+  <dialog id="remove-dialog">
+    <header><h2>Remove saved experiment?</h2><button type="button" data-close-remove>Close</button></header>
+    <p>This removes the saved recording and event history from the lab. Export the experiment first if you need a copy.</p>
+    <div class="dialog-actions"><button type="button" data-close-remove>Keep experiment</button>
+      <button type="button" id="confirm-remove" class="danger">Remove experiment</button></div>
+  </dialog>
+</body>
+</html>

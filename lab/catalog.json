@@ -1,0 +1,2137 @@
+{
+  "reviewed_at": "2026-12-14",
+  "summary": "This guide follows a request from the first name lookup to a running download. Dated studies describe particular networks and periods in Iran. The fictional lab lets you test possible explanations. Counts describe this review, including clearly marked hypotheses.",
+  "families": [
+    {
+      "id": "dns",
+      "title": "Name lookups",
+      "description": "The Domain Name System (DNS) translates a site name into an address. A lookup can fail, supply the wrong answer or send the reader to a notice."
+    },
+    {
+      "id": "secure-dns",
+      "title": "Encrypted name lookups",
+      "description": "Encrypted DNS uses a secure connection to a resolver. The connection to that service can fail before it answers a single question."
+    },
+    {
+      "id": "connect",
+      "title": "Addresses and connections",
+      "description": "An address tells the client where to go. A connection can fail for an entire address, one service or one kind of network path."
+    },
+    {
+      "id": "http",
+      "title": "Web requests",
+      "description": "Plain HTTP exposes the site name and page path. A denial page, a redirect and a refusal by the site itself can look similar."
+    },
+    {
+      "id": "tls",
+      "title": "Secure connections",
+      "description": "TLS establishes a private connection and checks the identity of the server. Setup can fail before a page request is sent."
+    },
+    {
+      "id": "protocols",
+      "title": "Traffic types",
+      "description": "Some services use different ways to exchange data. Compare a working web page with a service that uses another transport."
+    },
+    {
+      "id": "access",
+      "title": "Access to whole networks",
+      "description": "Compare a domestic site and two outside sites. Changes in reachability can affect a single connection, a region or many networks at once."
+    },
+    {
+      "id": "performance",
+      "title": "Speed and reliability",
+      "description": "A request can succeed while a transfer slows or stalls. Rate, delay and loss are separate measurements."
+    }
+  ],
+  "methods": [
+    {
+      "id": "dns-wrong",
+      "family": "dns",
+      "title": "A different address comes back",
+      "description": "A name lookup returns an address that does not belong to the expected site. A client may stop before it makes a connection.",
+      "normal": "The resolver returns the address of the chosen test site.",
+      "affected": "The resolver answers with the other test site’s address. The client spots the mismatch and stops.",
+      "signal": "Compare the answer with the known destination. The DNS reply can say “no error” even when the address is wrong.",
+      "limits": "Real sites can legitimately use many addresses. The lab has one known answer per name. Its own resolver supplies the replacement.",
+      "confidence": "observed",
+      "stage": "DNS",
+      "behaviors": [
+        "unexpected-address"
+      ],
+      "sources": [
+        "irblock25",
+        "irblock26",
+        "web24"
+      ],
+      "demo": {
+        "id": "dns-wrong"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns-redirect",
+      "family": "dns",
+      "title": "A name leads to a notice",
+      "description": "A changed DNS answer can point to a server that explains a restriction. The first change happens before the user requests a page.",
+      "normal": "The name points to the selected site and HTTP loads its page.",
+      "affected": "The name points to the domestic notice server. The HTTP client reads the notice there.",
+      "signal": "The address changes before any web response. Compare that sequence with an HTTP redirect from the expected address.",
+      "limits": "A secure website also checks the server’s identity. The lab does not treat a substituted address as a valid secure site.",
+      "confidence": "observed",
+      "stage": "DNS",
+      "behaviors": [
+        "unexpected-address",
+        "notice"
+      ],
+      "sources": [
+        "ooni17",
+        "web24",
+        "ech25"
+      ],
+      "demo": {
+        "id": "dns-redirect"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns-silence",
+      "family": "dns",
+      "title": "No DNS answer arrives",
+      "description": "A client can run out of time waiting for the resolver. One possible cause is a withheld response.",
+      "normal": "The client asks about a fresh name and receives an answer.",
+      "affected": "The lab resolver logs the question and sends no reply. New requests wait until the deadline.",
+      "signal": "Check for an attempted lookup, a timed wait and the resolver’s decision. Later web stages were never reached.",
+      "limits": "The 28 June excerpt has no reply flags in its limited window. It cannot distinguish suppression, loss, a failed resolver or a late reply.",
+      "confidence": "hypothesis",
+      "stage": "DNS",
+      "behaviors": [
+        "resolver-timeout"
+      ],
+      "sources": [
+        "june2025-after",
+        "june25",
+        "methods"
+      ],
+      "demo": {
+        "id": "dns-silence"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns",
+      "family": "dns",
+      "title": "A valid name is reported missing",
+      "description": "The resolver says that the requested name does not exist. The technical term is NXDOMAIN.",
+      "normal": "The same test service resolves before and after the change.",
+      "affected": "The lab resolver gives a negative answer for an existing test name. An established transfer can keep going.",
+      "signal": "The DNS reply carries a name error. A fresh request ends before any connection attempt.",
+      "limits": "Legitimate missing names produce the same reply. The reviewed Iranian samples do not establish deliberate use of this specific error.",
+      "confidence": "hypothesis",
+      "stage": "DNS",
+      "behaviors": [
+        "name-missing"
+      ],
+      "sources": [
+        "dns-standard",
+        "methods"
+      ],
+      "demo": {
+        "id": "dns"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns-refused",
+      "family": "dns",
+      "title": "The resolver declines a question",
+      "description": "A resolver can explicitly decline to answer. This response is called REFUSED.",
+      "normal": "The resolver accepts a question from the client.",
+      "affected": "The resolver replies immediately with a refusal. No address is available.",
+      "signal": "The response contains a refusal code. Compare it with silence or an answer saying the name is missing.",
+      "limits": "An ordinary resolver access rule can give the same result. This is an alternative explanation without a confirmed Iranian example in this review.",
+      "confidence": "hypothesis",
+      "stage": "DNS",
+      "behaviors": [
+        "resolver-refusal"
+      ],
+      "sources": [
+        "dns-standard",
+        "methods"
+      ],
+      "demo": {
+        "id": "dns-refused"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns-tcp",
+      "family": "dns",
+      "title": "DNS over TCP stops answering",
+      "description": "DNS can travel over a connection called TCP or as separate messages called UDP. In June 2025 one study saw a sharp difference between them.",
+      "normal": "The test resolver answers over both transports.",
+      "affected": "The TCP connection opens. The resolver ends the exchange without an answer. Ordinary UDP lookups can still work.",
+      "signal": "Compare the dedicated DNS over TCP check with fresh ordinary lookups for the same site.",
+      "limits": "The study also reported later UDP instability. A local server ending a query illustrates the missing answer and cannot locate a drop on the historical path.",
+      "confidence": "observed",
+      "stage": "DNS",
+      "behaviors": [
+        "protocol-difference",
+        "closed"
+      ],
+      "sources": [
+        "june25"
+      ],
+      "demo": {
+        "id": "dns-tcp"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns-dot",
+      "family": "secure-dns",
+      "title": "Secure resolver setup stops",
+      "description": "DNS over TLS (DoT) opens a secure session to a resolver. OONI saw many failures while clients were setting up that session.",
+      "normal": "The client opens a secure connection and the resolver answers an encrypted question.",
+      "affected": "The simulated resolver closes during TLS setup. The client cannot send its encrypted question.",
+      "signal": "Find the connection opening and the interruption before the first encrypted lookup. Check whether ordinary DNS still works.",
+      "limits": "OONI found different results by resolver and provider. A failed handshake alone does not identify the party that ended it.",
+      "confidence": "observed",
+      "stage": "TLS",
+      "behaviors": [
+        "secure-lookup-failed",
+        "tls-failed",
+        "closed"
+      ],
+      "sources": [
+        "dot20"
+      ],
+      "demo": {
+        "id": "dns-dot"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "dns-doh",
+      "family": "secure-dns",
+      "title": "DNS over HTTPS becomes unavailable",
+      "description": "DNS over HTTPS (DoH) asks a web service for an address. Several parts of the path to that service can fail independently.",
+      "normal": "The encrypted web session opens and the service returns a DNS answer.",
+      "affected": "In this demonstration the lab service opens the secure session and then refuses the question.",
+      "signal": "The local client records a 403 from the resolver. A passive observer sees an encrypted session and cannot read this status.",
+      "limits": "OONI also found earlier failures at ordinary DNS and TLS setup. The lab’s explicit refusal is one illustration of an unavailable service. The cited study does not establish this exact response.",
+      "confidence": "observed",
+      "stage": "HTTP",
+      "behaviors": [
+        "secure-lookup-failed",
+        "forbidden"
+      ],
+      "sources": [
+        "doh22",
+        "ech25",
+        "iran-encrypted-dns"
+      ],
+      "demo": {
+        "id": "dns-doh"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "ip",
+      "family": "connect",
+      "title": "A destination address is rejected",
+      "description": "The site name resolves, but connections to its network address fail. Several services at the same address can be affected.",
+      "normal": "The gateway has a working route to the selected outside site.",
+      "affected": "The lab gateway returns an unreachable result for the chosen destination. The other outside site can still work.",
+      "signal": "Compare a valid name lookup and a failed connection with a successful control request. The lab also records its gateway decision.",
+      "limits": "Published connection failures can be consistent with an address restriction. A server outage or an upstream route problem can look similar. The lab’s explicit rejection is a design choice.",
+      "confidence": "inferred",
+      "stage": "IP",
+      "behaviors": [
+        "unreachable",
+        "partial-access"
+      ],
+      "sources": [
+        "ooni18",
+        "dot20",
+        "methods"
+      ],
+      "demo": {
+        "id": "ip"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "tcp-drop",
+      "family": "connect",
+      "title": "A connection waits in silence",
+      "description": "A client tries to open a TCP connection. Without an answer it waits and eventually gives up.",
+      "normal": "The site acknowledges the opening request and the connection is established.",
+      "affected": "The lab discards TCP traffic to the selected site. A new connection times out before secure setup or a page request.",
+      "signal": "Compare the connection wait with the unaffected site. Where the capture is complete, the same opening message may recur.",
+      "limits": "The studies show transport failures and losses. They cannot attribute every timeout to selective dropping. A silent server has a similar client symptom.",
+      "confidence": "inferred",
+      "stage": "Transport",
+      "behaviors": [
+        "connect-timeout",
+        "retry",
+        "partial-access"
+      ],
+      "sources": [
+        "ooni18",
+        "june25",
+        "methods"
+      ],
+      "demo": {
+        "id": "tcp-drop"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "port-block",
+      "family": "connect",
+      "title": "One service port stops responding",
+      "description": "An address can host several services on different numbered ports. A restriction can affect only one of them.",
+      "normal": "Both the plain and secure web services accept connections.",
+      "affected": "Only the connection to the secure web port times out. The plain web service at the same address remains reachable.",
+      "signal": "Check whether TCP ever opened. A secure connection that failed later during TLS is a different result.",
+      "limits": "The port choice is illustrative. OONI’s 2018 comparisons found TLS interference beyond a single port. A service outage could also affect only one port.",
+      "confidence": "hypothesis",
+      "stage": "Transport",
+      "behaviors": [
+        "connect-timeout",
+        "part-service"
+      ],
+      "sources": [
+        "ooni18tls",
+        "methods"
+      ],
+      "demo": {
+        "id": "port-block"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "ipv6-example",
+      "family": "connect",
+      "title": "One address family loses reachability",
+      "description": "IPv4 and IPv6 are two ways to address devices. On Irancell in 2022 some IPv6 tests failed while IPv4 still worked.",
+      "normal": "The ordinary site and a second, labeled comparison both respond.",
+      "affected": "The comparison stops replying. Ordinary IPv4 web requests continue to work.",
+      "signal": "Compare the separate IPv6 model result with an ordinary request from the same client.",
+      "limits": "The lab uses a second IPv4 exchange to illustrate the split. It has no IPv6 path. Historical equipment support, routing and policy can each affect the outcome.",
+      "confidence": "observed",
+      "stage": "IP",
+      "behaviors": [
+        "dual-stack"
+      ],
+      "sources": [
+        "v622",
+        "may26"
+      ],
+      "demo": {
+        "id": "ipv6-example"
+      },
+      "model": "illustration"
+    },
+    {
+      "id": "http",
+      "family": "http",
+      "title": "A notice replaces the requested page",
+      "description": "In plain HTTP the site name is visible in the request. A replacement page can arrive in place of the page the reader asked for.",
+      "normal": "The ordinary web request receives the expected page and a 200 response.",
+      "affected": "The lab web server returns a 403 denial and a short notice. The secure version is a separate comparison.",
+      "signal": "Read the status and notice together. The 17 June excerpt includes 19 fields with status 403. The local fixture log identifies its own decisions.",
+      "limits": "The lab server generates its own response. A 403 in public data does not identify the sender or prove that a network inserted the page.",
+      "confidence": "observed",
+      "stage": "HTTP",
+      "behaviors": [
+        "forbidden",
+        "notice"
+      ],
+      "sources": [
+        "ooni17",
+        "web24",
+        "irblock26",
+        "june2025-before"
+      ],
+      "demo": {
+        "id": "http"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "http-path",
+      "family": "http",
+      "title": "One page is denied on an accessible site",
+      "description": "A plain web request includes the path to the page. Iranian studies found that a keyword in the path could change the result even at the same site.",
+      "normal": "Two page paths at the same site both return the content requested.",
+      "affected": "The lab site refuses the selected section while its ordinary test page loads.",
+      "signal": "Compare the two HTTP results for the same site, client and step. The selected page returns 403.",
+      "limits": "The test uses one fixed fictional page. The path inside an encrypted web request is unavailable to a passive observer.",
+      "confidence": "observed",
+      "stage": "HTTP",
+      "behaviors": [
+        "path-only",
+        "forbidden"
+      ],
+      "sources": [
+        "aryan13",
+        "web24"
+      ],
+      "demo": {
+        "id": "http-path"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "http-redirect",
+      "family": "http",
+      "title": "The web response sends the reader elsewhere",
+      "description": "A website can ask a client to visit another location. A redirect to a notice is one way to interrupt the original request.",
+      "normal": "The intended server returns the requested content.",
+      "affected": "The server returns a 302 redirect. The client follows it to a local notice.",
+      "signal": "The lookup returns the expected site address. The change of destination comes in the web response.",
+      "limits": "The 17 June packet excerpt contains 301 statuses. It does not establish why those redirects occurred or where they led. The lab’s 302 notice is a separate hypothesis.",
+      "confidence": "hypothesis",
+      "stage": "HTTP",
+      "behaviors": [
+        "redirect",
+        "notice"
+      ],
+      "sources": [
+        "http-standard",
+        "june2025-before"
+      ],
+      "demo": {
+        "id": "http-redirect"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "origin-denial",
+      "family": "http",
+      "title": "The destination itself refuses access",
+      "description": "Some services outside Iran have declined visitors from Iran. A refusal at the destination can resemble a network block to the reader.",
+      "normal": "The web server accepts a request from the selected client.",
+      "affected": "The lab server refuses the request itself. A comparison client can still reach the same resource.",
+      "signal": "A 403 can look identical to a replacement page. Only the lab server’s own record establishes who made this decision.",
+      "limits": "This explanation shares a demonstration with the block-page entry. The historical report identified service-side restrictions. The lab cannot establish a company’s reason for a refusal.",
+      "confidence": "observed",
+      "stage": "HTTP",
+      "behaviors": [
+        "forbidden",
+        "notice"
+      ],
+      "sources": [
+        "ooni17",
+        "http-standard"
+      ],
+      "demo": {
+        "id": "origin-denial"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "https",
+      "family": "tls",
+      "title": "Secure setup ends early",
+      "description": "The network connection opens but the secure conversation ends before the client can request a page.",
+      "normal": "The server replies to the client’s opening TLS message and completes setup.",
+      "affected": "The test endpoint receives the opening message, called ClientHello, and closes the connection.",
+      "signal": "Look for a completed TCP connection followed by an early close during TLS. A page request was never reached.",
+      "limits": "Published tests report timeouts and early endings. A server failure can also close a connection. A ClientHello field in a short excerpt cannot establish how the exchange ended.",
+      "confidence": "observed",
+      "stage": "TLS",
+      "behaviors": [
+        "tls-failed",
+        "closed"
+      ],
+      "sources": [
+        "dot20",
+        "whatsapp25",
+        "iran-encrypted-dns"
+      ],
+      "demo": {
+        "id": "https"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "tls-name",
+      "family": "tls",
+      "title": "A visible server name affects secure setup",
+      "description": "Deep packet inspection (DPI) can examine visible fields in a message. Some TLS connections announce the site through Server Name Indication (SNI). Paired tests suggest this name can affect the outcome.",
+      "normal": "The lab endpoint accepts both of its test names at the same address.",
+      "affected": "The endpoint returns a TLS error for the selected fictional name. Its comparison name still works.",
+      "signal": "Compare the ordinary HTTPS request and the alternate-name test. Both use the same server address during the same step.",
+      "limits": "The cited studies infer name-based decisions from comparisons. The local endpoint sees its own handshake. No encrypted page content is inspected.",
+      "confidence": "inferred",
+      "stage": "TLS",
+      "behaviors": [
+        "tls-failed",
+        "alert"
+      ],
+      "sources": [
+        "ooni18tls",
+        "dot20",
+        "whatsapp25",
+        "ech25"
+      ],
+      "demo": {
+        "id": "tls-name"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "tls-reset",
+      "family": "tls",
+      "title": "A reset interrupts the handshake",
+      "description": "A TCP reset abruptly ends a connection during secure setup. Studies report resets on some Iranian network paths.",
+      "normal": "The endpoint and client finish their secure handshake.",
+      "affected": "The lab endpoint resets its own connection after it receives the client’s first TLS message.",
+      "signal": "The recording can show a reset after the opening message. Compare it with a normal close, a timeout and a TLS error message.",
+      "limits": "A reset flag alone cannot tell whose software sent it. The demonstration does not reproduce the injection of a packet by an intermediary.",
+      "confidence": "observed",
+      "stage": "TLS",
+      "behaviors": [
+        "reset",
+        "tls-failed"
+      ],
+      "sources": [
+        "ech25",
+        "irblock26"
+      ],
+      "demo": {
+        "id": "tls-reset"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "tls-alert",
+      "family": "tls",
+      "title": "A TLS peer signals an error",
+      "description": "A server can reject secure setup with a specific TLS error. This offers another explanation for a page that never opens.",
+      "normal": "The server accepts the connection and completes setup.",
+      "affected": "The test server sends a fatal TLS alert for the selected clients before any page request.",
+      "signal": "Compare the client’s TLS error with the fixture record. A reset or a silent timeout gives different evidence.",
+      "limits": "A configuration mismatch can cause a TLS alert. The protocol defines the message. This review does not establish a nationwide policy of sending it.",
+      "confidence": "hypothesis",
+      "stage": "TLS",
+      "behaviors": [
+        "alert",
+        "tls-failed"
+      ],
+      "sources": [
+        "tls-standard",
+        "methods"
+      ],
+      "demo": {
+        "id": "tls-alert"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "tls-trust",
+      "family": "tls",
+      "title": "The certificate belongs to another name",
+      "description": "The client checks whether the certificate identifies the requested site. A mismatch can stop the visit even on a working network.",
+      "normal": "The certificate matches the intended site and the client accepts it.",
+      "affected": "The lab server offers a certificate for a different test name. The client rejects it.",
+      "signal": "Look for the client’s certificate verification error and the server’s record of the certificate it offered.",
+      "limits": "The 2011 DigiNotar incident involved a fraudulent certificate. A name mismatch is a different, ordinary trust failure. The lab does not reproduce that incident or establish interception.",
+      "confidence": "hypothesis",
+      "stage": "TLS",
+      "behaviors": [
+        "untrusted",
+        "tls-failed"
+      ],
+      "sources": [
+        "google11",
+        "tls-standard"
+      ],
+      "demo": {
+        "id": "tls-trust"
+      },
+      "model": "fixture"
+    },
+    {
+      "id": "udp-drop",
+      "family": "protocols",
+      "title": "UDP exchanges lose their replies",
+      "description": "UDP sends individual messages without first opening a connection. Measurements during and after the June 2025 outage found substantial UDP disruption.",
+      "normal": "A local test message receives a matching reply.",
+      "affected": "Selected UDP exchanges to the test site receive no reply. Independent TCP requests can still work.",
+      "signal": "Compare the UDP result and an ordinary page request in the same step. Look for responses at both ends before attributing loss.",
+      "limits": "The lab affects its own test messages. General instability and selective interference can both cause missing replies. The cause varies by period.",
+      "confidence": "observed",
+      "stage": "Transport",
+      "behaviors": [
+        "datagram-timeout",
+        "protocol-difference"
+      ],
+      "sources": [
+        "irblock25",
+        "june25"
+      ],
+      "demo": {
+        "id": "udp-drop"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "protocol-policy",
+      "family": "protocols",
+      "title": "Only some kinds of traffic work",
+      "description": "A network may allow familiar web traffic while other kinds of communication fail. A 2020 study found evidence for such a distinction.",
+      "normal": "The page and a separate test service both reply.",
+      "affected": "The test service stops replying while ordinary web traffic remains available.",
+      "signal": "Compare the labeled protocol check with HTTP and HTTPS from the same client.",
+      "limits": "The lab distinguishes test services by their local endpoints. It does not classify arbitrary traffic or reproduce a particular inspection product.",
+      "confidence": "inferred",
+      "stage": "Transport",
+      "behaviors": [
+        "protocol-difference",
+        "connect-timeout"
+      ],
+      "sources": [
+        "proto20",
+        "aryan13"
+      ],
+      "demo": {
+        "id": "protocol-policy"
+      },
+      "model": "illustration"
+    },
+    {
+      "id": "quic-example",
+      "family": "protocols",
+      "title": "QUIC and HTTP/3 decline together",
+      "description": "HTTP/3 uses QUIC, which carries messages over UDP. Traffic measurements and a separate study found periods when QUIC became much less available.",
+      "normal": "A labeled UDP comparison and a conventional secure page both receive replies.",
+      "affected": "The comparison message receives no answer. The conventional page can still work.",
+      "signal": "Compare the QUIC model with the ordinary HTTPS test. Historical traffic share measures a different quantity from local request success.",
+      "limits": "The demo sends a simple lab message over UDP. It does not implement QUIC or HTTP/3. A decline in traffic share alone leaves the mechanism uncertain.",
+      "confidence": "observed",
+      "stage": "Transport",
+      "behaviors": [
+        "datagram-timeout",
+        "protocol-difference"
+      ],
+      "sources": [
+        "quic22",
+        "june25",
+        "jan26"
+      ],
+      "demo": {
+        "id": "quic-example"
+      },
+      "model": "illustration"
+    },
+    {
+      "id": "regional",
+      "family": "access",
+      "title": "The route to outside sites disappears",
+      "description": "A route tells a network where to send traffic. During the November 2019 blackout some providers stopped announcing routes. The impact varied by provider and time.",
+      "normal": "The provider has working paths to both outside sites and to domestic services.",
+      "affected": "The lab provider makes both outside routes unavailable to the selected clients. Local name lookups and the domestic site still work.",
+      "signal": "Compare both outside sites with a fresh domestic request. The lab route record distinguishes this case from a timeout on a working route.",
+      "limits": "The same route change can cover one region or all nine clients. The lab uses local routes. It does not run the global routing protocol or reproduce every network’s actions in 2019.",
+      "confidence": "observed",
+      "stage": "Access",
+      "behaviors": [
+        "outside-lost",
+        "unreachable"
+      ],
+      "sources": [
+        "ioda19",
+        "mobile22",
+        "region22"
+      ],
+      "demo": {
+        "id": "regional"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "outage-drop",
+      "family": "access",
+      "title": "Traffic stops while routes remain visible",
+      "description": "A network may still announce how to reach it even when traffic no longer gets through. Route visibility and delivery changed differently in 2025 and 2026.",
+      "normal": "Both the route and the request to the outside site work.",
+      "affected": "The lab keeps its outside routes. The provider stops forwarding the selected clients’ outside traffic. Local service continues.",
+      "signal": "Compare the unchanged route state with failed requests and a working domestic control. Existing downloads may pause.",
+      "limits": "The studies infer a forwarding problem from several measurements. Public routes alone cannot identify a device or rule. A real incident can interrupt different services at different times.",
+      "confidence": "inferred",
+      "stage": "Access",
+      "behaviors": [
+        "outside-lost",
+        "connect-timeout",
+        "pause"
+      ],
+      "sources": [
+        "june25ext",
+        "ioda26",
+        "may26",
+        "planes26"
+      ],
+      "demo": {
+        "id": "outage-drop"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "allowlist",
+      "family": "access",
+      "title": "Only selected destinations remain accessible",
+      "description": "During a broad interruption a few destinations may remain available. Researchers describe such exceptions as an allowlist.",
+      "normal": "Both outside test sites and the domestic site respond.",
+      "affected": "The lab keeps access to one outside site and the domestic service. The second outside site becomes unreachable.",
+      "signal": "Compare all three sites from one client. Compare another client outside the selected group when one is available.",
+      "limits": "The lab uses one fixed destination exception. Researchers also found differences between groups of source addresses. The internal eligibility rules remain unknown.",
+      "confidence": "inferred",
+      "stage": "Access",
+      "behaviors": [
+        "partial-access",
+        "unreachable"
+      ],
+      "sources": [
+        "ioda26",
+        "rand26",
+        "may26"
+      ],
+      "demo": {
+        "id": "allowlist"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "access-off",
+      "family": "access",
+      "title": "The local access link fails",
+      "description": "If a device loses its network connection, both local and international requests can fail together. A local outage can resemble a much wider disruption.",
+      "normal": "The client can reach its domestic resolver, the local site and both outside sites.",
+      "affected": "The lab provider drops the chosen clients’ domestic and outside traffic. A fresh lookup may fail first.",
+      "signal": "Check whether a fresh domestic test also fails. Later steps that never began provide no evidence about the outside server.",
+      "limits": "A power failure, local network fault or provider outage could give similar symptoms. Reports of international traffic loss alone cannot establish loss of local access.",
+      "confidence": "hypothesis",
+      "stage": "Access",
+      "behaviors": [
+        "all-unavailable",
+        "resolver-timeout",
+        "pause"
+      ],
+      "sources": [
+        "ioda19",
+        "ioda26",
+        "methods"
+      ],
+      "demo": {
+        "id": "access-off"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "bandwidth",
+      "family": "performance",
+      "title": "A transfer has a lower speed limit",
+      "description": "The download still moves, but fewer bytes arrive each second. An early study of Iranian networks found prolonged reductions in throughput.",
+      "normal": "The running download delivers data near its ordinary rate.",
+      "affected": "The provider limits the rate of the selected download. Other clients provide a comparison.",
+      "signal": "Compare useful bytes received per second before, during and after the step. A successful page request can coexist with a slow download.",
+      "limits": "Congestion, server capacity and test conditions affect the same measurement. A local rate limit demonstrates one explanation. An isolated slow result cannot prove deliberate throttling.",
+      "confidence": "inferred",
+      "stage": "Performance",
+      "behaviors": [
+        "rate-fall"
+      ],
+      "sources": [
+        "mlab12",
+        "methods"
+      ],
+      "demo": {
+        "id": "bandwidth"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "loss",
+      "family": "performance",
+      "title": "Some packets go missing",
+      "description": "When a message is lost, the sender may need to send data again. A download can pause even though the connection stays open.",
+      "normal": "Most data reaches the client without needing another transmission.",
+      "affected": "The lab provider drops a portion of the selected site’s replies. The transfer can slow, stall or recover.",
+      "signal": "Compare the provider’s drop counter, delivery rate and repeated transmissions. A recorder’s own missed packets are a separate issue.",
+      "limits": "The June study observed transport losses. The lab uses a chosen loss rate. Neither an isolated retry nor a missing frame proves an intentional drop.",
+      "confidence": "observed",
+      "stage": "Performance",
+      "behaviors": [
+        "retry",
+        "pause",
+        "rate-fall"
+      ],
+      "sources": [
+        "june25",
+        "methods"
+      ],
+      "demo": {
+        "id": "loss"
+      },
+      "model": "packet"
+    },
+    {
+      "id": "latency",
+      "family": "performance",
+      "title": "Replies arrive late",
+      "description": "Traffic can move slowly because each exchange takes longer. A late response may miss a client’s deadline.",
+      "normal": "The client receives a response within its usual time range.",
+      "affected": "The provider delays replies for the selected site. Compare the time spent waiting at each stage.",
+      "signal": "Use several matched requests and an unaffected client. Distinguish a longer successful request from a timeout or a slower stream.",
+      "limits": "A busy server, congestion or a resource-limited lab can introduce delay. A historical traffic decline does not establish an intentional delay policy.",
+      "confidence": "hypothesis",
+      "stage": "Performance",
+      "behaviors": [
+        "delay"
+      ],
+      "sources": [
+        "mlab12",
+        "methods"
+      ],
+      "demo": {
+        "id": "latency"
+      },
+      "model": "packet"
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "name-missing",
+      "title": "Name reported missing",
+      "description": "A resolver replies that the name does not exist (NXDOMAIN)."
+    },
+    {
+      "id": "unexpected-address",
+      "title": "Unexpected address",
+      "description": "The returned address differs from the known answer for the test name."
+    },
+    {
+      "id": "resolver-timeout",
+      "title": "Lookup times out",
+      "description": "The client receives no usable answer before its deadline."
+    },
+    {
+      "id": "resolver-refusal",
+      "title": "Resolver refuses the lookup",
+      "description": "A DNS response says the resolver declined the query (REFUSED)."
+    },
+    {
+      "id": "notice",
+      "title": "A notice replaces the page",
+      "description": "The user sees a message explaining that access is restricted."
+    },
+    {
+      "id": "secure-lookup-failed",
+      "title": "Encrypted lookup fails",
+      "description": "A secure resolver cannot deliver the requested address."
+    },
+    {
+      "id": "unreachable",
+      "title": "Destination unreachable",
+      "description": "A connection fails with an explicit network error."
+    },
+    {
+      "id": "connect-timeout",
+      "title": "Connection times out",
+      "description": "The client waits for a connection that never finishes opening."
+    },
+    {
+      "id": "part-service",
+      "title": "One service still works",
+      "description": "A second service at the same site remains reachable."
+    },
+    {
+      "id": "dual-stack",
+      "title": "Different results by address family",
+      "description": "Connections using IPv4 and IPv6 do not have the same outcome."
+    },
+    {
+      "id": "forbidden",
+      "title": "HTTP denial",
+      "description": "The server or an intermediary returns a 403 response."
+    },
+    {
+      "id": "redirect",
+      "title": "A different location",
+      "description": "A web response asks the client to open another address."
+    },
+    {
+      "id": "path-only",
+      "title": "Only one page fails",
+      "description": "Another page at the same site still loads."
+    },
+    {
+      "id": "tls-failed",
+      "title": "Secure setup fails",
+      "description": "The network connects but the secure session never becomes ready."
+    },
+    {
+      "id": "closed",
+      "title": "Connection closes early",
+      "description": "The peer closes before the expected reply."
+    },
+    {
+      "id": "reset",
+      "title": "Connection reset",
+      "description": "A reset ends a connection abruptly."
+    },
+    {
+      "id": "alert",
+      "title": "TLS error message",
+      "description": "A TLS peer signals a problem during secure setup."
+    },
+    {
+      "id": "untrusted",
+      "title": "Server identity check fails",
+      "description": "The certificate fails the client’s trust or name checks."
+    },
+    {
+      "id": "datagram-timeout",
+      "title": "No datagram reply",
+      "description": "A small message sent over UDP has no reply within the test window."
+    },
+    {
+      "id": "protocol-difference",
+      "title": "One protocol fails",
+      "description": "Comparable requests using another protocol still succeed."
+    },
+    {
+      "id": "outside-lost",
+      "title": "Outside sites unavailable",
+      "description": "Both outside sites fail while a fresh domestic request succeeds."
+    },
+    {
+      "id": "all-unavailable",
+      "title": "Domestic and outside requests fail",
+      "description": "The same client loses access to local and outside services."
+    },
+    {
+      "id": "partial-access",
+      "title": "Only selected sites respond",
+      "description": "One outside destination remains reachable and another fails."
+    },
+    {
+      "id": "rate-fall",
+      "title": "Slower transfer",
+      "description": "The client receives fewer useful bytes per second during a comparable interval."
+    },
+    {
+      "id": "pause",
+      "title": "Download pauses",
+      "description": "The client receives no new data during part of a running transfer."
+    },
+    {
+      "id": "retry",
+      "title": "Data sent again",
+      "description": "The recording contains repeated transmissions. A retry alone cannot locate a loss."
+    },
+    {
+      "id": "delay",
+      "title": "Longer wait",
+      "description": "The same part of a request takes more time to complete."
+    }
+  ],
+  "sources": [
+    {
+      "id": "google11",
+      "title": "Google · Certificate incident",
+      "url": "https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html",
+      "period": "Reported 29 August 2011",
+      "providers": [],
+      "description": "Google received reports of a fraudulent certificate affecting users primarily in Iran. Chrome detected it.",
+      "limitations": "An incident report. It supplies no evidence that current certificate warnings share this cause."
+    },
+    {
+      "id": "mlab12",
+      "title": "Anderson · Dimming the Internet",
+      "url": "https://www.measurementlab.net/publications/dimming-the-internet.pdf",
+      "period": "30 Nov 2011–15 Aug 2012 and 4 Oct–22 Nov 2012",
+      "providers": [],
+      "description": "Analysis of Measurement Lab download tests found two extended periods of reduced throughput across participating networks.",
+      "limitations": "The dates span two events with a gap. The measurements sample volunteers. A low transfer rate alone cannot distinguish intent, overload or a failing link.",
+      "from": "2011-11-30",
+      "to": "2012-11-22"
+    },
+    {
+      "id": "aryan13",
+      "title": "Aryan and colleagues · An early view of web filtering",
+      "url": "https://www.usenix.org/conference/foci13/workshop-program/presentation/aryan",
+      "period": "Before the June 2013 presidential election",
+      "providers": [],
+      "description": "A study from one large Iranian provider reported altered DNS answers, HTTP host and keyword restrictions, and differences across protocols.",
+      "limitations": "One provider and an early period. The observations cannot establish how a later provider implements a restriction."
+    },
+    {
+      "id": "ooni17",
+      "title": "OONI and partners · Three years of web measurements",
+      "url": "https://ooni.org/post/iran-internet-censorship/",
+      "period": "22 Sep 2014–4 Sep 2017",
+      "providers": [],
+      "description": "Tests across many networks found DNS answers leading to notices and HTTP block pages. Some foreign services also refused visitors from Iran.",
+      "limitations": "This entry summarizes the combined sample. The set of tested sites and networks varied across dates. A denial can originate at the destination.",
+      "from": "2014-09-22",
+      "to": "2017-09-04"
+    },
+    {
+      "id": "ooni18",
+      "title": "OONI · Messaging access across providers",
+      "url": "https://ooni.org/post/2018-iran-protests/",
+      "period": "28 Dec 2017–2 Jan 2018",
+      "providers": [
+        "MCI",
+        "Irancell",
+        "Pars Online"
+      ],
+      "description": "Telegram failed on MCI by 31 December, on Pars Online by 1 January and on Irancell on 2 January. Irancell still showed access on 1 January.",
+      "limitations": "These are sampled results. Missing earlier Pars Online tests leave its onset uncertain. The web and app tests cover different parts of the service.",
+      "from": "2017-12-28",
+      "to": "2018-01-02"
+    },
+    {
+      "id": "ooni18tls",
+      "title": "OONI · Secure connection failures during the protests",
+      "url": "https://ooni.org/post/2018-iran-protests-pt2/",
+      "period": "Winter 2017–18 protests, analysis published February 2018",
+      "providers": [],
+      "description": "Network connections often succeeded while secure setup for Instagram failed. Comparisons implicated the visible server name and, in that period, certificate information.",
+      "limitations": "The researchers also saw signs of wider congestion. Their interpretation concerns the tested version and network paths."
+    },
+    {
+      "id": "ioda19",
+      "title": "IODA · November blackout and domestic access",
+      "url": "https://ioda.inetintel.cc.gatech.edu/reports/irans-nation-wide-internet-blackout-measurement-data-and-technical-observations/",
+      "period": "16–23 Nov 2019",
+      "providers": [
+        "MCI",
+        "Irancell",
+        "RighTel",
+        "Shatel",
+        "Pars Online",
+        "TCI"
+      ],
+      "description": "Mobile networks lost global connectivity before some fixed networks. Route announcements fell on some networks while others lost traffic with few changes in announcements. Many domestic services remained available.",
+      "limitations": "International measurements do not establish the health of every domestic service or resolver. Recovery varied by network.",
+      "from": "2019-11-16",
+      "to": "2019-11-23"
+    },
+    {
+      "id": "dot20",
+      "title": "OONI · DNS over TLS on four providers",
+      "url": "https://ooni.org/post/2020-iran-dot/",
+      "period": "29–30 May 2020",
+      "providers": [
+        "MCI",
+        "Irancell",
+        "TCI",
+        "Shatel"
+      ],
+      "description": "Of 30 working encrypted resolvers, 17 failed on at least one of four networks. Many failures occurred during TLS setup. The affected endpoints varied.",
+      "limitations": "Provider, resolver and server name all mattered. The study excluded a service that failed in the control network too.",
+      "from": "2020-05-29",
+      "to": "2020-05-30"
+    },
+    {
+      "id": "proto20",
+      "title": "Bock and colleagues · Protocol restrictions in Iran",
+      "url": "https://www.usenix.org/conference/foci20/presentation/bock",
+      "period": "2020 study",
+      "providers": [],
+      "description": "The study reported that connections using some protocols failed while familiar web traffic continued. Protocol restrictions could coexist with website filtering.",
+      "limitations": "This finding concerns sampled connections during the study. It cannot identify the policy in effect at any later date."
+    },
+    {
+      "id": "mobile22",
+      "title": "OONI and partners · Evening mobile outages",
+      "url": "https://ooni.org/post/2022-iran-technical-multistakeholder-report/",
+      "period": "21 Sep–3 Oct 2022, recurring on 8, 12 and 15 Oct",
+      "providers": [
+        "MCI",
+        "Irancell",
+        "RighTel",
+        "TCI"
+      ],
+      "description": "Three mobile carriers lost access repeatedly in the evenings. TCI fixed-line traffic rose during some of those intervals.",
+      "limitations": "TCI is a fixed-line comparison here. The outages occurred in windows. They did not last continuously between the first and last dates.",
+      "from": "2022-09-21",
+      "to": "2022-10-15"
+    },
+    {
+      "id": "region22",
+      "title": "OONI and partners · Regional interruptions",
+      "url": "https://ooni.org/post/2022-iran-technical-multistakeholder-report/",
+      "period": "19 Sep, 8–9 Oct and 16 Oct 2022",
+      "providers": [],
+      "description": "IODA and Cloudflare reported interruptions in Kurdistan in September and October, and in Khuzestan on 16 October.",
+      "limitations": "The intervals are separate. Regional estimates and provider footprints overlap. The sources do not resolve all provider and region pairs.",
+      "from": "2022-09-19",
+      "to": "2022-10-16"
+    },
+    {
+      "id": "quic22",
+      "title": "OONI and partners · HTTP/3 traffic declines",
+      "url": "https://ooni.org/post/2022-iran-technical-multistakeholder-report/",
+      "period": "Change observed 22 Sep 2022",
+      "providers": [],
+      "description": "Cloudflare saw HTTP/3 and QUIC traffic from Iran fall to nearly zero. The researchers considered a broad transport restriction plausible.",
+      "limitations": "This is an aggregate traffic measurement. The date marks a change. The observation does not identify a filtering rule or its end date.",
+      "from": "2022-09-22",
+      "to": "2022-09-22"
+    },
+    {
+      "id": "v622",
+      "title": "OONI and partners · Two address families on Irancell",
+      "url": "https://ooni.org/post/2022-iran-technical-multistakeholder-report/",
+      "period": "22 Sep–2 Oct 2022",
+      "providers": [
+        "Irancell"
+      ],
+      "description": "Irancell measurements showed failing IPv6 connections alongside successful IPv4 connections. Independent traffic and reachability data showed a similar change.",
+      "limitations": "Some clients lacked IPv6 support. The effect on individual users and the reason for the change remained uncertain.",
+      "from": "2022-09-22",
+      "to": "2022-10-02"
+    },
+    {
+      "id": "doh22",
+      "title": "OONI and partners · Access to encrypted DNS",
+      "url": "https://ooni.org/post/2022-iran-technical-multistakeholder-report/",
+      "period": "Change observed 20 Sep 2022",
+      "providers": [],
+      "description": "Across the sampled networks, access to DNS over HTTPS services became less reliable. OONI identified problems with both ordinary name resolution and TLS setup.",
+      "limitations": "The combined results cover several providers. A resolver may fail before the client sends an encrypted question. The date marks onset only.",
+      "from": "2022-09-20",
+      "to": "2022-09-20"
+    },
+    {
+      "id": "web24",
+      "title": "Lange and colleagues · DNS and HTTP differences",
+      "url": "https://www.petsymposium.org/foci/2025/foci-2025-0002.php",
+      "period": "DNS in April 2024 and HTTP in August 2024",
+      "providers": [],
+      "description": "The study found different DNS answers and HTTP outcomes by domain, including denial pages, resets and silence. A page path could affect an HTTP result.",
+      "limitations": "The two protocols were studied in separate months from a single Iranian observation point. Differences may reflect the time of testing."
+    },
+    {
+      "id": "irblock25",
+      "title": "IRBlock · Large-scale external observations",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/tai",
+      "period": "November 2024–15 January 2025",
+      "providers": [],
+      "description": "External measurements found forged DNS answers, replacement HTTP pages and disruption of UDP traffic. The sets of affected addresses overlapped.",
+      "limitations": "Outside observations have limited visibility into mobile networks and restrictions seen only from inside. An address count is different from a user count."
+    },
+    {
+      "id": "ech25",
+      "title": "Niere and colleagues · Encrypted connection study",
+      "url": "https://www.petsymposium.org/foci/2025/foci-2025-0016.pdf",
+      "period": "Iran tests in March 2025",
+      "providers": [],
+      "description": "The Iran tests found restrictions involving DNS, HTTP and TLS for encrypted resolver names. They found no direct block of the Encrypted ClientHello extension in that sample.",
+      "limitations": "The paths and endpoints covered were limited. The separate local packet excerpt gives only the study year. Later restrictions may differ."
+    },
+    {
+      "id": "june25",
+      "title": "Paderborn · Before and after the June shutdown",
+      "url": "https://www.petsymposium.org/foci/2026/foci-2026-0016.pdf",
+      "period": "1 Jun–7 Jul 2025, with a gap",
+      "providers": [],
+      "description": "DNS over TCP and QUIC changed before the main outage. UDP remained unstable afterwards. The researchers lost their Iranian observation point on 18 June and regained it on 25 June.",
+      "limitations": "One Iranian server and one external comparison point. Other networks showed earlier signs of recovery. Silence during the gap says little about individual services.",
+      "from": "2025-06-01",
+      "to": "2025-07-07"
+    },
+    {
+      "id": "june25ext",
+      "title": "Cui and colleagues · Services during a phased shutdown",
+      "url": "https://pulse.internetsociety.org/en/blog/2026/08/when-networks-stay-up-but-services-disappear/",
+      "period": "June 2025",
+      "providers": [],
+      "description": "From outside Iran, researchers saw local service failures widen, followed by an uneven recovery. Global routing data still showed many of those networks.",
+      "limitations": "Inbound service availability and outbound access from a home connection are different questions. The lab illustrates the sequence from the client side."
+    },
+    {
+      "id": "whatsapp25",
+      "title": "OONI · Messaging service failures around June",
+      "url": "https://explorer.ooni.org/findings/2025-iran-blocked-whatsapp-amid-war-with-israel",
+      "period": "15 Jun–12 Jul 2025",
+      "providers": [
+        "MCI",
+        "TCI"
+      ],
+      "description": "WhatsApp tests on MCI and TCI often connected to the service but timed out during TLS setup. OONI inferred possible server-name filtering.",
+      "limitations": "These two providers also contributed the most measurements. Very little evidence reached OONI on 19–20 June. A timeout alone cannot identify the cause.",
+      "from": "2025-06-15",
+      "to": "2025-07-12"
+    },
+    {
+      "id": "june2025-before",
+      "title": "REA · 17 June packet excerpt",
+      "url": "https://github.com/UPB-SysSec/InsightsIntoAnIranianInternetShutdownPcaps/tree/fdc44a8e2172e7bf1c311dad7740bcbea8a4c5cf",
+      "period": "17 Jun 2025",
+      "providers": [],
+      "description": "The bounded read returned 1,256 frames. Among them were 42 DNS replies with no error, 161 TLS greetings and 22 HTTP statuses, including 19 denials.",
+      "limitations": "Only the first 4,500 input frames were considered. Field totals count retries. No provider attribution or matched request pairs are available here.",
+      "from": "2025-06-17",
+      "to": "2025-06-17"
+    },
+    {
+      "id": "june2025-after",
+      "title": "REA · 28 June packet excerpt",
+      "url": "https://github.com/UPB-SysSec/InsightsIntoAnIranianInternetShutdownPcaps/tree/fdc44a8e2172e7bf1c311dad7740bcbea8a4c5cf",
+      "period": "28 Jun 2025",
+      "providers": [],
+      "description": "Within the first 4,500 input frames the selected fields show 432 DNS query flags and 100 TLS greetings. No DNS reply flag appeared in the result.",
+      "limitations": "The 532 matching frames cannot establish whether later replies arrived. This is a separate sample from 17 June. The provider is unspecified.",
+      "from": "2025-06-28",
+      "to": "2025-06-28"
+    },
+    {
+      "id": "iran-encrypted-dns",
+      "title": "REA · Encrypted connection excerpt",
+      "url": "https://github.com/UPB-SysSec/EchCensorshipResults/tree/42f025783fb2900acd99b7e6dad0b531bca8d583",
+      "period": "2025 study sample",
+      "providers": [],
+      "description": "Nine matching frames show four DNS query flags, two replies, two TLS greetings and one HTTP 403.",
+      "limitations": "The sample does not establish which events belong together, a measurement day, a provider or a network policy."
+    },
+    {
+      "id": "jan26",
+      "title": "Cloudflare · Changes before the January shutdown",
+      "url": "https://blog.cloudflare.com/iran-protests-internet-shutdown/",
+      "period": "31 Dec 2025–8 Jan 2026, selected observations",
+      "providers": [
+        "Irancell",
+        "TCI",
+        "MCI"
+      ],
+      "description": "HTTP/3 usage fell earlier on Irancell than on TCI. Large traffic losses followed on 8 January across these providers and MCI.",
+      "limitations": "Changes in protocol share and total traffic are different signals. The measurements represent traffic reaching Cloudflare.",
+      "from": "2025-12-31",
+      "to": "2026-01-08"
+    },
+    {
+      "id": "ioda26",
+      "title": "IODA · Comparing nationwide disruptions",
+      "url": "https://ioda.inetintel.cc.gatech.edu/reports/a-comparative-look-at-internet-shutdowns-in-iran-2019-2022-2026-and-2026/",
+      "period": "8–27 Jan 2026, with comparisons to 2019, 2022 and 2025",
+      "providers": [],
+      "description": "International reachability fell sharply on 8 January. IODA saw a brief rise on 18 January, signs of selective access and stronger recovery signals on 24 and 27 January. Global routes remained largely visible.",
+      "limitations": "IODA measures global connectivity and has limited visibility into domestic services. The cited days describe signals rather than a uniform national schedule.",
+      "from": "2026-01-08",
+      "to": "2026-01-27"
+    },
+    {
+      "id": "may26",
+      "title": "Cloudflare · Partial return of international traffic",
+      "url": "https://blog.cloudflare.com/iran-internet-partially-restored-may-2026/",
+      "period": "28 Feb–27 May 2026, with January comparisons",
+      "providers": [
+        "MCI",
+        "Irancell",
+        "RighTel",
+        "TCI"
+      ],
+      "description": "Traffic fell on 28 February. On 26 May these four networks showed increases. The day’s peak reached about 40% of the highest traffic seen earlier that year. IPv4 route announcements remained broadly stable.",
+      "limitations": "Traffic volume is not the share of people online. Some connectivity persisted. These figures do not show the fate of every request.",
+      "from": "2026-02-28",
+      "to": "2026-05-27"
+    },
+    {
+      "id": "rand26",
+      "title": "UC Santa Cruz RANDLab · Partial restoration and exceptions",
+      "url": "https://randlab.engineering.ucsc.edu/blogs/iran-allowlist/",
+      "period": "Before and after 26 May 2026, reported 18 June",
+      "providers": [],
+      "description": "The researchers found different reachability for different groups of addresses and more exceptions after 26 May. Some reachable connections still encountered name-based restrictions.",
+      "limitations": "Preliminary observations with limited access to one host inside Iran. The test cannot describe individual eligibility, identities or rules on every network."
+    },
+    {
+      "id": "planes26",
+      "title": "Multi-perspective shutdown study · Routing and delivery",
+      "url": "https://arxiv.org/abs/2605.00187",
+      "period": "January and March–May 2026, July revision",
+      "providers": [],
+      "description": "The authors compared public routes with reachability from several points. They infer that traffic stopped in transit even while most routes remained visible.",
+      "limitations": "Preprint. The date assigned to the second shutdown differs by about a day from Cloudflare’s. A visible route cannot establish successful delivery or identify a device."
+    },
+    {
+      "id": "irblock26",
+      "title": "IRBlock · A second year of observations",
+      "url": "https://irblock.org/blog-2026-10-two-years",
+      "period": "15 Sep 2026 compared with 15 Nov 2024, published October 2026",
+      "providers": [
+        "TCI"
+      ],
+      "description": "Researchers still observed forged DNS replies, HTTP block pages and signs of TLS resets from outside Iran. They reported DNS interference across much of TCI’s tested address space.",
+      "limitations": "The named TCI comparison concerns DNS. Reset counts are preliminary. Mobile coverage is limited. Changes to sampling prevent a direct trend from the 2024 comparison day.",
+      "from": "2026-09-15",
+      "to": "2026-09-15"
+    },
+    {
+      "id": "methods",
+      "title": "OONI · Understanding anomalies",
+      "url": "https://ooni.org/support/interpreting-ooni-data/",
+      "period": "Measurement guidance",
+      "providers": [],
+      "description": "Network failures, changing sites and measurement errors can all produce anomalies. A comparison across time and comparable clients helps distinguish them.",
+      "limitations": "Guidance about measurement uncertainty. It makes no country-specific claim."
+    },
+    {
+      "id": "dns-standard",
+      "title": "IETF · DNS reply codes",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035.html#section-4.1.1",
+      "period": "Protocol reference",
+      "providers": [],
+      "description": "A name error and an explicit refusal have different meanings. A missing reply provides neither code.",
+      "limitations": "Protocol definitions supply vocabulary for the lab. They cannot show which replies occurred on a particular network."
+    },
+    {
+      "id": "http-standard",
+      "title": "IETF · HTTP response meanings",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15",
+      "period": "Protocol reference",
+      "providers": [],
+      "description": "A redirect offers a different location. A forbidden response declines access. Both are ordinary web operations too.",
+      "limitations": "An HTTP status alone cannot identify a decision maker."
+    },
+    {
+      "id": "tls-standard",
+      "title": "IETF · TLS alerts and secure setup",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-6",
+      "period": "Protocol reference",
+      "providers": [],
+      "description": "TLS peers can report an error and end setup for reasons including incompatible settings and certificate problems.",
+      "limitations": "An alert can come from the intended server. A protocol definition supplies no evidence of interference in Iran."
+    }
+  ],
+  "incidents": [
+    {
+      "id": "rate-2011",
+      "title": "A prolonged slowdown in downloads",
+      "from": "2011-11-30",
+      "to": "2012-08-15",
+      "description": "Measurement Lab tests showed a large drop in download throughput across several networks. The researchers considered a sustained rate limit a possible cause.",
+      "limits": "The measured decline describes the participating tests. Provider A and the chosen rate are examples. A slowdown can have other causes.",
+      "sources": [
+        "mlab12"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "A slower stream on one provider",
+          "seconds": 12,
+          "rules": [
+            {
+              "id": "bandwidth",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate-2012",
+      "title": "Another fall in measured download speed",
+      "from": "2012-10-04",
+      "to": "2012-11-22",
+      "description": "The same study identified a second period of lower throughput. The two intervals were separated by a gap.",
+      "limits": "The local comparison uses two affected groups and one control. Their rates and group sizes are fictional. The reset is a lab control.",
+      "sources": [
+        "mlab12"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "Two providers at a lower test rate",
+          "seconds": 12,
+          "rules": [
+            {
+              "id": "bandwidth",
+              "clients": [
+                "provider:a",
+                "provider:b"
+              ],
+              "value": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web-2014",
+      "title": "Different routes to a web notice",
+      "from": "2014-09-22",
+      "to": "2017-09-04",
+      "description": "A multi-year study found restrictions delivered through changed DNS answers and replacement web pages. Some refusals also came from services outside Iran.",
+      "limits": "Compare two example groups side by side. The study did not observe a single continuous event or measure every service on every provider.",
+      "sources": [
+        "ooni17"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "One notice via DNS and another via HTTP",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "dns-redirect",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "http",
+              "clients": [
+                "provider:b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "messaging-2018",
+      "title": "Messaging access differs across providers",
+      "from": "2017-12-31",
+      "to": "2018-01-02",
+      "description": "OONI recorded Telegram failures on MCI by 31 December, on Pars Online by 1 January, and on Irancell by 2 January. The Irancell checks still worked on 1 January.",
+      "limits": "The steps follow observation order. A missing earlier test leaves the exact onset uncertain. Fictional groups and connection waits approximate an app failure without recreating the app.",
+      "sources": [
+        "ooni18"
+      ],
+      "providers": [
+        "MCI",
+        "Irancell",
+        "Pars Online"
+      ],
+      "steps": [
+        {
+          "label": "A first affected group",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "tcp-drop",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "A second group shows failures",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "tcp-drop",
+              "clients": [
+                "provider:a",
+                "provider:b"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "All three test groups show failures",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "tcp-drop",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "november-2019",
+      "title": "A nationwide blackout with domestic access",
+      "from": "2019-11-16",
+      "to": "2019-11-21",
+      "description": "IODA found that mobile connectivity fell first on 16 November. Fixed networks followed at different times. Many people could still use domestic services. Recovery signals appeared on 21 November.",
+      "limits": "The lab compresses several types of disruption into a route change. Successful local DNS is a test control. The evidence does not guarantee fresh domestic resolution for every subscriber.",
+      "sources": [
+        "ioda19",
+        "ioda26"
+      ],
+      "providers": [
+        "MCI",
+        "Irancell",
+        "RighTel",
+        "Shatel",
+        "Pars Online",
+        "TCI"
+      ],
+      "steps": [
+        {
+          "label": "First provider loses outside access",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "regional",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Outside access lost across the lab",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "shutdown",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Partial return of access",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "regional",
+              "clients": [
+                "provider:b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dot-2020",
+      "title": "Encrypted name lookups vary by resolver",
+      "from": "2020-05-29",
+      "to": "2020-05-30",
+      "description": "OONI tested DNS over TLS on MCI, Irancell, TCI and Shatel. Some resolver connections failed while others succeeded, with many failures during secure setup.",
+      "limits": "The lab offers one example interruption and two comparison providers. These fictional assignments do not reproduce the study’s resolver-by-provider table.",
+      "sources": [
+        "dot20"
+      ],
+      "providers": [
+        "MCI",
+        "Irancell",
+        "TCI",
+        "Shatel"
+      ],
+      "steps": [
+        {
+          "label": "Secure resolver unavailable for one group",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "dns-dot",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kurdistan-2022",
+      "title": "A regional disruption in Kurdistan",
+      "from": "2022-09-19",
+      "to": "2022-09-19",
+      "description": "IODA and Cloudflare reported an interruption affecting Kurdistan. Other regional incidents followed on different dates.",
+      "limits": "North is a fictional region. The date marks the observation. The route change and the exact overlap across three providers are illustrative.",
+      "sources": [
+        "region22"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "One simulated region loses outside access",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "regional",
+              "clients": [
+                "region:north"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doh-2022",
+      "title": "Access to encrypted DNS changes",
+      "from": "2022-09-20",
+      "to": "2022-09-20",
+      "description": "OONI reported changes in access to DNS over HTTPS services. Some clients received unexpected addresses. Others encountered problems during secure setup.",
+      "limits": "The date marks a change in the evidence. The lab uses different groups to compare the two stages. It adds an endpoint denial as an explicit alternative with no historical attribution.",
+      "sources": [
+        "doh22"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "Three ways a secure lookup can fail",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "dns-wrong",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "tls-name",
+              "clients": [
+                "provider:b"
+              ]
+            },
+            {
+              "id": "dns-doh",
+              "clients": [
+                "provider:c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile-2022",
+      "title": "Repeated evening outages on mobile networks",
+      "from": "2022-09-21",
+      "to": "2022-10-03",
+      "description": "MCI, Irancell and RighTel lost access repeatedly in the evenings. Some fixed-line traffic on TCI increased. Connectivity returned between the affected periods.",
+      "limits": "Two short cycles represent thirteen evenings. Provider A stands for the affected group. B and C supply comparison traffic. The historical measurements leave the forwarding mechanism open.",
+      "sources": [
+        "mobile22"
+      ],
+      "providers": [
+        "MCI",
+        "Irancell",
+        "RighTel",
+        "TCI"
+      ],
+      "steps": [
+        {
+          "label": "First evening interruption",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Daytime access returns",
+          "seconds": 8,
+          "rules": []
+        },
+        {
+          "label": "Another evening interruption",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quic-2022",
+      "title": "A sudden fall in HTTP/3 traffic",
+      "from": "2022-09-22",
+      "to": "2022-09-22",
+      "description": "Cloudflare recorded a steep drop in the share of HTTP/3 and QUIC traffic from Iran. Conventional web requests could still contribute to the observed traffic.",
+      "limits": "The date marks the drop. The lab comparison uses a UDP message to illustrate loss of one protocol. It does not measure real HTTP/3 availability.",
+      "sources": [
+        "quic22"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "UDP comparison fails while secure web traffic continues",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "quic-example",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "address-family-2022",
+      "title": "IPv6 access diverges on Irancell",
+      "from": "2022-09-22",
+      "to": "2022-10-02",
+      "description": "On Irancell, clients that could reach IPv4 destinations had trouble reaching IPv6 destinations. Several measurement systems recorded a disruption.",
+      "limits": "The joint report summarizes this interval across datasets. Provider A represents the contrast. The second local exchange runs over IPv4 and cannot measure IPv6.",
+      "sources": [
+        "v622"
+      ],
+      "providers": [
+        "Irancell"
+      ],
+      "steps": [
+        {
+          "label": "A comparison path fails for Provider A",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "ipv6-example",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "khuzestan-2022",
+      "title": "An interruption in Khuzestan",
+      "from": "2022-10-16",
+      "to": "2022-10-16",
+      "description": "The joint report describes an interruption concentrated in Khuzestan on 16 October. This was separate from the earlier Kurdistan observations.",
+      "limits": "South is a fictional group. The local scenario models lost international access. The sources cannot establish that all domestic services remained available.",
+      "sources": [
+        "region22"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "Outside access lost in the simulated South",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "regional",
+              "clients": [
+                "region:south"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dns-2024",
+      "title": "External observations of changed DNS replies",
+      "from": "2024-11-15",
+      "to": "2024-11-15",
+      "description": "IRBlock observed forged DNS messages across many tested addresses, including TCI’s network. HTTP responses also showed block pages on many of the same addresses.",
+      "limits": "This is one external observation day. The lab uses two groups to keep each failure stage visible. Its groups are independent of the addresses in the study.",
+      "sources": [
+        "irblock25",
+        "irblock26"
+      ],
+      "providers": [
+        "TCI"
+      ],
+      "steps": [
+        {
+          "label": "Two different signals on two test groups",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "dns-wrong",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "http",
+              "clients": [
+                "provider:b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "june-2025",
+      "title": "From limited disruption to widespread outages",
+      "from": "2025-06-13",
+      "to": "2025-06-25",
+      "description": "Service measurements from outside Iran found that disruptions spread in stages and receded unevenly. A team with a server inside Iran lost access on 18 June. Other sources saw a partial return from 21 June. The team regained its connection on 25 June.",
+      "limits": "The lab compresses the broad sequence. Inbound and outbound availability can differ. The provider groups, timing and exact mix of simulated losses are assumptions. No observations fill the gap at the team’s server.",
+      "sources": [
+        "june25",
+        "june25ext",
+        "ioda26"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "Some protocols become unreliable",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "quic-example",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "dns-tcp",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Outside traffic drops for more clients",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "provider:a",
+                "provider:b"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Broad interruption with routes present",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Some groups reconnect first",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "messaging-2025",
+      "title": "A messaging service fails during secure setup",
+      "from": "2025-06-15",
+      "to": "2025-07-12",
+      "description": "Many WhatsApp tests on MCI and TCI made a TCP connection and then stalled during TLS. The change overlapped a wider outage and continued after connectivity began returning.",
+      "limits": "OONI observed many more tests on these two networks than on others. The lab uses a name-based TLS error to illustrate a possible location of the failure. The original report describes timeouts.",
+      "sources": [
+        "whatsapp25"
+      ],
+      "providers": [
+        "MCI",
+        "TCI"
+      ],
+      "steps": [
+        {
+          "label": "Secure setup fails on two example groups",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "tls-name",
+              "clients": [
+                "provider:a",
+                "provider:b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefix-2025-before",
+      "title": "A packet sample before the main interruption",
+      "from": "2025-06-17",
+      "to": "2025-06-17",
+      "description": "REA found DNS replies, TLS greetings and HTTP denials in the first 4,500 input frames. The research team also reported disrupted DNS over TCP and QUIC in its wider pre-shutdown measurements.",
+      "limits": "The two extra protocol checks illustrate findings from the paper. The sample alone supplies no cause for an HTTP 403 and no reliable measure of national availability.",
+      "sources": [
+        "june2025-before",
+        "june25"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "Compare name lookups, web denials and the QUIC model",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "dns-tcp",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "http",
+              "clients": [
+                "provider:b"
+              ]
+            },
+            {
+              "id": "quic-example",
+              "clients": [
+                "provider:c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefix-2025-after",
+      "title": "A second packet sample after access returned",
+      "from": "2025-06-28",
+      "to": "2025-06-28",
+      "description": "The 28 June excerpt contains queries and TLS greetings. No DNS reply flag appears in the selected fields. The wider paper describes UDP instability after the shutdown.",
+      "limits": "This is a separate sample from 17 June. Deliberate silence is a test hypothesis. Packet loss, the observation point or the end of the excerpt can also explain missing replies.",
+      "sources": [
+        "june2025-after",
+        "june25"
+      ],
+      "providers": [],
+      "steps": [
+        {
+          "label": "Withheld reply and UDP loss as separate hypotheses",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "dns-silence",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "udp-drop",
+              "clients": [
+                "provider:b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "january-2026",
+      "title": "Protocol changes precede a national traffic collapse",
+      "from": "2025-12-31",
+      "to": "2026-01-27",
+      "description": "Cloudflare saw HTTP/3 use fall on Irancell and then TCI. Traffic across major providers, including MCI, fell sharply on 8 January. IODA reported a brief rise on 18 January and stronger recovery signals on 24 and 27 January.",
+      "limits": "The early protocol signal does not prove what caused the wider disruption. The lab uses a UDP model and simplified destination exceptions. Historical routing visibility and traffic recovery followed different schedules.",
+      "sources": [
+        "jan26",
+        "ioda26",
+        "planes26"
+      ],
+      "providers": [
+        "Irancell",
+        "TCI",
+        "MCI"
+      ],
+      "steps": [
+        {
+          "label": "The protocol comparison changes on one provider",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "quic-example",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "A second provider shows the decline",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "quic-example",
+              "clients": [
+                "provider:a",
+                "provider:b"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Outside traffic largely stops",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Selected access returns",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "allowlist",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "More of the test network reconnects",
+          "seconds": 8,
+          "rules": [
+            {
+              "id": "allowlist",
+              "clients": [
+                "provider:a"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "may-2026",
+      "title": "Only part of international traffic returns",
+      "from": "2026-02-28",
+      "to": "2026-05-27",
+      "description": "Cloudflare recorded a major fall on 28 February. Traffic on MCI, Irancell, RighTel and TCI increased on 26 May. RANDLab found changes in which connections succeeded around that date.",
+      "limits": "The lab first stops outside delivery, then opens one destination for some clients. The fictional grid cannot estimate the share of people online. The final lab reset makes no claim that restoration was complete.",
+      "sources": [
+        "may26",
+        "rand26",
+        "planes26"
+      ],
+      "providers": [
+        "MCI",
+        "Irancell",
+        "RighTel",
+        "TCI"
+      ],
+      "steps": [
+        {
+          "label": "Outside routes exist but delivery stops",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "outage-drop",
+              "clients": [
+                "all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Some clients regain limited outside access",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "allowlist",
+              "clients": [
+                "provider:a",
+                "provider:b"
+              ]
+            },
+            {
+              "id": "outage-drop",
+              "clients": [
+                "provider:c"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Remaining restrictions differ across clients",
+          "seconds": 10,
+          "rules": [
+            {
+              "id": "allowlist",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "tls-name",
+              "clients": [
+                "provider:b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "september-2026",
+      "title": "Web restrictions remain visible from outside",
+      "from": "2026-09-15",
+      "to": "2026-09-15",
+      "description": "IRBlock recorded forged DNS replies and replacement HTTP pages. It also reported preliminary evidence of resets on secure connections. The TCI comparison specifically concerns DNS.",
+      "limits": "The lab separates three effects across its three providers. No historical source assigns them to those groups. The observers changed their sample and method since 2024, so the two dates cannot establish a trend.",
+      "sources": [
+        "irblock26"
+      ],
+      "providers": [
+        "TCI"
+      ],
+      "steps": [
+        {
+          "label": "Three examples on separate test providers",
+          "seconds": 9,
+          "rules": [
+            {
+              "id": "dns-redirect",
+              "clients": [
+                "provider:a"
+              ]
+            },
+            {
+              "id": "http",
+              "clients": [
+                "provider:b"
+              ]
+            },
+            {
+              "id": "tls-reset",
+              "clients": [
+                "provider:c"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

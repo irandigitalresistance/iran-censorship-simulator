@@ -1,0 +1,46 @@
+# Local recordings, reports, and build outputs
+/var/
+experiments/
+references/
+private-feedback/
+*.pcap
+*.pcapng
+*.pcap.gz
+*.pcapng.gz
+*.cap
+*.har
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.jsonl
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Local configuration and credentials
+.env
+.env.*
+*.local.json
+.ssh/
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor, Python, and platform files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+._*
+Thumbs.db

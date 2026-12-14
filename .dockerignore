@@ -1,0 +1,11 @@
+*
+!lab/
+!lab/**
+!Dockerfile
+!evidence/
+!evidence/*.json
+!volunteer/
+!volunteer/__init__.py
+!volunteer/report.py
+**/__pycache__/
+**/*.pyc
