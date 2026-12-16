@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from . import networks
 from .engine import Collector, has_proxy, optional_fields
 from .profile import load_profile
 from .report import REGIONS, report_json, save_report
@@ -77,6 +78,8 @@ class Work(QThread):
         try:
             if self.task == "verify":
                 self.result = self.collector.verify()
+            elif self.task == "packets":
+                self.result = self.collector.packet_summary(self.online)
             else:
                 self.result = self.collector.collect(self.online, self.progress.emit)
         except (OSError, ValueError, RuntimeError):
@@ -92,6 +95,7 @@ class Window(QMainWindow):
         self.worker = None
         self.report = None
         self.export = None
+        self.capture_summary = None
         self.closing = False
         self.lang = default_language()
         self.current_progress = None
@@ -206,6 +210,10 @@ class Window(QMainWindow):
         self.provider_input.setPlaceholderText("AS12345")
         self.provider_input.setMaxLength(12)
         self.provider_input.textChanged.connect(self.preview)
+        self.isp_label = label()
+        self.isp_choice = QComboBox()
+        self.isp_label.setBuddy(self.isp_choice)
+        self.isp_choice.currentIndexChanged.connect(self.preview)
         self.region_label = label()
         self.region = QComboBox()
         self.region_label.setBuddy(self.region)
@@ -213,8 +221,15 @@ class Window(QMainWindow):
         layout.addWidget(self.provider_label)
         layout.addWidget(self.provider_choice)
         layout.addWidget(self.provider_input)
+        layout.addWidget(self.isp_label)
+        layout.addWidget(self.isp_choice)
         layout.addWidget(self.region_label)
         layout.addWidget(self.region)
+        self.capture_add = QPushButton()
+        self.capture_add.clicked.connect(self.add_capture)
+        self.capture_remove = QPushButton()
+        self.capture_remove.clicked.connect(self.remove_capture)
+        layout.addLayout(buttons(self.capture_add, self.capture_remove))
         self.json_view = QPlainTextEdit()
         self.json_view.setReadOnly(True)
         self.json_view.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
@@ -242,12 +257,15 @@ class Window(QMainWindow):
             (self.offline_button, "offline"), (self.online_button, "online"),
             (self.stop_button, "stop"), (self.review_title, "review"), (self.details, "details"),
             (self.provider_label, "provider"), (self.region_label, "region"),
+            (self.isp_label, "reported_isp"), (self.capture_add, "capture_add"),
+            (self.capture_remove, "capture_remove"),
             (self.restart, "restart"), (self.save, "save"),
         )
         for widget, key in values:
             widget.setText(self.t(key))
         self.provider_input.setAccessibleName(self.t("provider"))
         self.provider_choice.setAccessibleName(self.t("provider"))
+        self.isp_choice.setAccessibleName(self.t("reported_isp"))
         self.region.setAccessibleName(self.t("region"))
         self.json_view.setAccessibleName(self.t("details"))
         self.contact.setText(
@@ -278,7 +296,8 @@ class Window(QMainWindow):
     def fill_choices(self):
         previous_provider = self.provider_choice.currentData()
         previous_region = self.region.currentData()
-        for choice in (self.provider_choice, self.region):
+        previous_isp = self.isp_choice.currentData()
+        for choice in (self.provider_choice, self.region, self.isp_choice):
             choice.blockSignals(True)
             choice.clear()
         self.provider_choice.addItem(self.t("omit_provider"), "")
@@ -288,7 +307,13 @@ class Window(QMainWindow):
         self.region.addItem(self.t("omit_region"), "")
         for key in REGIONS:
             self.region.addItem(self.t(key), key)
-        for choice, previous in ((self.provider_choice, previous_provider), (self.region, previous_region)):
+        for key, item in sorted(networks.catalog()["provinces"].items(), key=lambda row: row[1][self.lang]):
+            self.region.addItem(item[self.lang] + " · " + key.upper(), key)
+        self.isp_choice.addItem(self.t("omit_provider"), "")
+        for key, item in sorted(networks.catalog()["providers"].items(), key=lambda row: row[1][self.lang]):
+            self.isp_choice.addItem(item[self.lang], key)
+        for choice, previous in ((self.provider_choice, previous_provider), (self.region, previous_region),
+                                 (self.isp_choice, previous_isp)):
             choice.setCurrentIndex(max(0, choice.findData(previous)))
             choice.blockSignals(False)
 
@@ -347,6 +372,12 @@ class Window(QMainWindow):
         if self.closing:
             self.close()
             return
+        if worker.task == "packets":
+            self.capture_summary = worker.result
+            self.preview()
+            if worker.result is None:
+                self.notice.setText(self.t("capture_unavailable"))
+            return
         if worker.result is None:
             self.reset()
             self.start_notice.setText(self.t("run_error"))
@@ -383,23 +414,47 @@ class Window(QMainWindow):
         self.report_counts.setText(
             self.t("report_counts").format(ran=ran, ok=ok, skipped=len(attempts) - ran)
         )
-        provider = ""
+        provider, observed = "", ""
         if source == "lookup":
-            provider = self.collector.network.provider
+            observed = self.collector.network.provider
         elif source == "self-reported":
             provider = self.provider_input.text()
         notice = ""
+        place = self.region.currentData() or ""
         try:
-            self.export = optional_fields(self.report, provider=provider, source=source, region=self.region.currentData())
+            self.export = optional_fields(self.report, provider=provider, source=source,
+                                          region=place if place in REGIONS else "",
+                                          province=place if place.startswith("ir-") else "",
+                                          reported_isp=self.isp_choice.currentData() or "",
+                                          observed_asn=observed, packet_summary=self.capture_summary)
+            preview = report_json(self.export)
         except ValueError:
             self.export = None
             notice = self.t("invalid_provider")
         if self.export is not None:
-            preview = report_json(self.export)
             if self.json_view.toPlainText() != preview:
                 self.json_view.setPlainText(preview)
         self.notice.setText(notice)
-        self.save.setEnabled(self.export is not None)
+        self.capture_add.setVisible(self.report["mode"] == "online")
+        self.capture_add.setEnabled(self.worker is None)
+        self.capture_remove.setVisible(self.capture_summary is not None)
+        self.restart.setEnabled(self.worker is None)
+        self.save.setEnabled(self.export is not None and self.worker is None)
+
+    def add_capture(self):
+        if self.worker is not None:
+            return
+        source, _ = QFileDialog.getOpenFileName(self, self.t("capture_add"), "",
+                                                "Packet captures (*.pcap *.pcapng *.cap)")
+        if source:
+            self.worker = Work(self.collector, "packets", Path(source), self)
+            self.worker.finished.connect(self.work_done)
+            self.preview()
+            self.worker.start()
+
+    def remove_capture(self):
+        self.capture_summary = None
+        self.preview()
 
     def save_zip(self):
         if self.export is None:
@@ -421,10 +476,14 @@ class Window(QMainWindow):
             self.notice.setText(self.t("saved"))
 
     def reset(self):
+        if self.worker is not None:
+            return
         self.collector = self.report = self.export = None
+        self.capture_summary = None
         self.provider_input.clear()
         self.provider_choice.setCurrentIndex(0)
         self.region.setCurrentIndex(0)
+        self.isp_choice.setCurrentIndex(0)
         self.json_view.clear()
         self.consent.setChecked(False)
         self.use_lookup.setChecked(False)

@@ -253,6 +253,12 @@ window.LabGuide = (() => {
       ui.build({title: method.title, transfer_site: ui.topology.sites[target] ? target : "allowed",
         steps: [{label: "Apply the method", seconds: 8, rules: [rule]}]});
     }, "primary"));
+    if (method.id === "https" && ui.topology.methods.some(item => item.id === "tls-timeout")) {
+      actions.append(ui.button("Prepare handshake timeout", () => ui.build({
+        title: "TLS handshake timeout", steps: [{label: "Withhold the fixture reply", seconds: 8,
+          rules: [{id: "tls-timeout", clients: ["region:north"]}]}],
+      })));
+    }
     const packetEvidence = ui.button("Open packet evidence", () => ui.navigate("evidence"), "table-link");
     actions.append(packetEvidence);
     foot.append(ui.element("h3", "From an observation to a test"), ui.element("p", fidelity), actions);
@@ -353,6 +359,23 @@ window.LabGuide = (() => {
     const panels = [header, section("Observed networks", sourceScope),
       section("Coverage and uncertainty", event.limits),
       section("Historical sources", sourceList(event.sources))];
+    if (event.evidence_mode === "documented-scope") {
+      function providerLabel(id) {
+        return Object.values(ui.topology.providers || {}).find(provider => provider.id === id)?.name ||
+          ({mci: "MCI", irancell: "Irancell", "pars-online": "Pars Online", rightel: "RighTel", tci: "TCI"})[id] || id;
+      }
+      const providers = [...new Set([...event.steps.flatMap(step => [
+        ...(step.observed_providers || []), ...(step.comparison_providers || []),
+      ]), ...Object.values(ui.topology.providers || {}).map(value => value.id).filter(Boolean)])];
+      const rows = providers.map(provider => [providerLabel(provider), ...event.steps.map(step =>
+        step.observed_providers?.includes(provider) ? "Disrupted" :
+          step.comparison_providers?.includes(provider) ?
+            (event.id === "messaging-2018" ? "Accessible in test" : "Comparison network") :
+            "No matching result")]);
+      const wrap = ui.element("div", undefined, "table-scroll");
+      wrap.append(ui.table(["Provider", ...event.steps.map(step => step.observed_date || step.label)], rows, ""));
+      panels.push(section("Reported outcomes", wrap));
+    }
     if (event.steps?.length) panels.push(playbackPreview(event));
     else panels.push(section("Lab playback", "The evidence describes this event without a runnable preset."));
     detail.replaceChildren(...panels);
@@ -374,8 +397,16 @@ window.LabGuide = (() => {
     const list = ui.element("ol", undefined, "playback-steps");
     const open = ui.button("Prepare lab recording", () => {
       const steps = snapshot ? [event.steps[Number(select.value)]] : event.steps;
-      ui.build({title: event.title, reference: event.id, steps, snapshot: snapshot ? Number(select.value) : null});
+      ui.build({title: event.title, preset: event.id, description: event.limits,
+        reference: event.id, steps, snapshot: snapshot ? Number(select.value) : null});
     }, "primary");
+    const hypothetical = event.variant_steps?.length ? ui.button("Prepare hypothetical variant", () => {
+      const stepIndex = snapshot ? Number(select.value) : null;
+      const title = event.title + " · Hypothetical";
+      ui.build({title, preset: event.id + "-variant", description: "Local example assignments for gaps in the evidence.",
+        reference: event.id, steps: stepIndex == null ? event.variant_steps : [event.variant_steps[stepIndex]],
+        snapshot: stepIndex});
+    }) : null;
     function selectMode(next) {
       snapshot = next;
       continuous.setAttribute("aria-pressed", String(!snapshot));
@@ -388,12 +419,15 @@ window.LabGuide = (() => {
     }
     for (const step of event.steps) {
       const item = ui.element("li");
-      item.append(ui.element("strong", step.label), ui.element("small", step.seconds + " s of lab time"));
+      item.append(ui.element("strong", step.label), ui.element("small", [
+        step.observed_date, step.seconds + " s of lab time",
+      ].filter(Boolean).join(" · ")));
       list.append(item);
     }
     selectMode(false);
     preview.append(ui.element("h3", "Explore this event in the lab"), modes, description, field, list, open,
       ui.element("small", "Historical dates describe the source. The durations here apply to the local simulation."));
+    if (hypothetical) preview.append(hypothetical);
     return preview;
   }
 

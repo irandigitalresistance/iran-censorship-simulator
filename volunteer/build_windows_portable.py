@@ -48,7 +48,8 @@ def assemble(archive, wheels, profile_path, destination):
         ], check=True)
         collector = packages / "volunteer"
         collector.mkdir()
-        for name in ("__init__.py", "__main__.py", "desktop.py", "engine.py", "profile.py", "report.py", "strings.py"):
+        for name in ("__init__.py", "__main__.py", "desktop.py", "engine.py", "profile.py", "report.py", "strings.py",
+                     "networks.py", "networks.json", "packets.py"):
             shutil.copy2(PACKAGE / name, collector)
         shutil.copy2(profile_path, collector / "profile.json")
         scripts = {

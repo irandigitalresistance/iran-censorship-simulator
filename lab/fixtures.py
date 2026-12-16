@@ -119,6 +119,7 @@ def start_web(agent, site):
         method = "TLS fixture close" if rule == "https" else {
             "tls-name": "TLS server name restriction", "tls-alert": "TLS alert",
             "tls-reset": "TLS connection reset", "tls-trust": "TLS certificate name",
+            "tls-timeout": "TLS handshake timeout",
             "dns-dot": "DNS over TLS interruption",
         }[rule]
         agent.emit("decision", state=state, source=source, site=site, protocol="TLS",
@@ -143,7 +144,7 @@ def start_web(agent, site):
         if port == t.DOT_PORT:
             rule = match_source(state, peer[0], site, "dns-dot")
         else:
-            rule = match_source(state, peer[0], site, "https", "tls-reset", "tls-trust")
+            rule = match_source(state, peer[0], site, "https", "tls-reset", "tls-trust", "tls-timeout")
         key = rule["id"] if rule else ""
         if key == "tls-trust":
             tls_verdict(state, *peer[:2], port, key, "Lab endpoint offered a certificate for different.test")
@@ -157,6 +158,10 @@ def start_web(agent, site):
             if key == "tls-reset":
                 connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
                 detail = "Lab endpoint reset its own connection after ClientHello"
+            elif key == "tls-timeout":
+                tls_verdict(state, *peer[:2], port, key, "The fixture withheld its handshake reply")
+                time.sleep(2.2)
+                return None
             else:
                 detail = "Fixture closed after ClientHello"
             tls_verdict(state, *peer[:2], port, key, detail)

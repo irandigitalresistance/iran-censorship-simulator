@@ -6,6 +6,7 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import networks
 from .engine import Collector, has_proxy, optional_fields
 from .profile import load_profile
 from .report import REGIONS, report_json, save_report
@@ -25,7 +26,7 @@ def stop_on_interrupt(cancelled):
         signal.signal(signal.SIGINT, previous)
 
 
-def start_session(profile, lang, output, ask=input, say=print):
+def start_session(profile, lang, output, ask=input, say=print, *, capture=None):
     def t(key):
         return translate(lang, key)
 
@@ -69,28 +70,32 @@ def start_session(profile, lang, output, ask=input, say=print):
     if collector.network.provider:
         say(f"{t('lookup_provider')}  {collector.network.provider}")
 
-    region = ""
-    provider = ""
-    source = ""
     while True:
-        provider = ask(t("provider_prompt") + "\n> ").strip()
-        source = "self-reported"
-        if provider == "-" and collector.network.provider:
-            provider, source = collector.network.provider, "lookup"
-        try:
-            with_provider = optional_fields(report, provider=provider, source=source)
+        choice = ask(t("provider_prompt") + "\n> ").strip()
+        reported_isp = networks.choose_provider(choice)
+        provider = choice.upper() if networks.ASN.fullmatch(choice.upper()) and not reported_isp else ""
+        if not choice or provider or reported_isp or choice == "-" and collector.network.provider:
             break
-        except ValueError:
-            say(t("invalid_provider"))
+        say(t("invalid_provider"))
+    observed = ""
+    if collector.network.provider and (choice == "-" or confirm(t("share_lookup"), ask)):
+        observed = collector.network.provider
     say(" / ".join(REGIONS))
     while True:
-        region = ask(t("region_prompt") + "\n> ").strip().casefold()
-        region = next((key for key in REGIONS if t(key).casefold() == region), region)
-        try:
-            report = optional_fields(with_provider, provider=provider, source=source, region=region)
+        choice = ask(t("region_prompt") + "\n> ").strip()
+        location = networks.choose_location(choice)
+        if not choice or location:
             break
-        except ValueError:
-            say(t("invalid_region"))
+        say(t("invalid_region"))
+    packet_summary = None
+    if capture:
+        try:
+            packet_summary = collector.packet_summary(capture)
+        except (OSError, ValueError):
+            say(t("capture_unavailable"))
+    report = optional_fields(report, provider=provider, source="self-reported", reported_isp=reported_isp,
+                             observed_asn=observed, region=location if location in REGIONS else "",
+                             province=location if location.startswith("ir-") else "", packet_summary=packet_summary)
     say(t("review"))
     say(t("details"))
     say(report_json(report))
@@ -114,17 +119,26 @@ def main(argv=None):
     parser.add_argument("--language", choices=("en", "fa"), default=default_language())
     parser.add_argument("--profile", type=Path, help="Use an organizer-provided HTTPS diagnostic profile")
     parser.add_argument("--output", help="Set the ZIP location. Saving still requires consent.")
+    parser.add_argument("--capture", type=Path, help="Analyze a saved capture of this session locally")
+    parser.add_argument("--list-providers", action="store_true", help="List named providers without running a check")
+    parser.add_argument("--list-locations", action="store_true", help="List regions and province codes without running a check")
     args = parser.parse_args(argv)
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    if args.list_providers or args.list_locations:
+        data = networks.catalog()
+        records = data["providers"] if args.list_providers else data["regions"] | data["provinces"]
+        for key, item in records.items():
+            print(f"{key}  {item[args.language]}")
+        return 0
     try:
         profile = load_profile(args.profile)
     except (OSError, ValueError):
         print(translate(args.language, "profile_error"), file=sys.stderr)
         return 1
     try:
-        return start_session(profile, args.language, args.output)
+        return start_session(profile, args.language, args.output, capture=args.capture)
     except (EOFError, KeyboardInterrupt):
         print("\n" + translate(args.language, "discarded"))
         return 0

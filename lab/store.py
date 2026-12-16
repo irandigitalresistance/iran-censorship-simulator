@@ -1,5 +1,6 @@
 """SQLite evidence index and bounded packet archive."""
 
+from collections import OrderedDict
 import json
 import queue
 import re
@@ -29,6 +30,7 @@ class Store:
         self.recordings.mkdir(parents=True, exist_ok=True)
         (root / "references").mkdir(exist_ok=True)
         self.lock = threading.RLock()
+        self.client_labels = OrderedDict()
         self.quota_lock = threading.Lock()
         self.packet_queue = queue.Queue(maxsize=1024)
         self.packet_error = None
@@ -49,7 +51,7 @@ class Store:
                 time_ms INTEGER NOT NULL, received_ms INTEGER NOT NULL,
                 phase TEXT, kind TEXT NOT NULL, client TEXT, protocol TEXT, site TEXT,
                 method TEXT, outcome TEXT, request TEXT, flow TEXT, dns_flow TEXT, body TEXT NOT NULL,
-                step_id TEXT, rule_id TEXT
+                step_id TEXT, rule_id TEXT, reason TEXT, session_index INTEGER
             );
             CREATE INDEX IF NOT EXISTS run_events ON events(run, id);
             CREATE INDEX IF NOT EXISTS event_flow ON events(run, flow);
@@ -65,9 +67,10 @@ class Store:
         """)
         with self.db:
             columns = {row["name"] for row in self.db.execute("PRAGMA table_info(events)")}
-            for column in ("step_id", "rule_id"):
+            for column, kind in (("step_id", "TEXT"), ("rule_id", "TEXT"),
+                                 ("reason", "TEXT"), ("session_index", "INTEGER")):
                 if column not in columns:
-                    self.db.execute(f"ALTER TABLE events ADD COLUMN {column} TEXT")
+                    self.db.execute(f"ALTER TABLE events ADD COLUMN {column} {kind}")
             self.db.execute("UPDATE runs SET end_ms=?, status='incomplete', note='Controller restarted during the recording' "
                             "WHERE status='active'", (unix_now(),))
         self.refresh_space()
@@ -118,20 +121,31 @@ class Store:
         with self.lock, self.db:
             self.db.execute("INSERT INTO runs(id,start_ms,status,config) VALUES (?,?,'active',?)",
                             (run["run"], run["requested_ms"], json.dumps(run)))
+            self.cache_clients(run["run"], run.get("topology"))
 
     def update_config(self, key, changes):
         with self.lock, self.db:
             config = self.run(key)["config"] | changes
             self.db.execute("UPDATE runs SET config=? WHERE id=?", (json.dumps(config), key))
+            if "topology" in changes:
+                self.cache_clients(key, config["topology"])
+
+    def cache_clients(self, key, topology):
+        clients = topology.get("clients", ()) if topology else ()
+        self.client_labels[key] = ({row["name"]: row for row in clients}, {row["ip"]: row for row in clients})
+        self.client_labels.move_to_end(key)
+        if len(self.client_labels) > 4:
+            self.client_labels.popitem(last=False)
 
     @staticmethod
     def hydrate(row):
         return dict(row) | {"config": json.loads(row["config"])}
 
-    def list_runs(self):
+    def list_runs(self, *, include_trials=True):
         with self.lock:
             return [self.hydrate(row) for row in self.db.execute(
-                "SELECT * FROM runs ORDER BY start_ms DESC LIMIT 100")]
+                "SELECT * FROM runs WHERE ? OR NOT COALESCE(json_extract(config, '$.trial'),0) "
+                "ORDER BY start_ms DESC LIMIT 100", (include_trials,))]
 
     def run(self, key):
         with self.lock:
@@ -156,7 +170,7 @@ class Store:
 
     def trial_events(self, run, kind):
         with self.lock:
-            rows = self.db.execute("""SELECT * FROM events WHERE run=? AND kind=? ORDER BY time_ms,id LIMIT 4000""",
+            rows = self.db.execute("""SELECT * FROM events WHERE run=? AND kind=? ORDER BY time_ms,id""",
                                    (run, kind)).fetchall()
         return [self.row_event(row) for row in rows]
 
@@ -181,12 +195,16 @@ class Store:
                     return saved
             except (OSError, ValueError, AttributeError, KeyError):
                 pass
-        ordered = run["config"].get("format") == 2
+        config = run["config"]
+        version = config.get("format", 1)
+        topology = config.get("topology") or t.legacy_topology()
         return {
-            "format": f"filtering-lab/run-v{2 if ordered else 1}", "run": run,
-            "topology": run["config"].get("topology") or t.topology(), "captures": self.get_files(key),
+            "format": f"filtering-lab/run-v{version}", "run": run,
+            "topology": topology, "captures": self.get_files(key),
+            **({"initial_topology": config.get("initial_topology", topology),
+                "topology_changes": config.get("topology_changes", [])} if version == 3 else {}),
             "packet_counts": self.packet_counts(key),
-            "recorders": self.events(key, {"kind": "capture", "limit": 100}),
+            "recorders": self.trial_events(key, "capture"),
         }
 
     def capture_file(self, run, metadata):
@@ -238,21 +256,29 @@ class Store:
     def _insert(self, run, events):
         stamp = unix_now()
         rows = []
+        if run not in self.client_labels:
+            record = self.run(run)
+            self.cache_clients(run, record["config"].get("topology") if record else None)
+        by_name, by_ip = self.client_labels[run]
         for original in events:
             event = dict(original)
-            client = t.BY_IP.get(event.get("source")) or t.CLIENTS.get(event.get("client"))
+            client = by_ip.get(event.get("source")) or by_name.get(event.get("client"))
             if client:
-                event.update(client=client.name, provider=client.provider, region=client.region)
+                event["client"] = client["name"]
+                event.update({field: client[field] for field in ("provider", "region", "provider_id", "location")
+                              if field in client})
             when = event.get("time_ms", stamp)
             rows.append((event.get("uid"), run, when, stamp, event.get("phase"), event["kind"],
                          event.get("client"), event.get("protocol"), event.get("site"),
                          event.get("method"), event.get("outcome"), event.get("request"),
                          event.get("flow"), event.get("dns_flow"),
                          zlib.compress(json.dumps(event, separators=(",", ":")).encode(), 1),
-                         event.get("step_id"), event.get("rule_id")))
+                         event.get("step_id"), event.get("rule_id"), event.get("reason"),
+                         event.get("session_index")))
         self.db.executemany(
             "INSERT OR IGNORE INTO events(uid,run,time_ms,received_ms,phase,kind,client,protocol,site,method,"
-            "outcome,request,flow,dns_flow,body,step_id,rule_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows,
+            "outcome,request,flow,dns_flow,body,step_id,rule_id,reason,session_index) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows,
         )
 
     @staticmethod
@@ -311,16 +337,41 @@ class Store:
             ).fetchall()
         return [dict(row) for row in rows]
 
-    def summary(self, run):
+    def latest_probes(self, run, args):
+        extra, values = [], [run]
+        for field in ("site", "protocol", "phase", "step_id"):
+            if args.get(field):
+                extra.append(f"AND {field}=?")
+                values.append(args[field])
+        with self.lock:
+            rows = self.db.execute("""
+                SELECT * FROM (SELECT events.*, ROW_NUMBER() OVER (
+                    PARTITION BY client,site,protocol ORDER BY time_ms DESC,id DESC
+                ) AS recent FROM events WHERE run=? AND kind='probe' """ + " ".join(extra) +
+                ") WHERE recent=1", values).fetchall()
+        return [self.row_event(row) for row in rows]
+
+    def summary(self, run, filters=None):
+        filters = filters or {}
+        since = max(0, int(filters.get("since_ms", 0)))
+        until = min(9_000_000_000_000_000, int(filters.get("until_ms", 9_000_000_000_000_000)))
         with self.lock:
             grouped = [dict(row) for row in self.db.execute("""
-                SELECT phase,COALESCE(step_id,phase) AS step_id,client,site,protocol,outcome,COUNT(*) AS count
-                FROM events WHERE run=? AND kind='probe'
-                GROUP BY phase,step_id,client,site,protocol,outcome
-            """, (run,))]
+                SELECT phase,COALESCE(step_id,phase) AS step_id,client,site,protocol,outcome,
+                       reason,COUNT(*) AS count
+                FROM events WHERE run=? AND kind='probe' AND time_ms>=? AND time_ms<?
+                GROUP BY phase,step_id,client,site,protocol,outcome,reason
+            """, (run, since, until))]
             decisions = [dict(row) for row in self.db.execute("""
-                SELECT method,protocol,rule_id,COALESCE(step_id,phase) AS step_id,COUNT(*) AS count FROM events
-                WHERE run=? AND kind='decision' GROUP BY method,protocol,rule_id,step_id,phase ORDER BY count DESC
+                SELECT method,protocol,rule_id,client,site,phase,COALESCE(step_id,phase) AS step_id,COUNT(*) AS count
+                FROM events WHERE run=? AND kind='decision' AND time_ms>=? AND time_ms<?
+                GROUP BY method,protocol,rule_id,client,site,step_id,phase ORDER BY count DESC
+            """, (run, since, until))]
+            sessions = [self.row_event(row) for row in self.db.execute("""
+                SELECT * FROM events WHERE run=? AND kind='probe' AND session_index IS NOT NULL ORDER BY session_index,id
+            """, (run,))]
+            timeline = [dict(row) for row in self.db.execute("""
+                SELECT time_ms,phase,step_id FROM events WHERE run=? AND kind='change' ORDER BY time_ms,id
             """, (run,))]
             delay = [row[0] for row in self.db.execute("""
                 SELECT MAX(0,received_ms-time_ms) FROM events
@@ -328,7 +379,7 @@ class Store:
                 ORDER BY id DESC LIMIT 3000
             """, (run,))]
         delay.sort()
-        return {"probes": grouped, "decisions": decisions,
+        return {"probes": grouped, "decisions": decisions, "sessions": sessions, "timeline": timeline,
                 "ingest_p95_ms": delay[int((len(delay) - 1) * .95)] if delay else None,
                 "packets": self.packet_counts(run)}
 
@@ -346,6 +397,7 @@ class Store:
             if folder.exists():
                 shutil.rmtree(folder)
             self.release_capture(size)
+            self.client_labels.pop(run, None)
             with self.db:
                 for table in ("events", "counts", "files"):
                     self.db.execute(f"DELETE FROM {table} WHERE run=?", (run,))

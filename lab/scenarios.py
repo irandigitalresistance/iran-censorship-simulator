@@ -11,6 +11,15 @@ MAX_RULES = 32
 MAX_SECONDS = 600
 WEB = ("allowed", "restricted")
 NETWORK = ("outside",)
+SEQUENCE_OUTCOMES = {
+    "success": ("Success", None),
+    "reset": ("TCP reset during TLS setup", "tls-reset"),
+    "tls-close": ("TLS setup closed", "https"),
+    "dns-unexpected": ("Unexpected DNS answer", "dns-wrong"),
+    "dns-timeout": ("DNS timeout", "dns-silence"),
+    "http-denied": ("HTTP denial", "http"),
+    "tcp-timeout": ("TCP connection timeout", "tcp-drop"),
+}
 
 
 @dataclass(frozen=True)
@@ -43,6 +52,7 @@ METHODS = {
     "https": Method("TLS handshake close", "TLS", conflict="tls-response"),
     "tls-name": Method("TLS server name restriction", "TLS", conflict="tls-response", probe="TLS name"),
     "tls-reset": Method("TLS connection reset", "TLS", conflict="tls-response"),
+    "tls-timeout": Method("TLS handshake timeout", "TLS", conflict="tls-response"),
     "tls-alert": Method("TLS fatal alert", "TLS", conflict="tls-response"),
     "tls-trust": Method("Certificate name mismatch", "TLS", conflict="tls-response"),
     "udp-drop": Method("UDP drop", "Transport", probe="UDP"),
@@ -88,29 +98,44 @@ def label(value, default):
     return value.strip()
 
 
-def expand_clients(selectors):
-    if not isinstance(selectors, list) or not 1 <= len(selectors) <= len(t.CLIENTS) + len(t.SCOPES):
-        raise ValueError("Select at least one lab client for each method.")
-    result = set()
-    for selector in selectors:
-        if not isinstance(selector, str):
-            raise ValueError("Invalid client selection.")
-        if selector in t.CLIENTS:
-            result.add(selector)
-        elif selector in t.SCOPES:
-            result.update(c.name for c in t.CLIENTS.values() if t.in_scope(c, selector))
-        else:
-            raise ValueError("Select a client, provider or region from the simulation.")
-    return sorted(result)
+def expand_clients(selectors, roster=None):
+    roster = roster or t.ACTIVE
+    return sorted(client.name for client in roster.clients.values()
+                  if any(t.in_scope(client, selector) for selector in selectors))
+
+
+def resolve_rules(rules, roster=None, overrides=None):
+    roster = roster or t.ACTIVE
+    overrides = overrides or {}
+    resolved = []
+    terminal = {}
+    for rule in rules:
+        key, site, value = rule["id"], rule["site"], rule.get("value")
+        method = METHODS[key]
+        excluded = set(expand_clients(rule.get("except", []), roster))
+        clients = []
+        for client in expand_clients(rule.get("selectors", rule["clients"]), roster):
+            ignored = overrides.get(client, ())
+            if client in excluded or key in ignored or "all" in ignored:
+                continue
+            if method.conflict or method.parameter:
+                slot = (method.conflict or key, site, client)
+                occupied = terminal.get(slot)
+                if occupied is not None and occupied != (key, value):
+                    other = METHODS[occupied[0]].label
+                    raise ValueError(f"{other} and {method.label} conflict for {client} on {site}. Use separate steps.")
+                terminal[slot] = (key, value)
+            clients.append(client)
+        resolved.append(rule | {"clients": clients})
+    return resolved
 
 
 def normalize_rules(rules):
     if not isinstance(rules, list) or len(rules) > MAX_RULES:
         raise ValueError(f"Choose up to {MAX_RULES} methods in a stage.")
     groups = {}
-    terminal = {}
     for rule in rules:
-        if not isinstance(rule, dict) or not set(rule) <= {"id", "site", "clients", "value"}:
+        if not isinstance(rule, dict) or not set(rule) <= {"id", "site", "clients", "value", "except"}:
             raise ValueError("Invalid method definition.")
         key = rule.get("id")
         if not isinstance(key, str) or key not in METHODS:
@@ -119,7 +144,11 @@ def normalize_rules(rules):
         site = rule.get("site") or method.default_site
         if site not in method.sites:
             raise ValueError(f"{method.label} does not support the selected destination.")
-        clients = expand_clients(rule.get("clients"))
+        selectors, exceptions = rule.get("clients"), rule.get("except", [])
+        if (not isinstance(selectors, list) or not selectors or len(selectors) > 256
+                or not isinstance(exceptions, list) or len(exceptions) > 256
+                or not all(t.valid_scope(item) for item in selectors + exceptions)):
+            raise ValueError("Select a client, provider or location from the simulation.")
         value = rule.get("value")
         if method.parameter:
             minimum, maximum, default, _ = method.parameter
@@ -128,18 +157,13 @@ def normalize_rules(rules):
                 raise ValueError(f"Choose a value from {minimum} to {maximum} for {method.label}.")
         elif value is not None:
             raise ValueError(f"{method.label} does not take a numeric value.")
-        for client in clients:
-            if method.conflict or method.parameter:
-                slot = (method.conflict or key, site, client)
-                occupied = terminal.get(slot)
-                if occupied is not None and occupied != (key, value):
-                    other = METHODS[occupied[0]].label
-                    raise ValueError(f"{other} and {method.label} conflict for {client} on {site}. Use separate steps.")
-                terminal[slot] = (key, value)
-        groups.setdefault((key, site, value), set()).update(clients)
-    return [{"id": key, "site": site, "clients": sorted(clients),
-             **({"value": value} if value is not None else {})}
-            for (key, site, value), clients in groups.items()]
+        groups.setdefault((key, site, value, tuple(sorted(set(exceptions)))), set()).update(selectors)
+    return resolve_rules([
+        {"id": key, "site": site, "clients": [], "selectors": sorted(selectors),
+         **({"except": list(exceptions)} if exceptions else {}),
+         **({"value": value} if value is not None else {})}
+        for (key, site, value, exceptions), selectors in groups.items()
+    ])
 
 
 def normalize_steps(steps, seconds):
@@ -147,12 +171,15 @@ def normalize_steps(steps, seconds):
         raise ValueError(f"Provide between 1 and {MAX_STEPS} experiment steps.")
     normalized = []
     for i, step in enumerate(steps, start=1):
-        if not isinstance(step, dict) or not set(step) <= {"id", "label", "seconds", "rules"}:
+        annotations = {"observed_date", "observed_providers", "comparison_providers",
+                       "observed_location", "coverage"}
+        if not isinstance(step, dict) or not set(step) <= {"id", "label", "seconds", "rules", *annotations}:
             raise ValueError("Invalid experiment step.")
         normalized.append({
             "id": f"step-{i}", "label": label(step.get("label"), f"Step {i}"),
             "seconds": duration(step.get("seconds", seconds)),
             "rules": normalize_rules(step.get("rules", [])),
+            **{key: step[key] for key in annotations if key in step},
         })
     return normalized
 
@@ -164,7 +191,13 @@ def make_plan(config):
         raise ValueError("Invalid experiment mode.")
     baseline = {"id": "baseline", "label": "Healthy baseline", "seconds": seconds, "rules": []}
     recovery = {"id": "recovery", "label": "Recovery", "seconds": seconds, "rules": []}
-    if "steps" in config:
+    sequence = config.get("sequence")
+    if sequence is not None:
+        sequence, steps = make_sequence(sequence, seconds)
+        if steady:
+            raise ValueError("A sequence needs an experimental phase.")
+        name, scenario, scope = "Ordered session replay", "sequence", sequence["client"]
+    elif "steps" in config:
         if steady:
             raise ValueError("Steady recording uses an unmodified baseline.")
         steps = normalize_steps(config["steps"], seconds)
@@ -190,7 +223,33 @@ def make_plan(config):
         "name": name, "scenario": scenario, "scope": scope, "seconds": seconds, "steady": steady,
         "auto": auto, "steps": [] if steady else steps, "plan": plan, "total_steps": len(plan),
         "extra_probes": protocols, "transfer_site": transfer_site,
+        **({"sequence": sequence} if sequence else {}),
     }
+
+
+def make_sequence(sequence, seconds):
+    if not isinstance(sequence, dict) or set(sequence) - {"client", "site", "protocol", "outcomes", "snapshot"}:
+        raise ValueError("Invalid session sequence.")
+    client, site = sequence.get("client"), sequence.get("site", "restricted")
+    protocol, outcomes = sequence.get("protocol", "HTTPS"), sequence.get("outcomes")
+    if (client not in t.CLIENTS or site not in WEB or protocol not in ("HTTP", "HTTPS")
+            or not isinstance(outcomes, list) or not 1 <= len(outcomes) <= MAX_STEPS
+            or any(not isinstance(item, str) or item not in SEQUENCE_OUTCOMES for item in outcomes)):
+        raise ValueError("Choose a running client, a local site and up to 16 session outcomes.")
+    if (protocol == "HTTP" and any(item in ("reset", "tls-close") for item in outcomes)
+            or protocol == "HTTPS" and "http-denied" in outcomes):
+        raise ValueError("Choose outcomes that apply to the selected protocol.")
+    snapshot = sequence.get("snapshot")
+    if snapshot is not None and (type(snapshot) is not int or not 0 <= snapshot < len(outcomes)):
+        raise ValueError("Choose an outcome from the sequence.")
+    sessions = []
+    for index in range(len(outcomes)) if snapshot is None else [snapshot]:
+        title, method = SEQUENCE_OUTCOMES[outcomes[index]]
+        rules = [{"id": method, "site": site, "clients": [client]}] if method else []
+        sessions.append({"label": f"Session {index + 1} · {title}", "seconds": max(5, seconds),
+                         "rules": rules})
+    return ({"client": client, "site": site, "protocol": protocol, "outcomes": outcomes,
+             "snapshot": snapshot, "order": "operator-specified"}, normalize_steps(sessions, seconds))
 
 
 def matching(state, client, *methods, site=None):

@@ -102,8 +102,8 @@ services:
   router-a:
     <<: *lab
     command: ["node", "router-a"]
-    mem_limit: "36m"
-    memswap_limit: "36m"
+    mem_limit: "44m"
+    memswap_limit: "44m"
     cpus: 0.08
     cap_add: ["NET_ADMIN"]
     networks: {"transit": {"ipv4_address": "10.203.200.2", "interface_name": "transit"}, "domestic": {"ipv4_address": "10.203.201.2", "interface_name": "domestic"}, "client-a-north": {"ipv4_address": "10.203.11.2", "interface_name": "access11"}, "client-a-central": {"ipv4_address": "10.203.12.2", "interface_name": "access12"}, "client-a-south": {"ipv4_address": "10.203.13.2", "interface_name": "access13"}}
@@ -111,8 +111,8 @@ services:
   router-b:
     <<: *lab
     command: ["node", "router-b"]
-    mem_limit: "36m"
-    memswap_limit: "36m"
+    mem_limit: "44m"
+    memswap_limit: "44m"
     cpus: 0.08
     cap_add: ["NET_ADMIN"]
     networks: {"transit": {"ipv4_address": "10.203.200.3", "interface_name": "transit"}, "domestic": {"ipv4_address": "10.203.201.3", "interface_name": "domestic"}, "client-b-north": {"ipv4_address": "10.203.14.2", "interface_name": "access14"}, "client-b-central": {"ipv4_address": "10.203.15.2", "interface_name": "access15"}, "client-b-south": {"ipv4_address": "10.203.16.2", "interface_name": "access16"}}
@@ -120,8 +120,8 @@ services:
   router-c:
     <<: *lab
     command: ["node", "router-c"]
-    mem_limit: "36m"
-    memswap_limit: "36m"
+    mem_limit: "44m"
+    memswap_limit: "44m"
     cpus: 0.08
     cap_add: ["NET_ADMIN"]
     networks: {"transit": {"ipv4_address": "10.203.200.4", "interface_name": "transit"}, "domestic": {"ipv4_address": "10.203.201.4", "interface_name": "domestic"}, "client-c-north": {"ipv4_address": "10.203.17.2", "interface_name": "access17"}, "client-c-central": {"ipv4_address": "10.203.18.2", "interface_name": "access18"}, "client-c-south": {"ipv4_address": "10.203.19.2", "interface_name": "access19"}}
@@ -180,6 +180,7 @@ services:
     cap_add: ["NET_ADMIN"]
     networks: {"dashboard": {"ipv4_address": "10.203.220.2", "interface_name": "ui"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
+    pids_limit: 320
     ports: ["127.0.0.1:${LAB_PORT:-8090}:8080"]
     environment: {"LAB_RECORDING_MIB": "${LAB_RECORDING_MIB:-2048}", "LAB_RATE_KBIT": "${LAB_RATE_KBIT:-500}", "LAB_FEEDBACK_REVIEW": "${LAB_FEEDBACK_REVIEW:-0}"}
     volumes: ["control:/control", "${LAB_DATA_DIR:-./var/lab}:/data"]
@@ -187,12 +188,12 @@ networks:
   transit:
     internal: false
     enable_ipv6: false
-    ipam: {"config": [{"subnet": "10.203.200.0/28"}]}
+    ipam: {"config": [{"subnet": "10.203.200.0/26"}]}
     driver_opts: {"com.docker.network.bridge.enable_ip_masquerade": "false", "com.docker.network.bridge.gateway_mode_ipv4": "nat-unprotected"}
   domestic:
     internal: false
     enable_ipv6: false
-    ipam: {"config": [{"subnet": "10.203.201.0/28"}]}
+    ipam: {"config": [{"subnet": "10.203.201.0/26"}]}
     driver_opts: {"com.docker.network.bridge.enable_ip_masquerade": "false", "com.docker.network.bridge.gateway_mode_ipv4": "nat-unprotected"}
   dashboard:
     internal: false

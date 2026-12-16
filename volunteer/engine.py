@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from urllib.request import getproxies
 
+from . import networks
 from .report import CHECKS, KINDS, MAX_ELAPSED_MS, PROVIDER, REGIONS, SCHEMA, TESTS_VERSION
 
 TRANSFER_BYTES = 96 * 1024
@@ -159,6 +160,7 @@ class Trace:
 class HTTPSChecks:
     def __init__(self):
         self.context = None
+        self.capture_flows = []
 
     def tls_context(self):
         if self.context is None:
@@ -175,11 +177,21 @@ class HTTPSChecks:
         if trace:
             trace.mark("dns-ok")
             trace.stage("tcp")
+        flow = None
         try:
             with socket.socket(family, kind, proto) as clear:
+                # This metadata stays in memory so the optional offline reader
+                # can distinguish our diagnostic connections from other traffic.
+                if trace:
+                    clear.bind(("::" if family == socket.AF_INET6 else "0.0.0.0", 0))
+                    flow = {"peer": address[0], "port": clear.getsockname()[1],
+                            "started": time.time(), "finished": None, "local": None}
+                    self.capture_flows.append(flow)
                 window.attach(clear)
                 clear.settimeout(window.remaining(CONNECT_SECONDS))
                 clear.connect(address)
+                if flow:
+                    flow["local"] = clear.getsockname()[0]
                 if trace:
                     trace.mark("tcp-ok")
                     trace.stage("tls")
@@ -207,6 +219,8 @@ class HTTPSChecks:
                     finally:
                         connection.close()
         finally:
+            if flow:
+                flow["finished"] = time.time()
             window.attach(None)
 
     def verify(self, endpoint, cancelled):
@@ -309,6 +323,8 @@ class Collector:
         return self.network
 
     def collect(self, online=False, progress=None):
+        if hasattr(self.checks, "capture_flows"):
+            self.checks.capture_flows.clear()
         can_run = online and bool(self.profile.checks) and not has_proxy()
         attempts = []
         for check in CHECKS:
@@ -329,8 +345,15 @@ class Collector:
         }
 
 
-def optional_fields(report, *, provider="", source="", region=""):
-    updated = {key: value for key, value in report.items() if key not in ("provider", "provider_source", "region")}
+    def packet_summary(self, filename):
+        from .packets import summarize
+        return summarize(filename, getattr(self.checks, "capture_flows", ()))
+
+
+def optional_fields(report, *, provider="", source="", region="", province="", reported_isp="",
+                    observed_asn="", packet_summary=None):
+    optional = {"provider", "provider_source", "region", "province", "reported_isp", "observed_asn", "packet_summary"}
+    updated = {key: value for key, value in report.items() if key not in optional}
     provider = provider.strip().upper()
     if provider:
         if not PROVIDER.fullmatch(provider) or source not in ("lookup", "self-reported"):
@@ -340,4 +363,18 @@ def optional_fields(report, *, provider="", source="", region=""):
         if region not in REGIONS:
             raise ValueError("Invalid region")
         updated["region"] = region
+    if province:
+        if region or province not in networks.catalog()["provinces"]:
+            raise ValueError("Invalid province")
+        updated["province"] = province
+    if reported_isp:
+        if not networks.provider(reported_isp):
+            raise ValueError("Invalid reported provider")
+        updated["reported_isp"] = reported_isp
+    if observed_asn:
+        if not PROVIDER.fullmatch(observed_asn):
+            raise ValueError("Invalid observed network number")
+        updated["observed_asn"] = observed_asn
+    if packet_summary is not None:
+        updated["packet_summary"] = packet_summary
     return updated

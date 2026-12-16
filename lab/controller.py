@@ -14,6 +14,7 @@ import zipfile
 
 from . import catalog, scenarios, topology as t
 from .common import CONTROL, PROJECT, ROOT, SOCKET, prepare_certificates, remove_default_routes, unix_now
+from .expansion import ACTIVE_PHASES, Expansion
 from .feedback import Feedback
 from .pcap import Recording
 from .routing import GATEWAY_MATCHES, isolate_namespace
@@ -25,13 +26,14 @@ EMPTY = {"run": None, "phase": "idle", "revision": 0}
 class Coordinator:
     def __init__(self, store, rate):
         self.store, self.rate = store, rate
-        self.recording_model = scenarios.recording_model(len(t.CLIENTS), rate)
         self.state = EMPTY
         self.lock = threading.RLock()
         self.seen = {}
         self.acks = {}
         self.phase_ms = 0
         self.open_recorders = set()
+        self.joining_recorders = set()
+        self.committed_recorders = {}
         self.closed_recorders = set()
         self.reported_recorders = {}
         self.broken = []
@@ -42,17 +44,42 @@ class Coordinator:
         self.packet_steps = ()
         self.packet_run = None
         self.feedback = None
+        self.private_feedback = None
+        self.review_trials = False
+        self.join_overrides = {}
+        self.run_joins = []
+        self.expansion = Expansion(self)
+        self.recording_model = scenarios.recording_model(len(t.CLIENTS), rate)
 
-    def read(self, node=None):
+    def read(self, node=None, layout=None):
         with self.lock:
-            if node in t.NODE_NAMES:
-                self.seen[node] = unix_now()
-            if node is None or not self.state["run"]:
+            if node is None:
                 return dict(self.state)
-            return {key: self.state[key] for key in (
+            staged = self.expansion.staged
+            active = self.expansion.roster
+            roster = staged or active
+            if node not in roster.nodes:
+                raise ValueError("Unrecognized node")
+            hold = node not in active.nodes
+            if hold:
+                self.expansion.stage_seen[node] = unix_now()
+            else:
+                self.seen[node] = unix_now()
+            state = {key: self.state[key] for key in (
                 "run", "phase", "scenario", "scope", "revision", "step_id", "rules",
-                "rate_kbit", "extra_probes", "transfer_site", "diagnostic",
-            )}
+                "rate_kbit", "extra_probes", "transfer_site", "diagnostic", "sequence",
+            ) if key in self.state}
+            stage = self.expansion.staged_id()
+            layout_key = stage or str(roster.version)
+            state.update(layout=layout_key, staging=stage, hold=hold)
+            if "sequence" in state:
+                state["sequence_ready"] = self.state["phase"] == "experiment" and len(self.acks) == len(t.NODE_NAMES)
+                state["sequence_step"] = self.state["step_index"] - 1
+            if layout_key != layout:
+                state["roster"] = roster.data()
+            if staged and self.state["run"]:
+                state["rules"] = scenarios.resolve_rules(state["rules"], roster, self.expansion.overrides())
+            return state
 
     def available_nodes(self, timeout=4100):
         now = unix_now()
@@ -62,9 +89,14 @@ class Coordinator:
         node = message.get("node")
         with self.lock:
             state = self.state
-            if node not in t.NODE_NAMES or message.get("run") != state["run"]:
+            if message.get("run") != state["run"] or message.get("revision") != state["revision"]:
                 return
-            if message.get("revision") != state["revision"] or node in self.acks:
+            if self.expansion.staged and message.get("staging") == self.expansion.staged_id():
+                if node in self.expansion.staged.nodes:
+                    self.expansion.stage_acks[node] = message
+                if message.get("error"):
+                    return
+            if not state["run"] or node not in t.NODE_NAMES or node in self.acks:
                 return
             self.acks[node] = message
             if node == "gateway" and self.policy_history and not message.get("error"):
@@ -86,16 +118,81 @@ class Coordinator:
                 self.broken.append(detail)
 
     def presets(self):
-        active = self.feedback.active_presets() if self.feedback else []
+        review = self.private_feedback or self.feedback
+        active = review.active_presets() if review else []
         return [*catalog.built_in_presets(), *active]
+
+    def private_review(self, enable=False):
+        with self.lock:
+            path = self.store.root / "private-feedback"
+            if self.private_feedback is None:
+                self.private_feedback = Feedback(path, self)
+            if enable and not self.review_trials:
+                (path / "local-review").touch(mode=0o600)
+                self.review_trials = True
+            return self.private_feedback
 
     def estimate(self, plan):
         model = self.recording_model
         seconds = sum(step["seconds"] + model["seconds_per_stage"] for step in plan)
         return int(model["bytes_per_second"] * seconds) + model["fixed_bytes"]
 
+    def estimate_remaining(self, roster):
+        state = self.state
+        if not state["run"]:
+            return 0
+        model = scenarios.recording_model(len(roster.clients), self.rate)
+        index = max(0, state["step_index"])
+        seconds = sum(step["seconds"] + model["seconds_per_stage"] for step in state["plan"][index:])
+        if state["phase"] in ACTIVE_PHASES:
+            seconds -= min(state["step_seconds"], (unix_now() - self.phase_ms) / 1000)
+        return int(seconds * model["bytes_per_second"]) + model["fixed_bytes"]
+
+    def commit_join(self, previous, roster, request, overrides, acks, seen, recorders):
+        t.activate(roster)
+        self.recording_model = scenarios.recording_model(len(roster.clients), self.rate)
+        self.join_overrides = overrides
+        self.seen.update(seen)
+        state = self.state
+        if not state["run"]:
+            return
+        joined = sorted(roster.clients.keys() - previous.clients.keys())
+        self.acks.update(acks)
+        self.open_recorders.update(recorders)
+        self.committed_recorders.update({node: request["id"] for node in recorders})
+        rules = scenarios.resolve_rules(state["rules"], roster, overrides)
+        self.state = state | {"rules": rules}
+        stamp = request["joined_ms"]
+        if self.policy_history:
+            self.policy_history[-1]["until"] = stamp
+        self.policy_history.append({"state": self.state, "applied_ms": stamp, "until": None})
+        stored = self.store.run(state["run"])["config"]
+        change = {"time_ms": stamp, "added": joined, "topology_version": roster.version,
+                  "step_id": state["step_id"], "revision": state["revision"], "rules": rules,
+                  "overrides": {client: overrides[client] for client in joined if client in overrides}}
+        self.store.update_config(state["run"], {"topology": roster.view(), "topology_changes":
+            [*stored.get("topology_changes", []), change]})
+        self.run_joins.append(change)
+        self.store.record(state["run"], [change | {"kind": "join", "node": "controller",
+            "phase": state["phase"], "outcome": "joined"}])
+
+    def failed_join(self, request, recorders):
+        state = self.state
+        if not state["run"] or request.get("status") != "staging":
+            return
+        self.store.record(state["run"], [{"time_ms": unix_now(), "kind": "join", "node": "controller",
+            "step_id": state["step_id"], "phase": state["phase"], "outcome": "failed",
+            "candidate_recorders": sorted(recorders)}])
+
     def start(self, config, *, trial=None, diagnostic=False):
-        config = catalog.configure(config, self.presets())
+        presets = self.presets() if "preset" in config else []
+        with self.lock:
+            return self.start_locked(config, presets, trial=trial, diagnostic=diagnostic)
+
+    def start_locked(self, config, presets, *, trial=None, diagnostic=False):
+        config = {key: value for key, value in config.items()
+                  if key not in ("profile_evidence", "preset_kind", "historical_variant", "preset_version")}
+        config = catalog.configure(config, presets)
         plan = scenarios.make_plan(config)
         if diagnostic:
             plan["name"] = "Feedback diagnostics"
@@ -111,29 +208,45 @@ class Coordinator:
         with self.lock:
             if self.state["run"]:
                 raise ValueError("An experiment is already active.")
+            if self.expansion.pending():
+                raise ValueError("Finish or cancel the pending provider addition before starting.")
             missing = set(t.NODE_NAMES) - set(self.available_nodes())
             if missing:
                 raise ValueError("Waiting for " + ", ".join(sorted(missing)) + ".")
             if min(free, self.store.remaining(check_disk=False)) < needed:
                 raise BudgetError(f"Allow about {needed // MIB} MiB for every stage. Shorten the run or free recording space.")
             self.open_recorders.clear()
+            self.joining_recorders.clear()
+            self.committed_recorders.clear()
             self.closed_recorders.clear()
             self.reported_recorders.clear()
             self.broken.clear()
             self.store.packet_error = None
             self.policy_history = []
             self.packet_steps = ()
+            self.join_overrides = {}
+            self.run_joins = []
             state = {
-                **plan, "format": 2, "run": uuid.uuid4().hex[:16], "revision": 0, "phase": "arming",
+                **plan, "format": 3, "run": uuid.uuid4().hex[:16], "revision": 0, "phase": "arming",
                 "rate_kbit": self.rate, "requested_ms": unix_now(), "step_index": -1,
                 "rules": [], "reference": reference, "preset": config.get("preset"),
                 "preset_version": config.get("preset_version"), "snapshot": config.get("snapshot"),
                 "trial": bool(trial), "diagnostic": diagnostic, "estimated_bytes": needed, "step_id": "arming",
             }
-            self.store.create(state | {"topology": t.topology()} | ({"trial_key": trial} if trial else {}))
+            if incident:
+                state["historical_variant"] = config.get("preset_kind") != "historical"
+                state["evidence_mode"] = incident["evidence_mode"]
+            if config.get("profile_evidence"):
+                state["profile_evidence"] = config["profile_evidence"]
+            if trial:
+                state["trial_clients"] = scenarios.expand_clients(config.get("trial_selectors", ["provider:a"]))
+            topology = t.topology()
+            self.store.create(state | {"topology": topology, "initial_topology": topology,
+                                       "topology_changes": []} | ({"trial_key": trial} if trial else {}))
             self.state = state
             self.packet_run = state["run"]
-            self.last_run = state["run"]
+            if not trial:
+                self.last_run = state["run"]
             self.advance("arming")
             return dict(self.state)
 
@@ -142,12 +255,13 @@ class Coordinator:
         self.acks = {}
         if step is None:
             step = {"id": phase, "label": phase.title(), "seconds": 0, "rules": []}
+        rules = scenarios.resolve_rules(step["rules"], overrides=self.join_overrides)
         if self.policy_history:
             self.policy_history[-1]["until"] = self.phase_ms
         self.state = self.state | {
             "phase": phase, "revision": self.state["revision"] + 1, "requested_ms": self.phase_ms,
             "step_id": step["id"], "step_label": step["label"], "step_seconds": step["seconds"],
-            "step_index": index if index is not None else self.state["step_index"], "rules": step["rules"],
+            "step_index": index if index is not None else self.state["step_index"], "rules": rules,
         }
         self.policy_history.append({"state": self.state, "applied_ms": None, "until": None})
         self.packet_steps = (*self.packet_steps, (self.phase_ms, phase, step["id"], self.state["revision"]))
@@ -155,7 +269,7 @@ class Coordinator:
             "kind": "change", "time_ms": self.phase_ms, "node": "controller", "phase": phase,
             "scenario": self.state["scenario"], "scope": self.state["scope"], "outcome": phase,
             "revision": self.state["revision"], "step_id": step["id"], "step_label": step["label"],
-            "rules": step["rules"],
+            "rules": rules,
         }])
 
     def next_step(self, index=None):
@@ -171,7 +285,7 @@ class Coordinator:
 
     def revise(self, payload):
         state = self.state
-        if state["phase"] != "experiment" or state["auto"] or state.get("trial"):
+        if state["phase"] != "experiment" or state["auto"] or state.get("trial") or state.get("sequence"):
             raise ValueError("Live edits are available in a manual experiment.")
         if len(state["steps"]) >= scenarios.MAX_STEPS:
             raise ValueError("This experiment has reached the limit on steps.")
@@ -185,6 +299,7 @@ class Coordinator:
         plan = [*state["plan"][:index], step, *state["plan"][index:]]
         if self.estimate(plan[index:]) > self.store.remaining(check_disk=False):
             raise BudgetError("This step and the remaining recording need more space.")
+        self.expansion.check_live_revision(step["rules"])
         extra = {scenarios.METHODS[rule["id"]].probe for rule in step["rules"]} - {None}
         changes = {"plan": plan, "steps": plan[1:-1], "total_steps": len(plan),
                    "extra_probes": sorted(set(state["extra_probes"]) | extra)}
@@ -221,15 +336,22 @@ class Coordinator:
             raise ValueError("Wait for all nodes to apply the current revision.")
 
     def accept_events(self, node, events):
-        if node not in t.NODE_NAMES or not isinstance(events, list) or len(events) > 150:
+        if not isinstance(events, list) or len(events) > 150:
             raise ValueError("Invalid node events.")
         with self.lock:
+            if node not in t.NODE_NAMES:
+                # Pending nodes send readiness via /ack. Their probe and health
+                # events belong to the run only after the join commits.
+                return
             run = self.state["run"]
             buffer = []
             for event in events:
                 if not isinstance(event, dict) or not run or event.get("run") != run:
                     continue
                 if event.get("kind") == "capture":
+                    if event.get("capture_staging", "") != self.committed_recorders.get(node, ""):
+                        continue
+                    event = {key: value for key, value in event.items() if key != "capture_staging"}
                     self.reported_recorders[node] = event
                     if event.get("outcome") != "closed" or event.get("kernel_drops") != 0:
                         self.problem(f"{node}: recording health {event.get('outcome')}, kernel drops {event.get('kernel_drops')}")
@@ -239,16 +361,33 @@ class Coordinator:
         if buffer:
             self.store.record(run, buffer)
 
-    def recorder_open(self, run, node):
+    def recorder_open(self, run, node, staging=""):
         with self.lock:
-            if (run != self.state["run"] or self.state["phase"] != "arming"
-                    or node not in t.CAPTURE_NODES or node in self.open_recorders):
+            if run != self.state["run"]:
+                raise ValueError("Recorder belongs to another run")
+            stage = self.expansion
+            if (staging and staging == stage.staged_id() and self.state["phase"] in ACTIVE_PHASES
+                    and node in stage.staged.capture_nodes and node not in t.CAPTURE_NODES
+                    and node not in stage.stage_recorders):
+                stage.stage_recorders.add(node)
+                self.joining_recorders.add((node, staging))
+                return
+            if (self.state["phase"] != "arming" or staging or node not in t.CAPTURE_NODES
+                    or node in self.open_recorders):
                 raise ValueError("Recorder is not expected")
             self.open_recorders.add(node)
 
-    def recorder_end(self, run, node, error):
+    def recorder_end(self, run, node, error, staging=""):
         with self.lock:
             if self.state["run"] == run:
+                self.joining_recorders.discard((node, staging))
+                if staging and self.committed_recorders.get(node) != staging:
+                    if staging == self.expansion.staged_id():
+                        self.expansion.stage_recorders.discard(node)
+                    return
+                if node not in t.CAPTURE_NODES:
+                    self.expansion.stage_recorders.discard(node)
+                    return
                 self.closed_recorders.add(node)
                 if error:
                     self.problem(f"{node}: {error}")
@@ -298,6 +437,7 @@ class Coordinator:
 
     def tick(self):
         with self.lock:
+            self.expansion.tick()
             state = self.state
             phase = state["phase"]
             if phase == "idle":
@@ -319,7 +459,8 @@ class Coordinator:
             if phase == "finalizing":
                 if self.store.packet_error:
                     self.problem(self.store.packet_error)
-                finished = set(t.CAPTURE_NODES) == set(self.reported_recorders) == self.closed_recorders
+                finished = (not self.joining_recorders and
+                            set(t.CAPTURE_NODES) == set(self.reported_recorders) == self.closed_recorders)
                 if (finished and complete_ack and not self.store.packet_pending()) or elapsed >= 9:
                     if not finished or not complete_ack:
                         self.problem("Missing capture finalization or node acknowledgement")
@@ -348,15 +489,30 @@ class Coordinator:
             elif elapsed > 600:
                 self.advance("draining")
 
+    def remove_expired_trial(self, key):
+        with self.lock:
+            run = self.store.run(key)
+            if not run or not run["config"].get("trial"):
+                return True
+            if self.state["run"] == key or key in self.exports:
+                return False
+            self.store.remove(key)
+            return True
+
     def status(self):
         free = self.store.remaining()
         with self.lock:
+            private_trial = bool(self.state.get("trial")) and self.feedback is None
             return {
-                "state": dict(self.state), "nodes": self.available_nodes(),
-                "acks": list(self.acks.values()), "recorders": sorted(self.open_recorders),
+                "state": dict(EMPTY if private_trial else self.state), "nodes": self.available_nodes(),
+                "review_busy": private_trial,
+                "acks": [] if private_trial else list(self.acks.values()),
+                "recorders": [] if private_trial else sorted(self.open_recorders),
                 "quota_bytes": self.store.quota, "free_bytes": free,
                 "recording_model": self.recording_model,
-                "notes": list(self.broken), "last_run": self.last_run,
+                "topology_version": self.expansion.roster.version,
+                "joins": list(self.run_joins) if self.state["run"] else [],
+                "notes": [] if private_trial else list(self.broken), "last_run": self.last_run,
             }
 
 
@@ -388,7 +544,8 @@ class UnixServer(BoundedThreads, socketserver.UnixStreamServer):
 
 
 class CaptureServer(UnixServer):
-    workers = 16
+    workers = 200
+    request_queue_size = 220
 
 
 class DashboardServer(BoundedThreads, http.server.HTTPServer):
@@ -399,15 +556,16 @@ class DashboardServer(BoundedThreads, http.server.HTTPServer):
 class CaptureHandler(socketserver.StreamRequestHandler):
     def handle(self):
         coordinator = self.server.coordinator
-        run = node = ""
+        run = node = staging = ""
         registered = False
         error = ""
         try:
             data = json.loads(self.rfile.readline(4096))
             run, node = data["run"], data["node"]
-            coordinator.recorder_open(run, node)
+            staging = data.get("staging", "")
+            coordinator.recorder_open(run, node, staging)
             registered = True
-            recorder = Recording(coordinator.store, run, node, data.get("interfaces", {}))
+            recorder = Recording(coordinator.store, run, node, data.get("interfaces", {}), staging)
             recorder.packet_label = lambda packet: coordinator.label_packet(run, packet)
             recorder.on_packet = lambda packet: coordinator.verdict(run, packet)
             recorder.record(self.rfile)
@@ -415,7 +573,7 @@ class CaptureHandler(socketserver.StreamRequestHandler):
             error = str(exc)[:240]
         finally:
             if registered:
-                coordinator.recorder_end(run, node, error)
+                coordinator.recorder_end(run, node, error, staging)
 
 
 def split_url(url):
@@ -475,10 +633,10 @@ class InternalHTTP(QuietHandler):
 
     def get(self):
         path, args = split_url(self.path)
-        if path != "/state" or args.get("node") not in t.NODE_NAMES:
+        if path != "/state" or not args.get("node"):
             self.reply({"error": "Unrecognized node"}, 404)
             return
-        self.reply(self.server.coordinator.read(args["node"]))
+        self.reply(self.server.coordinator.read(args["node"], args.get("layout")))
 
     def post(self):
         coordinator = self.server.coordinator
@@ -517,15 +675,26 @@ class DashboardHTTP(QuietHandler):
         control = self.server.coordinator
         store = control.store
         if path == "/api/topology":
-            self.reply(t.topology() | {"feedback_review": control.feedback is not None})
+            with control.lock:
+                self.reply(t.topology() | {"feedback_review": control.feedback is not None})
+        elif path == "/api/providers":
+            from volunteer import networks
+            with control.lock:
+                self.reply(networks.catalog() | control.expansion.view())
+        elif path == "/api/providers/status":
+            with control.lock:
+                self.reply(control.expansion.view())
         elif path == "/api/status":
             self.reply(control.status())
         elif path == "/api/catalog":
             self.reply(catalog.research())
+        elif path == "/api/provider-evidence":
+            from .provider_profiles import evidence
+            self.reply(evidence())
         elif path == "/api/presets":
             self.reply({"presets": control.presets()})
         elif path == "/api/runs":
-            self.reply(store.list_runs())
+            self.reply([public_run(run) for run in store.list_runs(include_trials=bool(control.feedback))])
         elif path == "/api/feedback" and control.feedback:
             self.reply(control.feedback.status())
         elif path == "/api/feedback/report" and control.feedback:
@@ -539,7 +708,7 @@ class DashboardHTTP(QuietHandler):
                         if file.stat().st_size > 128 * 1024:
                             continue
                         item = json.loads(file.read_text())
-                        if item.get("schema") == "filtering-evidence/v1":
+                        if item.get("schema") == "filtering-evidence/v1" and item.get("origin") == "public":
                             items[item["id"]] = item
                     except (OSError, ValueError, AttributeError, KeyError):
                         continue
@@ -553,16 +722,18 @@ class DashboardHTTP(QuietHandler):
         elif path.startswith("/api/runs/"):
             _, _, _, key, *parts = path.split("/")
             run = RUN_KEY.fullmatch(key) and store.run(key)
-            if not run:
+            if not run or (run["config"].get("trial") and control.feedback is None):
                 self.reply({"error": "No such run"}, 404)
             elif parts == ["events"]:
                 self.reply(store.events(key, args))
             elif parts == ["trace"]:
                 self.reply(store.trace(key, args))
             elif parts == ["summary"]:
-                self.reply(store.summary(key))
+                self.reply(store.summary(key, args))
+            elif parts == ["latest"]:
+                self.reply(store.latest_probes(key, args))
             elif parts == ["manifest"]:
-                self.reply(store.manifest(key))
+                self.reply(public_manifest(store.manifest(key)))
             elif parts == ["export"]:
                 self.export(run)
             else:
@@ -573,8 +744,14 @@ class DashboardHTTP(QuietHandler):
     def post(self):
         path, _ = split_url(self.path)
         control = self.server.coordinator
+        if path.startswith("/api/review/"):
+            self.review_action(control, path.rsplit("/", 1)[-1])
+            return
         if path.startswith("/api/feedback/") and not control.feedback:
             self.reply({"error": "Report review is disabled"}, 404)
+            return
+        if path.startswith("/api/providers/"):
+            self.provider_action(control, path)
             return
         if path == "/api/feedback/import":
             from volunteer.report import MAX_ZIP_BYTES
@@ -602,12 +779,74 @@ class DashboardHTTP(QuietHandler):
             key = config.get("run", "")
             with control.lock:
                 run = control.store.run(key) if isinstance(key, str) and RUN_KEY.fullmatch(key) else None
-                if not run or run["status"] == "active" or key in control.exports:
+                if (not run or run["status"] == "active" or key in control.exports
+                        or run["config"].get("trial") and control.feedback is None):
                     raise ValueError("Only a saved run that is not being exported can be removed.")
                 control.store.remove(key)
             self.reply({"ok": True})
         else:
             self.reply({"error": "Unknown command"}, 404)
+
+    def review_action(self, control, action):
+        if not control.expansion.authorized(self.headers.get("Authorization")):
+            self.reply({"error": "Use the authenticated local review command."}, 403)
+            return
+        if action == "import":
+            from volunteer.report import MAX_ZIP_BYTES
+            size = int(self.headers.get("Content-Length", 0))
+            if (self.headers.get_content_type() != "application/zip" or not 0 < size <= MAX_ZIP_BYTES
+                    or self.headers.get("Transfer-Encoding")):
+                raise ValueError("Choose a volunteer ZIP up to 64 KiB.")
+            manager = control.private_review()
+            result = manager.ingest(self.rfile.read(size))
+            control.private_review(enable=True)
+            self.reply(result, 201)
+            return
+        if action not in ("status", "report", "captures", "capture", "resolve", "link", "corroborate", "decide", "rollback"):
+            self.reply({"error": "Unknown review operation"}, 404)
+            return
+        data = bounded_json(self)
+        manager = control.private_review()
+        operations = {
+            "status": lambda: manager.status(),
+            "report": lambda: manager.report(data.get("id")),
+            "captures": lambda: manager.captures(),
+            "capture": lambda: manager.add_capture(data.get("manifest"), data.get("report")),
+            "resolve": lambda: manager.resolve(data.get("report"), data.get("provider")),
+            "link": lambda: manager.link(data.get("report"), data.get("primary")),
+            "corroborate": lambda: manager.corroborate(data.get("report"), data.get("case")),
+            "decide": lambda: manager.decide(data.get("job"), data.get("decision")),
+            "rollback": lambda: manager.rollback(data.get("preset"), data.get("version")),
+        }
+        self.reply(operations[action]())
+
+    def provider_action(self, control, path):
+        manager = control.expansion
+        payload = bounded_json(self, 8192)
+        operation = path.rsplit("/", 1)[-1]
+        with control.lock:
+            if operation == "preview":
+                self.reply(manager.preview(payload)[1])
+            elif operation == "request":
+                self.reply(manager.request(payload), 201)
+            elif operation == "cancel":
+                self.reply(manager.cancel(payload.get("id")))
+            elif operation in ("poll", "provisioned", "failed", "cleaned", "heartbeat"):
+                if not manager.authorized(self.headers.get("Authorization")):
+                    self.reply({"error": "Connect the local host launcher."}, 403)
+                    return
+                if operation == "poll":
+                    self.reply(manager.poll(payload.get("id")))
+                elif operation == "provisioned":
+                    self.reply(manager.provisioned(payload.get("id")))
+                elif operation == "cleaned":
+                    self.reply(manager.cleaned(payload.get("id")))
+                elif operation == "heartbeat":
+                    self.reply(manager.heartbeat())
+                else:
+                    self.reply(manager.fail(payload.get("id"), payload.get("reason")))
+            else:
+                self.reply({"error": "Unknown provider operation"}, 404)
 
     def asset(self, path):
         assets = {
@@ -615,6 +854,7 @@ class DashboardHTTP(QuietHandler):
             "/style.css": ("style.css", "text/css"),
             "/guide.js": ("guide.js", "text/javascript; charset=utf-8"),
             "/experiments.js": ("experiments.js", "text/javascript; charset=utf-8"),
+            "/providers.js": ("providers.js", "text/javascript; charset=utf-8"),
             "/feedback.js": ("feedback.js", "text/javascript; charset=utf-8"),
             "/research.css": ("research.css", "text/css; charset=utf-8"),
         }
@@ -648,7 +888,7 @@ class DashboardHTTP(QuietHandler):
             self.send_header("Content-Disposition", f'attachment; filename="{filename}-{key}.zip"')
             self.end_headers()
             with zipfile.ZipFile(self.wfile, "w", compression=compression, allowZip64=True) as archive:
-                archive.writestr("manifest.json", json.dumps(store.manifest(key), indent=2))
+                archive.writestr("manifest.json", json.dumps(public_manifest(store.manifest(key)), indent=2))
                 if diagnostic:
                     archive.writestr("summary.json", json.dumps(store.summary(key), indent=2))
                 with archive.open("events.jsonl", "w") as stream:
@@ -658,6 +898,14 @@ class DashboardHTTP(QuietHandler):
         finally:
             with control.lock:
                 control.exports.discard(key)
+
+
+def public_run(record):
+    return record | {"config": {key: value for key, value in record["config"].items() if key != "trial_key"}}
+
+
+def public_manifest(manifest):
+    return manifest | {"run": public_run(manifest["run"])}
 
 
 def run():
@@ -672,11 +920,11 @@ def run():
     control = Coordinator(Store(ROOT, quota_mib * MIB), rate)
     review_enabled = os.environ.get("LAB_FEEDBACK_REVIEW") == "1"
     feedback_dir = ROOT / "private-feedback"
-    feedback = None
     if review_enabled or (feedback_dir / "feedback.sqlite").is_file():
-        feedback = Feedback(feedback_dir, control)
+        control.private_feedback = Feedback(feedback_dir, control)
     if review_enabled:
-        control.feedback = feedback
+        control.feedback = control.private_feedback
+    control.review_trials = review_enabled or (feedback_dir / "local-review").is_file()
     SOCKET.unlink(missing_ok=True)
     capture_socket = CONTROL / "capture.sock"
     capture_socket.unlink(missing_ok=True)
@@ -687,13 +935,14 @@ def run():
     def run_feedback():
         while control.running:
             try:
-                if review_enabled:
-                    feedback.tick()
-                else:
-                    feedback.purge()
+                if control.private_feedback is not None:
+                    if control.review_trials:
+                        control.private_feedback.tick()
+                    else:
+                        control.private_feedback.purge()
             except (OSError, sqlite3.Error) as exc:
                 print(f"Local feedback store unavailable ({type(exc).__name__})", flush=True)
-            time.sleep(.9 if review_enabled else 60)
+            time.sleep(.9 if control.review_trials else 3)
 
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGTERM, stop)
@@ -703,8 +952,7 @@ def run():
         for server in (nodes, captures, dashboard):
             server.coordinator = control
             threading.Thread(target=server.serve_forever, daemon=True).start()
-        if feedback is not None:
-            threading.Thread(target=run_feedback, daemon=True).start()
+        threading.Thread(target=run_feedback, daemon=True).start()
         print("Filtering lab controller ready", flush=True)
         while control.running:
             try:

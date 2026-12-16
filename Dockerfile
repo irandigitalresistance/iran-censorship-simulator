@@ -3,7 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends iproute2 tcpdum
 WORKDIR /app
 COPY lab ./lab
 COPY evidence/*.json ./bundled-evidence/
-COPY volunteer/__init__.py volunteer/report.py ./volunteer/
+COPY volunteer/__init__.py volunteer/report.py volunteer/networks.py volunteer/networks.json ./volunteer/
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 ENTRYPOINT ["python", "-m", "lab"]
 

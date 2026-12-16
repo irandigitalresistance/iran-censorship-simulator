@@ -33,11 +33,7 @@ def text_field(obj, key, limit=800, required=True):
     return value.strip()
 
 
-def import_manifest(file, root, *, capture=None, report=None):
-    source = Path(file)
-    if source.stat().st_size > 128 * 1024:
-        raise ValueError("Evidence manifests must be smaller than 128 KiB.")
-    obj = json.loads(source.read_text())
+def validate_manifest(obj):
     if not isinstance(obj, dict) or obj.get("schema") != SCHEMA or not set(obj) <= FIELDS:
         raise ValueError(f"Expected the {SCHEMA} format.")
     record = {key: text_field(obj, key) for key in FIELDS - {"observations", "citation"}}
@@ -57,6 +53,15 @@ def import_manifest(file, root, *, capture=None, report=None):
     if not isinstance(observations, list) or not 1 <= len(observations) <= 20:
         raise ValueError("Provide one to twenty observations.")
     record["observations"] = [text_field({"observation": item}, "observation", 800) for item in observations]
+
+    return record
+
+
+def read_manifest(file, *, capture=None, report=None):
+    source = Path(file)
+    if source.stat().st_size > 128 * 1024:
+        raise ValueError("Evidence manifests must be smaller than 128 KiB.")
+    record = validate_manifest(json.loads(source.read_text()))
     if capture and digest(capture) != record["capture_sha256"]:
         raise ValueError("Capture SHA-256 differs from the manifest.")
     if report:
@@ -64,7 +69,13 @@ def import_manifest(file, root, *, capture=None, report=None):
         if (result.get("evidence_id") != record["rea_evidence_id"]
                 or result.get("subject", {}).get("digest", {}).get("sha256") != record["capture_sha256"]):
             raise ValueError("The REA record does not match the manifest.")
+    return record
 
+
+def import_manifest(file, root, *, capture=None, report=None):
+    record = read_manifest(file, capture=capture, report=report)
+    if record["origin"] != "public":
+        raise ValueError("Send authorized-host manifests to the private review store.")
     destination = Path(root) / "references" / (record["id"] + ".json")
     destination.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"

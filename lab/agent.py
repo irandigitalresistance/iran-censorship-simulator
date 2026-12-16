@@ -31,8 +31,10 @@ class Agent:
         self.sequence = 0
         self.capture = None
         self.capture_run = None
+        self.capture_staging = ""
         self.alive = True
         self.cleanup_pending = False
+        self.layout = ""
 
     def emit(self, kind, state=None, **values):
         if state is None:
@@ -73,6 +75,7 @@ class Agent:
             stream.connect(str(CONTROL / "capture.sock"))
             metadata = {
                 "node": self.node, "run": state["run"],
+                "staging": state["staging"] if state.get("hold") else "",
                 "interfaces": {str(i): name for i, name in socket.if_nameindex() if name != "lo"},
             }
             stream.sendall((json.dumps(metadata) + "\n").encode())
@@ -82,6 +85,7 @@ class Agent:
                 stdout=stream, stderr=subprocess.PIPE,
             )
         self.capture_run = state["run"]
+        self.capture_staging = metadata["staging"]
         with selectors.DefaultSelector() as selector:
             selector.register(self.capture.stderr, selectors.EVENT_READ)
             ready = b""
@@ -101,6 +105,7 @@ class Agent:
             return
         process, self.capture = self.capture, None
         self.capture_run = None
+        staging, self.capture_staging = self.capture_staging, ""
         was_running = process.poll() is None
         if was_running:
             process.send_signal(signal.SIGINT)
@@ -112,24 +117,42 @@ class Agent:
         lines = stderr.decode(errors="replace")
         dropped = re.search(r"^(\d+) packets? dropped by kernel", lines, re.M)
         self.emit("capture", state=state, outcome="closed" if was_running and process.returncode == 0 else "error",
-                  kernel_drops=int(dropped[1]) if dropped else None)
+                  kernel_drops=int(dropped[1]) if dropped else None, capture_staging=staging)
 
     def acknowledge(self, state, error=""):
         control_request("/ack", {"run": state.get("run"), "node": self.node,
                                  "revision": state["revision"], "phase": state["phase"],
-                                 "time_ms": unix_now(), "error": error})
+                                 "time_ms": unix_now(), "error": error,
+                                 "staging": state.get("staging", "")})
+
+    def read(self):
+        return control_request(f"/state?node={self.node}&layout={self.layout}")
+
+    def sync_layout(self, state, initial=False):
+        roster = t.Roster(state.pop("roster")) if "roster" in state else t.ACTIVE
+        if initial:
+            t.activate(roster)
+            routing.initialize(self.node)
+        elif state["layout"] != self.layout:
+            routing.sync_layout(self.node, t.ACTIVE, roster)
+            t.activate(roster)
+        self.layout = state["layout"]
 
     def apply(self, new):
         old = self.state
-        if (old.get("run"), old["revision"]) == (new.get("run"), new["revision"]):
-            revision = (new.get("run"), new["revision"])
-            if new.get("run") and self.last_ack != revision:
+        revision = (new.get("run"), new["revision"], new["layout"])
+        if (old.get("run"), old["revision"], old.get("layout")) == revision:
+            if "sequence_ready" in new:
+                self.state = old | {"sequence_ready": new["sequence_ready"]}
+            if self.last_ack != revision:
                 self.acknowledge(new, self.apply_error)
                 self.last_ack = revision
             return
         error = ""
         try:
-            if new["phase"] == "arming" and self.capture_run != new["run"]:
+            self.sync_layout(new)
+            starting = new["phase"] == "arming" or new.get("hold") and new["phase"] in workload.PHASES
+            if starting and self.capture_run != new["run"]:
                 self.stop_capture(old)
                 self.start_capture(new)
             conditions = routing.apply_conditions(self.node, new, old)
@@ -142,13 +165,28 @@ class Agent:
         except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
             error = str(exc)[:260]
             self.state = new
-            self.emit("fault", detail=error)
+            if not new.get("staging"):
+                self.emit("fault", detail=error)
         self.apply_error = error
         self.acknowledge(new, error)
-        self.last_ack = (new.get("run"), new["revision"])
+        self.last_ack = revision
 
     def start(self):
-        routing.initialize(self.node)
+        # A new service starts in quarantine while the host attaches its links.
+        routing.isolate_namespace()
+        routing.remove_default_routes()
+        while self.alive:
+            try:
+                first = self.read()
+                self.sync_layout(first, initial=True)
+                self.apply(first)
+            except (RuntimeError, OSError, ValueError):
+                self.layout = ""
+                time.sleep(.25)
+                continue
+            break
+        if not self.alive:
+            return
         if self.node in t.SITES or self.node in t.CLIENTS:
             while not all((CONTROL / name).exists() for name in ("lab-cert.pem", "alternate-cert.pem")):
                 if not self.alive:
@@ -166,7 +204,7 @@ class Agent:
         try:
             while self.alive:
                 try:
-                    new = control_request(f"/state?node={self.node}")
+                    new = self.read()
                     last_contact = time.monotonic()
                     if self.cleanup_pending:
                         routing.clear_conditions(self.node)

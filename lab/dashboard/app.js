@@ -11,8 +11,8 @@ const clean = value => String(value || "").replaceAll("-", " ");
 let topology, status, manualRun = "", selectedClient = "", page = "live", renderedPhase = "";
 let runList = [], removal = "", activeRun = "", generation = 0, requestPending = false;
 let matrixState = new Map(), currentSummary = null, refreshing = false, traceSequence = 0;
-let savedRun = "", savedRecord = null, savedChanges = [];
-let referenceOffset = 0;
+let savedRun = "", savedRecord = null, savedTopology = null, savedChanges = [];
+let referenceOffset = 0, comparisonRevision = 0;
 let displayRun = "", displaySince = 0;
 const displaySamples = new Map();
 
@@ -85,8 +85,26 @@ function button(label, listener, className = "table-link") {
   return node;
 }
 
-function clientLabel(client) {
-  return client ? "Provider " + client.provider.toUpperCase() + " · " + titleCase(client.region) : "—";
+function effectiveTopology() {
+  return activeRun && activeRun === savedRun && status?.state.run !== activeRun && savedTopology ?
+    savedTopology : topology;
+}
+
+function providerName(slot, view = effectiveTopology()) {
+  return view.providers?.[slot]?.name || "Provider " + slot.toUpperCase();
+}
+
+function locationName(client, view = effectiveTopology()) {
+  return view.locations?.[client.location || client.region]?.en || titleCase(client.location || client.region);
+}
+
+function clientLabel(client, view = effectiveTopology()) {
+  return client ? providerName(client.provider, view) + " · " + locationName(client, view) : "—";
+}
+
+function refreshClients(view) {
+  optionList($("filter-client"), [["", "All clients"], ...view.clients.map(c => [c.name, clientLabel(c, view)])]);
+  if (!view.clients.some(client => client.name === selectedClient)) selectedClient = view.clients[0]?.name;
 }
 
 function severity(outcome) {
@@ -135,6 +153,7 @@ function showPage(name, {key = "", record = true, focus = false} = {}) {
   }
   if (name === "methods" || name === "history") window.LabGuide?.show(name, key);
   if (name === "feedback") window.LabFeedback?.show();
+  if (name === "providers") window.LabProviders?.show().catch(error => window.LabProviders.tell(error.message, true));
   if (name === "runs") loadRuns().catch(error => message(error.message, true));
   if (name === "evidence") refreshReferences();
   refresh();
@@ -148,7 +167,8 @@ function readLocation() {
 }
 
 function runName(config) {
-  return config?.name || topology.scenarios[config?.scenario] || config?.scenario || "Experiment";
+  const title = config?.name || topology.scenarios[config?.scenario] || config?.scenario || "Experiment";
+  return config?.historical_variant && !title.includes("Hypothetical") ? title + " · Hypothetical variant" : title;
 }
 
 function effectiveConfig() {
@@ -200,14 +220,16 @@ function renderControl() {
   const live = !!state.run;
   const controlledPhase = state.phase;
   const ready = status.nodes.length === topology.nodes.length;
+  const busy = live || status.review_busy;
   renderConnection(status);
-  $("start").disabled = live || requestPending || !ready;
-  $("generate-feedback").disabled = live || requestPending || !ready;
-  $("show-builder").disabled = live || requestPending || !ready || !topology.methods?.length;
+  $("start").disabled = busy || requestPending || !ready;
+  $("generate-feedback").disabled = busy || requestPending || !ready;
+  $("show-builder").disabled = busy || requestPending || !ready || !topology.methods?.length;
   $("experiment").hidden = live;
   $("control-extras").hidden = live;
   $("run-actions").hidden = !live;
-  $("phase").textContent = live ? (state.step_label || titleCase(controlledPhase)) : titleCase(controlledPhase);
+  $("phase").textContent = status.review_busy ? "Local comparison" :
+    live ? (state.step_label || titleCase(controlledPhase)) : titleCase(controlledPhase);
   $("phase").className = "pill " + severity(controlledPhase);
   const advanceable = controlledPhase === "baseline" || (controlledPhase === "experiment" && !!state.steps?.length);
   const applied = status.acks.filter(node => !node.error).length;
@@ -226,10 +248,11 @@ function renderControl() {
     [runName(state), topology.scopes[state.scope],
       state.diagnostic ? "Short probes across the lab" : state.transfer_site ?
         "Download from " + topology.sites[state.transfer_site] : ""].filter(Boolean).join(" · ") :
-    "Choose a scenario to establish a baseline, apply the change, and capture recovery.";
+    status.review_busy ? "A local evidence comparison is in progress." :
+      "Choose a scenario to establish a baseline, apply the change, and capture recovery.";
   renderRunSequence(state);
   if (!live) renderQuickEstimate();
-  window.LabExperiments?.sync(state, ready, requestPending);
+  window.LabExperiments?.sync(state, ready && !status.review_busy, requestPending);
   if (status.notes.length && controlledPhase !== "idle") message(status.notes[0], true);
   $("metric-clients").textContent = status.nodes.filter(name => name.startsWith("client-")).length;
   $("metric-storage").textContent = bytes(status.quota_bytes);
@@ -264,30 +287,40 @@ function renderFeedbackRecording(summary) {
 }
 
 function renderMatrix() {
+  const view = effectiveTopology();
   const site = $("matrix-site").value;
   const protocol = $("matrix-protocol").value;
-  const providers = [...new Set(topology.clients.map(client => client.provider))];
-  const regions = [...new Set(topology.clients.map(client => client.region))];
+  const providers = [...new Set(view.clients.map(client => client.provider))];
+  const locations = [...new Map(view.clients.map(client => [
+    client.location || client.region, locationName(client, view),
+  ])).entries()];
   const matrix = element("table", undefined, "matrix");
   matrix.setAttribute("aria-label", protocol + " access to " + topology.sites[site]);
   const head = matrix.createTHead().insertRow();
-  for (const value of ["Region", ...providers.map(p => "Provider " + p.toUpperCase())]) {
+  for (const value of ["Location", ...providers.map(p => providerName(p, view))]) {
     const cell = element("th", value);
     cell.scope = "col";
     head.append(cell);
   }
   const body = matrix.createTBody();
-  for (const region of regions) {
+  for (const [location, label] of locations) {
     const row = body.insertRow();
-    const regionCell = element("th", titleCase(region));
+    const regionCell = element("th", label);
     regionCell.scope = "row";
     row.append(regionCell);
     for (const provider of providers) {
-      const client = topology.clients.find(c => c.region === region && c.provider === provider);
+      const client = view.clients.find(c => (c.location || c.region) === location && c.provider === provider);
       const cell = row.insertCell();
-      if (!client) continue;
+      if (!client) {
+        cell.textContent = "Not running";
+        continue;
+      }
       const recent = matrixState.get(client.name + "/" + site + "/" + protocol)?.outcome;
-      const label = reachLabel(recent);
+      const joins = status?.state.run === activeRun ? status?.joins :
+        savedRun === activeRun ? savedRecord?.config?.topology_changes : [];
+      const joined = joins?.find(change => change.added?.includes(client.name));
+      const label = !recent && joined && $("matrix-phase").value === "baseline" && joined.step_id !== "baseline" ?
+        "Had not joined" : reachLabel(recent);
       const target = button(label, () => {
         selectedClient = client.name;
         $("filter-client").value = client.name;
@@ -308,15 +341,16 @@ function renderMatrix() {
 }
 
 function renderPath(changes) {
-  const client = topology.clients.find(c => c.name === selectedClient) || topology.clients[0];
+  const view = effectiveTopology();
+  const client = view.clients.find(c => c.name === selectedClient) || view.clients[0];
   const protocol = $("matrix-protocol").value;
   const site = $("matrix-site").value;
   const probe = matrixState.get(client.name + "/" + site + "/" + protocol);
   const outcome = probe?.outcome;
   const phase = probe?.step_label || stepLabel(probe?.step_id, probe?.phase);
   $("route-client").textContent = [clientLabel(client), phase, probe ? time(probe.time_ms) : ""].filter(Boolean).join(" · ");
-  $("path-client").textContent = titleCase(client.region) + " client";
-  $("path-router").textContent = "Through Router " + client.provider.toUpperCase();
+  $("path-client").textContent = locationName(client, view) + " client";
+  $("path-router").textContent = "Through " + providerName(client.provider, view);
   const dnsFailed = outcome === "dns-failed";
   const dnsRedirected = outcome === "dns-redirected";
   const resolved = probe && !dnsFailed && !dnsRedirected && (probe.stages?.dns != null || probe.dns_answer);
@@ -387,6 +421,36 @@ function matchesStep(event, filter) {
   return !filter || event.phase === filter || event.step_id === filter;
 }
 
+function renderProfileEvidence(config, view, probes) {
+  const field = config.profile_evidence;
+  const step = config.steps[0];
+  const rows = field.observations.map(row => {
+    const clients = new Set(view.clients.filter(client => client.provider_id === row.provider).map(client => client.name));
+    const method = view.methods.find(entry => entry.id === row.method);
+    const local = new Map();
+    const attempts = probes.filter(probe => probe.step_id === step.id && clients.has(probe.client) &&
+      probe.site === field.local_site && probe.protocol === field.protocol);
+    for (const probe of attempts) {
+      const label = clean(probe.outcome);
+      local.set(label, (local.get(label) || 0) + probe.count);
+    }
+    const measured = [...local].map(([value, count]) => value + " (" + count + ")").join(", ");
+    const name = Object.values(view.providers).find(provider => provider.id === row.provider)?.name;
+    return [name || row.provider_name || titleCase(row.provider),
+      [row.stage, row.outcome, row.sample_date].filter(Boolean).join(" · "),
+      clients.size ? method?.label : "Provider absent",
+      measured ? measured + " · " + attempts.reduce((count, item) => count + item.count, 0) + " total" : "No samples"];
+  });
+  const source = element("a", field.publication.title);
+  source.href = field.publication.url; source.target = "_blank"; source.rel = "noopener noreferrer";
+  const scroll = element("div", undefined, "table-scroll");
+  scroll.append(table(["Provider", "Published observation", "Planned lab rule", "Recorded experiment outcomes"], rows, ""));
+  const section = element("div", undefined, "guide-section");
+  section.append(element("h3", "Research example and lab results"),
+    element("p", field.destination + " · " + field.from + " to " + field.to), scroll, source);
+  return section;
+}
+
 function renderStepEvidence(summary) {
   const panel = $("step-evidence");
   if (!activeRun) {
@@ -411,8 +475,8 @@ function renderStepEvidence(summary) {
   const show = chosen ? stepLabel(chosen) : "Entire recording";
   $("step-evidence-note").textContent = [show, topology.sites[site], protocol].filter(Boolean).join(" · ");
   const slot = $("step-evidence-content");
-  const configuredOpen = Boolean(slot.querySelector("details[open]"));
-  const configuredFocused = slot.querySelector("summary") === document.activeElement;
+  const configuredOpen = Boolean(slot.querySelector("[data-configured][open]"));
+  const configuredFocused = slot.querySelector("[data-configured] summary") === document.activeElement;
   const totals = element("dl", undefined, "step-totals");
   const counts = [[new Set(rules.map(rule => rule.id)).size, "Configured methods"], [observedMethods.size, "Methods with a recorded decision"],
     [requests, "Recorded requests"], [succeeded, "Reached destination"], [outcomes.size, "Clients with an unsuccessful request"]];
@@ -423,8 +487,67 @@ function renderStepEvidence(summary) {
   }
   const warning = element("p", "Request totals apply to the selected destination and protocol. A method may remain unobserved when an earlier stage stops the request.", "step-limit");
   slot.replaceChildren(totals, warning);
+  const view = effectiveTopology();
+  if (config?.profile_evidence && config.steps?.length) {
+    slot.append(renderProfileEvidence(config, view, summary.probes));
+  } else if (config?.reference) {
+    slot.append(element("p", "Results below come from the lab. Open the historical source for the measured coverage."));
+  }
+  if (requests) {
+    const counts = new Map();
+    for (const row of requestRows) {
+      const key = row.client;
+      if (!counts.has(key)) counts.set(key, {attempts: 0, success: 0, failures: new Map()});
+      const group = counts.get(key);
+      group.attempts += row.count;
+      group.success += row.outcome === "ok" ? row.count : 0;
+      if (row.outcome !== "ok") {
+        const label = [clean(row.outcome), clean(row.reason)].filter(Boolean).join(" · ");
+        group.failures.set(label, (group.failures.get(label) || 0) + row.count);
+      }
+    }
+    const moments = summary.timeline || [];
+    const selected = moments.findLastIndex(row => matchesStep(row, chosen));
+    const before = chosen ? moments[selected + 1]?.time_ms : null;
+    const joins = status?.state.run === activeRun ? status.joins : config?.topology_changes;
+    const byClient = view.clients.map(client => {
+      const item = counts.get(client.name);
+      const later = selected >= 0 && before && joins?.some(row =>
+        row.time_ms >= before && row.added.includes(client.name));
+      return [clientLabel(client, view), item ? item.attempts : later ? "Joined after this phase" : "No samples",
+        item ? item.success : "—", item ? [...item.failures].map(([label, count]) => label + " (" + count + ")").join(", ") || "—" : "—"];
+    });
+    const wrapper = element("details", undefined, "configured-conditions");
+    const scrolling = element("div", undefined, "table-scroll");
+    scrolling.append(table(["Client", "Requests", "Reached", "Other outcomes"], byClient, ""));
+    wrapper.append(element("summary", "Outcomes by provider and location"), scrolling);
+    wrapper.open = !!slot.dataset.showClients;
+    wrapper.addEventListener("toggle", () => { slot.dataset.showClients = wrapper.open ? "1" : ""; });
+    slot.append(wrapper);
+  }
+  if (config?.sequence) {
+    const recorded = new Map((summary.sessions || []).map(row => [row.session_index, row]));
+    const selected = config.sequence.snapshot == null ? config.sequence.outcomes.keys() : [config.sequence.snapshot];
+    const rows = [...selected].map(index => {
+      const row = recorded.get(index);
+      const planned = config.sequence.outcomes[index];
+      return [index + 1, window.LabProviders.outcomeLabels[planned] || clean(planned),
+        row ? [clean(row.outcome), clean(row.reason)].filter(Boolean).join(" · ") : "No sample",
+        row ? button("Open trace", () => openTrace(activeRun, row)) : "—"];
+    });
+    const wrapper = element("div", undefined, "table-scroll");
+    wrapper.append(table(["Session", "Planned outcome", "Recorded result", "Evidence"], rows, ""));
+    slot.append(wrapper);
+  }
+  const joins = (status?.state.run === activeRun ? status?.joins :
+    savedRun === activeRun && savedRecord?.config?.topology_changes) || [];
+  if (joins.length) {
+    slot.append(element("p", joins.map(join => time(join.time_ms) + " · " +
+      join.added.map(name => clientLabel(view.clients.find(c => c.name === name), view)).join(", ")).join(" / ")));
+  }
   if (rules.length) {
     const configured = element("details", undefined, "configured-conditions");
+    configured.dataset.configured = "";
     configured.append(element("summary", "Inspect configured settings"));
     const listing = element("div", undefined, "table-scroll");
     listing.append(table(["Method", "Destination", "Clients", "Setting"], rules.map(rule => {
@@ -504,7 +627,7 @@ async function loadTraffic() {
   const records = rows.sort((a, b) => b.time_ms - a.time_ms || b.id - a.id).map(row => {
     const select = button(eventLabel(row), () => openTrace(run, row));
     select.dataset.eventId = String(row.id);
-    const client = topology.clients.find(c => c.name === row.client);
+    const client = effectiveTopology().clients.find(c => c.name === row.client);
     const value = row.outcome || row.stage || row.direction || "observed";
     return [time(row.time_ms), client ? clientLabel(client) : row.node, select,
       titleCase(row.site) || "—", badge(clean(value), severity(value)),
@@ -535,7 +658,7 @@ async function openTrace(run, event) {
   const selection = ++traceSequence;
   $("trace-title").textContent = eventLabel(event);
   $("trace-meta").textContent = [
-    clientLabel(topology.clients.find(c => c.name === event.client)), event.site ? topology.sites[event.site] : "",
+    clientLabel(effectiveTopology().clients.find(c => c.name === event.client)), event.site ? topology.sites[event.site] : "",
     event.step_label || stepLabel(event.step_id, event.phase), time(event.time_ms),
   ].filter(value => value && value !== "—").join(" · ");
   $("trace-events").replaceChildren(element("p", "Loading packet and decision references…"));
@@ -622,7 +745,7 @@ async function loadRuns() {
         $("remove-dialog").showModal();
       }));
     }
-    const scope = topology.scopes[run.config.scope] || (run.config.steps?.length ? "Assigned per method" : run.config.scope);
+    const scope = (run.config.topology?.scopes || {})[run.config.scope] || (run.config.steps?.length ? "Assigned per method" : run.config.scope);
     return [timestamp(run.start_ms), select, scope,
       badge(run.status, severity(run.status)), run.note || "—", actions];
   });
@@ -633,23 +756,84 @@ async function loadRuns() {
   optionList($("compare-b"), options);
 }
 
+function identityKey(client, view) {
+  const identity = client.provider_id || view.providers?.[client.provider]?.id ||
+    "legacy-" + providerName(client.provider, view);
+  return identity + "/" + (client.location || client.region);
+}
+
 async function compare() {
+  const revision = ++comparisonRevision;
   const ids = [$("compare-a").value, $("compare-b").value];
+  const target = $("comparison");
   if (!ids[0] || !ids[1] || ids[0] === ids[1]) {
-    $("comparison").replaceChildren(element("p", "Select two different saved experiments.", "empty"));
+    target.replaceChildren(element("p", "Select two different saved experiments.", "empty"));
     return;
   }
-  const data = await Promise.all(ids.map(id => api("/api/runs/" + id + "/summary")));
-  const outcomes = [...new Set(data.flatMap(entry => entry.probes.map(row => row.outcome)))];
-  const rows = ["baseline", "experiment", "recovery"].flatMap(phase =>
-    outcomes.map(outcome => [
-      titleCase(phase), clean(outcome), ...data.map(entry =>
-        entry.probes.filter(row => row.phase === phase && row.outcome === outcome)
-          .reduce((count, row) => count + row.count, 0)),
-    ]));
-  rows.push(["Entire run", "Confirmed lab blocks", ...data.map(value =>
-    value.decisions.reduce((count, row) => count + row.count, 0))]);
-  $("comparison").replaceChildren(table(["Phase", "Observation", "First run", "Second run"], rows, ""));
+  target.replaceChildren(element("p", "Comparing matching samples…", "empty"));
+  const sources = await Promise.all(ids.map(async id => {
+    const [manifest, summary] = await Promise.all([api("/api/runs/" + id + "/manifest"),
+      api("/api/runs/" + id + "/summary")]);
+    const clients = new Map(manifest.topology.clients.map(client => [identityKey(client, manifest.topology), client]));
+    const all = summary.timeline || [];
+    const moments = all.filter(item => ["baseline", "experiment", "recovery"].includes(item.phase));
+    const steps = new Map(moments.map(item => {
+      const ending = all.find(next => next.time_ms > item.time_ms)?.time_ms || manifest.run.end_ms;
+      return [item.phase + "/" + item.step_id, [item.time_ms, ending]];
+    }));
+    return {manifest, clients, steps};
+  }));
+  if (page !== "runs" || revision !== comparisonRevision) return;
+  const common = [...sources[0].clients.keys()].filter(key => sources[1].clients.has(key));
+  optionList($("compare-client"), [["", "All matching clients"], ...common.map(key => [
+    key, clientLabel(sources[0].clients.get(key), sources[0].manifest.topology),
+  ])]);
+  const selected = $("compare-client").value;
+  const keys = selected ? [selected] : common;
+  if (!keys.length) {
+    target.replaceChildren(element("p", "No matching provider and location across the chosen recordings.", "empty"));
+    return;
+  }
+  const protocol = $("compare-protocol").value;
+  const site = $("compare-site").value;
+  const rows = [];
+  for (const [stepKey, first] of sources[0].steps) {
+    const second = sources[1].steps.get(stepKey);
+    if (!second) continue;
+    const windows = [first, second];
+    const duration = Math.min(...windows.map(([start, end]) => end - start));
+    const joinOffsets = sources.map(({manifest, clients}, i) => {
+      const joins = manifest.topology_changes || [];
+      return Math.max(0, ...keys.map(key => {
+        const node = clients.get(key).name;
+        return (joins.find(change => change.added?.includes(node))?.time_ms || windows[i][0]) - windows[i][0];
+      }));
+    });
+    const overlap = Math.max(...joinOffsets);
+    const stepLabel = stepKey.split("/").map(value => titleCase(clean(value))).filter((value, i, all) =>
+      i === 0 || value !== all[0]).join(" · ");
+    if (overlap >= duration) {
+      rows.push([stepLabel, "No shared observation window", "—", "—"]);
+      continue;
+    }
+    const parts = await Promise.all(ids.map((id, i) => api("/api/runs/" + id + "/summary?" +
+      new URLSearchParams({since_ms: windows[i][0] + overlap, until_ms: windows[i][0] + duration}))));
+    if (page !== "runs" || revision !== comparisonRevision) return;
+    const step = stepKey.split("/")[1];
+    const measured = parts.map((part, i) => {
+      const clientNames = new Set(keys.map(key => sources[i].clients.get(key).name));
+      const samples = part.probes.filter(row => row.step_id === step && row.site === site &&
+        row.protocol === protocol && clientNames.has(row.client));
+      const attempted = samples.reduce((sum, row) => sum + row.count, 0);
+      const successes = samples.filter(row => row.outcome === "ok").reduce((sum, row) => sum + row.count, 0);
+      return attempted ? successes + " / " + attempted + " reached" : "No samples";
+    });
+    rows.push([stepLabel, Math.round((duration - overlap) / 100) / 10 + " s of shared observation", ...measured]);
+  }
+  const incomplete = sources.some(value => value.manifest.run.status !== "complete");
+  target.replaceChildren(element("p", keys.length + " matched client" + (keys.length === 1 ? "" : "s") +
+    " · " + protocol + " · " + topology.sites[site] + (incomplete ? " · At least one recording is incomplete" : "")),
+  table(["Phase or step", "Coverage", "First run", "Second run"], rows, "No matching phases."));
 }
 
 async function renderReferences(offset) {
@@ -712,7 +896,20 @@ async function refresh() {
     const info = await api("/api/status");
     if (version !== generation) return;
     status = info;
+    if (info.topology_version !== undefined && info.topology_version !== topology.version) {
+      const updated = await api("/api/topology");
+      if (version !== generation) return;
+      Object.assign(topology, updated);
+      optionList($("scope"), Object.entries(topology.scopes));
+      refreshClients(effectiveTopology());
+    }
     renderConnection(info);
+    $("metric-roster").textContent = Object.keys(topology.providers || {}).length + " providers";
+    $("show-session-builder").disabled = !!info.state.run || !!info.review_busy;
+    if (page === "providers") {
+      await window.LabProviders?.refresh(status);
+      return;
+    }
     if (page !== "live") return;
     if (!manualRun && !info.state.run && !info.last_run && !runList.length) {
       runList = await api("/api/runs");
@@ -724,21 +921,27 @@ async function refresh() {
       const phase = $("matrix-phase").value;
       const liveStep = info.state.run === run && ["baseline", "experiment", "recovery"].includes(info.state.phase) ?
         info.state.step_id || info.state.phase : "";
-      const probeFilters = new URLSearchParams({kind: "probe", limit: "230"});
+      const probeFilters = new URLSearchParams({site: $("matrix-site").value,
+        protocol: $("matrix-protocol").value});
       bindPhase(probeFilters, phase || liveStep);
-      const saved = info.state.run === run ? null : (savedRun === run ? savedRecord :
-        api("/api/runs/" + run + "/manifest").then(manifest => manifest.run));
+      const saved = info.state.run === run || savedRun === run ? null : api("/api/runs/" + run + "/manifest");
       const [summary, probes, changes, runRecord] = await Promise.all([
         api("/api/runs/" + run + "/summary"),
-        api("/api/runs/" + run + "/events?" + probeFilters),
+        api("/api/runs/" + run + "/latest?" + probeFilters),
         api("/api/runs/" + run + "/events?kind=change&limit=24"),
         saved,
       ]);
       if (version !== generation || run !== activeRun || page !== "live" || phase !== $("matrix-phase").value) return;
       savedChanges = changes.slice().sort((a, b) => b.time_ms - a.time_ms);
-      if (runRecord) {
+      if (runRecord?.run) {
         savedRun = run;
-        savedRecord = runRecord;
+        savedRecord = runRecord.run;
+        savedTopology = runRecord.topology;
+      }
+      const view = effectiveTopology();
+      if ($("filter-client").dataset.view !== run + ":" + view.version) {
+        refreshClients(view);
+        $("filter-client").dataset.view = run + ":" + view.version;
       }
       updateStepOptions(summary);
       drawSummary(summary, probes);
@@ -817,22 +1020,27 @@ async function initialize() {
   optionList($("filter-site"), [["", "All locations"], ...siteOptions]);
   const protocols = ["HTTP", "HTTPS", "DNS TCP", "DoT", "DoH", "HTTP path", "TLS name", "UDP", "Protocol", "QUIC model", "IPv6 model"];
   optionList($("matrix-protocol"), (topology.methods?.length ? protocols : protocols.slice(0, 2)).map(p => [p, p]), "HTTP");
-  optionList($("filter-client"), [["", "All clients"], ...topology.clients.map(c => [c.name, clientLabel(c)])]);
+  refreshClients(topology);
   optionList($("filter-protocol"), [["", "All protocols"], ...[...protocols, "DNS", "IP", "TLS", "TCP", "ICMP"].map(p => [p, p])]);
   selectedClient = topology.clients[0].name;
-  const context = {$, api, badge, button, clean, clientLabel, element, message, optionList, table, titleCase, topology,
-    navigate: showPage, activePage: () => page, command: (path, data) => command(path, data, {report: false}),
+  const context = {$, api, badge, button, clean, clientLabel, locationName, providerName, element, message, optionList, table, titleCase, topology,
+    navigate: showPage, activePage: () => page, getStatus: () => status,
+    command: (path, data) => command(path, data, {report: false}),
     build: prepareExperiment, renderEstimate};
   window.LabGuide?.init(context);
+  window.LabProviders?.init(context);
   window.LabExperiments?.init(context);
   if (topology.feedback_review) window.LabFeedback?.init(context);
   $("generate-feedback").addEventListener("click", () => command("/api/diagnostics", {}));
   $("find-methods").addEventListener("click", () => showPage("methods", {focus: true}));
+  $("manage-providers").addEventListener("click", () => showPage("providers", {focus: true}));
+  $("manage-live-providers").addEventListener("click", () => showPage("providers", {focus: true}));
   $("revise").addEventListener("click", () => window.LabExperiments?.revise(status.state));
   for (const id of ["matrix-site", "matrix-protocol"]) $(id).addEventListener("change", () => {
     renderMatrix();
     renderPath();
     if (currentSummary) renderStepEvidence(currentSummary);
+    refresh();
   });
   $("matrix-phase").addEventListener("change", refresh);
   $("experiment").addEventListener("submit", event => {
@@ -856,6 +1064,9 @@ async function initialize() {
   $("reference-next").addEventListener("click", () => refreshReferences(true));
   $("close-trace").addEventListener("click", () => $("trace").close());
   $("compare").addEventListener("click", () => compare().catch(error => message(error.message, true)));
+  for (const id of ["compare-client", "compare-site", "compare-protocol"]) {
+    $(id).addEventListener("change", () => compare().catch(error => message(error.message, true)));
+  }
   for (const node of document.querySelectorAll("[data-close-remove]")) node.addEventListener("click", () => $("remove-dialog").close());
   $("confirm-remove").addEventListener("click", () => {
     $("remove-dialog").close();

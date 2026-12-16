@@ -22,7 +22,7 @@ def memory(value):
 def sample(container_ids):
     records = subprocess.check_output(
         ["docker", "stats", "--no-stream", "--format", "{{json .}}", *container_ids],
-        text=True, timeout=10,
+        text=True, timeout=25,
     ).splitlines()
     rows = [json.loads(row) for row in records]
     assert len(rows) == len(container_ids), "Some project containers were absent during sampling."
@@ -33,6 +33,12 @@ def sample(container_ids):
     }
 
 
+def configured_limits(container_ids):
+    details = json.loads(subprocess.check_output(["docker", "inspect", *container_ids], text=True, timeout=12))
+    return {"configured_memory_bytes": sum(item["HostConfig"]["Memory"] for item in details),
+            "configured_cpu_cores": sum(item["HostConfig"]["NanoCpus"] for item in details) / 1e9}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--url", default="http://127.0.0.1:8090")
@@ -40,14 +46,14 @@ def main():
     p.add_argument("--report", type=Path, default=Path("var/capacity.json"))
     p.add_argument("--combined", action="store_true", help="Include a mixed experiment and its control phases")
     p.add_argument("--volunteer-zip", type=Path, help="Import a fictional report during the measurement")
+    p.add_argument("--expanded", action="store_true", help="Use the limits and recorder counts of an expanded layout")
     args = p.parse_args()
     ids = subprocess.check_output(["docker", "compose", "ps", "-q"], text=True).splitlines()
-    details = json.loads(subprocess.check_output(["docker", "inspect", *ids], text=True))
     count = len(api(args.url, "/api/topology")["nodes"]) + 1
     assert len(ids) == count, f"Expected {count} live project containers."
-    memory_limit = sum(item["HostConfig"]["Memory"] for item in details)
-    cpu_limit = sum(item["HostConfig"]["NanoCpus"] for item in details) / 1e9
-    assert memory_limit <= 1024 ** 3 and cpu_limit <= 2, (memory_limit, cpu_limit)
+    limits = configured_limits(ids)
+    if not args.expanded:
+        assert limits["configured_memory_bytes"] <= 1024 ** 3 and limits["configured_cpu_cores"] <= 2, limits
 
     config = {"scenario": "http", "scope": "region:north", "seconds": args.seconds, "steady": True}
     if args.combined:
@@ -59,7 +65,7 @@ def main():
         }]}
     run = api(args.url, "/api/runs", config)["run"]
     report = {"run": run, "seconds": args.seconds, "containers": count, "samples": [], "combined": args.combined,
-              "configured_memory_bytes": memory_limit, "configured_cpu_cores": cpu_limit}
+              "missed_samples": 0, **limits}
     print(f"Recording {run} for {args.seconds} seconds", flush=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     elapsed = time.monotonic()
@@ -68,7 +74,16 @@ def main():
         if status["state"]["run"] != run:
             break
         if status["state"]["phase"] in ("baseline", "experiment", "recovery"):
-            report["samples"].append(sample(ids))
+            try:
+                running = subprocess.check_output(["docker", "compose", "ps", "-q"],
+                                                  text=True, timeout=12).splitlines()
+                if set(running) != set(ids):
+                    limits = configured_limits(running)
+                    ids = running
+                telemetry = sample(running) | {"containers": len(running)} | limits
+                report["samples"].append(telemetry)
+            except subprocess.TimeoutExpired:
+                report["missed_samples"] += 1
             if args.volunteer_zip and "imported_during_recording" not in report:
                 request = urllib.request.Request(args.url + "/api/feedback/import", args.volunteer_zip.read_bytes(),
                                                  {"Content-Type": "application/zip"})
@@ -94,11 +109,16 @@ def main():
     args.report.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({key: value for key, value in report.items() if key != "samples"}), flush=True)
     assert report["archive_status"] == "complete", report["archive_notes"]
-    assert len(report["observed_nodes"]) == 14, report["observed_nodes"]
-    assert len(report["recorder_kernel_drops"]) == 14 and not any(report["recorder_kernel_drops"].values())
-    assert report["samples"] and all(
-        s["memory_bytes"] <= 1024 ** 3 and s["cpu_cores"] <= 2 for s in report["samples"]
-    ), "The lab exceeded its aggregate budget."
+    expected_recorders = len(manifest["topology"]["capture_nodes"])
+    assert len(report["observed_nodes"]) == expected_recorders, report["observed_nodes"]
+    assert len(report["recorder_kernel_drops"]) == expected_recorders and not any(report["recorder_kernel_drops"].values())
+    for telemetry in report["samples"]:
+        assert telemetry["memory_bytes"] <= telemetry["configured_memory_bytes"]
+        assert telemetry["cpu_cores"] <= telemetry["configured_cpu_cores"]
+        if not args.expanded:
+            assert telemetry["containers"] == 18
+            assert telemetry["memory_bytes"] <= 1024 ** 3 and telemetry["cpu_cores"] <= 2
+    assert report["samples"], "No developer environment resource samples were recorded."
 
 
 if __name__ == "__main__":

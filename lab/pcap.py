@@ -155,8 +155,9 @@ def sample_stage(node, fields):
 
 
 class Recording:
-    def __init__(self, store, run, node, interfaces):
+    def __init__(self, store, run, node, interfaces, staging=""):
         self.store, self.run, self.node, self.interfaces = store, run, node, interfaces
+        self.staging = staging
         self.directory = store.directory(run) / "captures"
         self.directory.mkdir(exist_ok=True)
         self.file = None
@@ -179,7 +180,8 @@ class Recording:
 
     def open(self, header):
         self.number += 1
-        self.label = f"{self.node}-{self.number:04d}.pcap"
+        prefix = f"{self.node}-{self.staging}" if self.staging else self.node
+        self.label = f"{prefix}-{self.number:04d}.pcap"
         self.file = (self.directory / self.label).open("xb")
         self.digest = hashlib.sha256()
         self.first = self.last = self.size = self.frames = 0

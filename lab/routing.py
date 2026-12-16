@@ -1,6 +1,7 @@
 """Local Linux routing and traffic conditions for the fixed Compose topology."""
 
 import json
+import socket
 
 from . import topology as t
 from .common import remove_default_routes, run_command
@@ -23,10 +24,63 @@ def add_route(subnet, gateway, interface):
     run_command("ip", "-4", "route", "replace", subnet, "via", gateway, "dev", interface)
 
 
-def own_clients(node):
+def destination_route(node, client):
     if node == "gateway":
-        return list(t.CLIENTS.values())
-    return [client for client in t.CLIENTS.values() if client.provider == t.ROUTERS[node]]
+        return t.router_ip(client.provider, 200), "transit"
+    if node in ("domestic-dns", "domestic-web"):
+        return t.router_ip(client.provider, 201), "data"
+    if node in ("allowed-web", "restricted-web"):
+        return t.SITE_IPS[t.SITES[node]][:-1] + "2", "data"
+    return None
+
+
+def own_clients(node, roster=None):
+    roster = roster or t.ACTIVE
+    return [client for client in roster.clients.values()
+            if node == "gateway" or client.provider == roster.routers.get(node)]
+
+
+def client_interface(client):
+    if any(name == client.interface for _, name in socket.if_nameindex()):
+        return client.interface
+    links = json.loads(run_command("ip", "-j", "-4", "addr").stdout)
+    for link in links:
+        if any(addr["local"] == client.gateway for addr in link.get("addr_info", ())):
+            return link["ifname"]
+    raise RuntimeError("The provider access interface is not ready")
+
+
+def sync_layout(node, previous, roster):
+    """Update just the new or withdrawn routes and source policies."""
+    old = previous.clients if previous else {}
+    new = roster.clients
+    own = {c.name for c in own_clients(node, roster)}
+    prior_own = {c.name for c in own_clients(node, previous)} if previous else set()
+    for name in old.keys() - new.keys():
+        client = old[name]
+        if destination_route(node, client):
+            run_command("ip", "-4", "route", "del", client.subnet, check=False)
+        if name in prior_own:
+            clear_client(node, client)
+            run_command("ip", "rule", "del", "pref", str(100 + client.index), check=False)
+    for name in new.keys() - old.keys():
+        client = new[name]
+        destination = destination_route(node, client)
+        if destination:
+            add_route(client.subnet, *destination)
+        if name in own:
+            if node != "gateway":
+                # Docker can install a default route after a live link attachment.
+                client_interface(client)
+                remove_default_routes()
+                for chain, flag in (("OUTPUT", "-d"), ("INPUT", "-s")):
+                    arguments = (flag, f"{t.PREFIX}.{client.index}.1", "-j", "DROP")
+                    if run_command("iptables", "-w", "-C", chain, *arguments, check=False).returncode:
+                        run_command("iptables", "-w", "-I", chain, "1", *arguments)
+            priority = str(100 + client.index)
+            run_command("ip", "rule", "del", "pref", priority, check=False)
+            run_command("ip", "rule", "add", "pref", priority, "from", client.ip + "/32",
+                        "lookup", str(client.index))
 
 
 def initialize(node):
@@ -39,38 +93,39 @@ def initialize(node):
     elif node in t.ROUTERS:
         for subnet in t.OUTSIDE.values():
             add_route(subnet, t.GATEWAY, "transit")
-    elif node == "gateway":
-        for client in t.CLIENTS.values():
-            add_route(client.subnet, t.router_ip(client.provider, 200), "transit")
-    elif node in ("domestic-dns", "domestic-web"):
-        for client in t.CLIENTS.values():
-            add_route(client.subnet, t.router_ip(client.provider, 201), "data")
-    else:
-        site = t.SITES[node]
-        for client in t.CLIENTS.values():
-            add_route(client.subnet, t.SITE_IPS[site][:-1] + "2", "data")
-
     if node in t.ROUTERS or node == "gateway":
         run_command("iptables", "-w", "-N", EXPERIMENT_CHAIN, check=False)
         run_command("iptables", "-w", "-I", "FORWARD", "1", "-j", EXPERIMENT_CHAIN)
-        for client in own_clients(node):
-            priority = str(100 + client.index)
-            run_command("ip", "rule", "del", "pref", priority, check=False)
-            run_command("ip", "rule", "add", "pref", priority, "from", client.ip + "/32",
-                        "lookup", str(client.index))
-        clear_conditions(node)
+    sync_layout(node, None, t.ACTIVE)
+    clear_conditions(node)
+
+
+def client_chain(client):
+    return f"LAB_C{client.index}"
+
+
+def clear_client(node, client):
+    chain = client_chain(client)
+    if not run_command("iptables", "-w", "-S", chain, check=False).returncode:
+        for value in ("-s", "-d"):
+            run_command("iptables", "-w", "-D", EXPERIMENT_CHAIN, value, client.ip, "-j", chain, check=False)
+        run_command("iptables", "-w", "-F", chain, check=False)
+        run_command("iptables", "-w", "-X", chain, check=False)
+    result = run_command("ip", "route", "show", "table", str(client.index), check=False)
+    if result.stdout.strip():
+        run_command("ip", "route", "flush", "table", str(client.index))
+    if node != "gateway":
+        try:
+            interface = client_interface(client)
+        except RuntimeError:
+            return
+        run_command("tc", "qdisc", "del", "dev", interface, "root", check=False)
 
 
 def clear_conditions(node):
-    if node not in t.ROUTERS and node != "gateway":
-        return
-    run_command("iptables", "-w", "-F", EXPERIMENT_CHAIN)
-    for client in own_clients(node):
-        result = run_command("ip", "route", "show", "table", str(client.index), check=False)
-        if result.stdout.strip():
-            run_command("ip", "route", "flush", "table", str(client.index))
-        if node != "gateway":
-            run_command("tc", "qdisc", "del", "dev", client.interface, "root", check=False)
+    if node in t.ROUTERS or node == "gateway":
+        for client in own_clients(node):
+            clear_client(node, client)
 
 
 def node_rules(node, state):
@@ -83,7 +138,12 @@ def unreachable(client, subnet):
 
 
 def drop_between(client, destination, protocol=None, port=None):
-    prefix = ("iptables", "-w", "-A", EXPERIMENT_CHAIN)
+    chain = client_chain(client)
+    if run_command("iptables", "-w", "-S", chain, check=False).returncode:
+        run_command("iptables", "-w", "-N", chain)
+        for flag in ("-s", "-d"):
+            run_command("iptables", "-w", "-A", EXPERIMENT_CHAIN, flag, client.ip, "-j", chain)
+    prefix = ("iptables", "-w", "-A", chain)
     for src, dst, port_flag in ((client.ip, destination, "--dport"), (destination, client.ip, "--sport")):
         proto_args = ["-p", protocol] if protocol else []
         port_args = [port_flag, str(port)] if port else []
@@ -91,7 +151,6 @@ def drop_between(client, destination, protocol=None, port=None):
 
 
 def shape(client, rules):
-    interface = client.interface
     filters = []
     for site in ("allowed", "restricted"):
         settings = {rule["id"]: rule["value"] for rule in rules if rule["site"] == site}
@@ -102,6 +161,7 @@ def shape(client, rules):
             filters.append((site, False, general))
     if not filters:
         return
+    interface = client_interface(client)
     run_command("tc", "qdisc", "replace", "dev", interface, "root", "handle", "1:",
                 "prio", "bands", str(len(filters) + 1), "priomap", *(["0"] * 16))
     for i, (site, transfer, settings) in enumerate(filters, start=2):
@@ -142,15 +202,22 @@ def condition(client, rule):
 def apply_conditions(node, state, previous):
     if node not in t.ROUTERS and node != "gateway":
         return []
-    rules = node_rules(node, state)
-    if rules == node_rules(node, previous):
-        return []
-    clear_conditions(node)
+    rules, old_rules = node_rules(node, state), node_rules(node, previous)
     descriptions = []
-    try:
-        for client in own_clients(node):
-            selected = [rule for rule in rules if client.name in rule["clients"]]
-            shaping = [rule for rule in selected if rule["id"] in PERFORMANCE]
+
+    def for_client(source, name):
+        return [(rule["id"], rule["site"], rule.get("value")) for rule in source if name in rule["clients"]]
+
+    for client in own_clients(node):
+        desired = for_client(rules, client.name)
+        previous_rules = for_client(old_rules, client.name)
+        if desired == previous_rules:
+            continue
+        if previous_rules:
+            clear_client(node, client)
+        selected = [{"id": key, "site": site, "value": value} for key, site, value in desired]
+        shaping = [rule for rule in selected if rule["id"] in PERFORMANCE]
+        try:
             shape(client, shaping)
             for rule in selected:
                 key = rule["id"]
@@ -160,9 +227,9 @@ def apply_conditions(node, state, previous):
                 else:
                     method, detail = condition(client, rule)
                 descriptions.append((client.name, key, method, detail))
-    except (RuntimeError, OSError):
-        clear_conditions(node)
-        raise
+        except (RuntimeError, OSError):
+            clear_client(node, client)
+            raise
     return descriptions
 
 
@@ -172,7 +239,7 @@ def traffic_totals(node):
     records = []
     for client in own_clients(node):
         counters = json.loads(run_command("tc", "-j", "-s", "qdisc", "show",
-                                         "dev", client.interface).stdout)
+                                         "dev", client_interface(client)).stdout)
         for item in counters:
             if item.get("kind") == "netem":
                 records.append((client.name, {

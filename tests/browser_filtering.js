@@ -156,7 +156,7 @@ async function run() {
     page.setDefaultTimeout(12000);
     if (sourceAssets) {
       const staticFiles = new Set(["/index.html", "/app.js", "/guide.js", "/experiments.js",
-        "/feedback.js", "/style.css", "/research.css"]);
+        "/feedback.js", "/providers.js", "/style.css", "/research.css"]);
       await page.route(base + "/**", async route => {
         const address = new URL(route.request().url()).pathname;
         const name = address === "/" ? "/index.html" : address;
@@ -171,6 +171,7 @@ async function run() {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     const catalog = await fetch(base + "/api/catalog").then(response => response.json());
+    const topology = await fetch(base + "/api/topology").then(response => response.json());
     const choice = catalog.methods.find(item => item.demo?.id === "dns");
     assert(choice);
 
@@ -185,11 +186,18 @@ async function run() {
 
     const archivedDns = process.env.LAB_BROWSER_RECORDED_DNS;
     if (archivedDns) {
+      const step = process.env.LAB_BROWSER_RECORDED_STEP || "experiment";
+      const filters = new URLSearchParams({site: "restricted", protocol: "HTTPS",
+        [step.startsWith("step-") ? "step_id" : "phase"]: step});
+      const probes = await fetch(base + "/api/runs/" + archivedDns + "/latest?" + filters).then(reply => reply.json());
+      const failed = probes.find(probe => probe.outcome === "dns-failed");
+      assert(failed, "A recorded DNS failure is required for the trace check");
       await page.goto(base + "/#live/" + archivedDns);
       await page.locator("#matrix-site").selectOption("restricted");
       await page.locator("#matrix-protocol").selectOption("HTTPS");
-      await page.locator("#matrix-phase").selectOption(process.env.LAB_BROWSER_RECORDED_STEP || "experiment");
-      await page.getByRole("button", {name: "Provider A · North · DNS failed", exact: true}).click();
+      await page.locator("#matrix-phase").selectOption(step);
+      await page.getByRole("button", {name: /DNS failed$/})
+        .and(page.locator(`[data-client="${failed.client}"]`)).click();
       await page.locator("#path-gateway-state").getByText("Never reached", {exact: true}).waitFor();
       await screenshot(page, "live-dns-decision.png");
       await page.getByRole("button", {name: "Open request trace"}).click();
@@ -227,11 +235,12 @@ async function run() {
     assert.equal(await page.locator(".rule-card").count(), 2);
     const first = page.locator(".rule-card").first();
     const second = page.locator(".rule-card").nth(1);
-    const northA = "Provider A · North";
+    const north = topology.clients.find(client => (client.location || client.region) === "north");
+    const northName = topology.providers[north.provider].name + " · North";
     await second.getByLabel("Method", {exact: true}).selectOption("https");
-    await second.getByRole("checkbox", {name: northA, exact: true}).uncheck();
-    assert(await first.getByRole("checkbox", {name: northA, exact: true}).isChecked());
-    assert(!await second.getByRole("checkbox", {name: northA, exact: true}).isChecked());
+    await second.getByRole("checkbox", {name: northName, exact: true}).uncheck();
+    assert(await first.getByRole("checkbox", {name: northName, exact: true}).isChecked());
+    assert(!await second.getByRole("checkbox", {name: northName, exact: true}).isChecked());
     await page.getByRole("button", {name: "Add a step", exact: true}).click();
     assert.equal(await page.locator(".builder-step").count(), 2);
     await checkLayout(page, 320);
@@ -252,7 +261,24 @@ async function run() {
     await page.getByRole("button", {name: "Prepare lab recording"}).click();
     assert.equal(await page.locator(".builder-step").count(), 1);
     assert.equal(await page.getByLabel("Step label").inputValue(), event.steps[1].label);
-    const topology = await fetch(base + "/api/topology").then(response => response.json());
+    if (topology.catalog_version) {
+      await page.goto(base + "/#providers");
+      await page.getByText("Unexpected loopback answer", {exact: true}).waitFor();
+      const active = new Set(Object.values(topology.providers).map(provider => provider.id));
+      const add = ["rightel", "mobinnet", "pars-online", "tci"].find(id => !active.has(id));
+      if (add) {
+        const search = page.getByLabel("Find a provider");
+        await search.fill(add);
+        await search.press("Tab");
+        await page.locator('#provider-locations input[value="ir-23"]').check();
+        await page.getByRole("button", {name: "Preview resources"}).click();
+        await page.getByRole("row", {name: `Containers ${topology.nodes.length + 1} ${topology.nodes.length + 3}`}).waitFor();
+      }
+      await page.getByText("RIPE Atlas reachability context").click();
+      await page.getByText("35.7 ms", {exact: true}).waitFor();
+      await checkLayout(page, 320);
+      await checkLayout(page, 1280);
+    }
     if (topology.feedback_review) {
       await page.getByRole("button", {name: "Volunteer feedback", exact: true}).click();
       await page.getByRole("heading", {name: "Imported observations"}).waitFor();

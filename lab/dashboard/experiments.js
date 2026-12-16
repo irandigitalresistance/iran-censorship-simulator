@@ -8,17 +8,22 @@ window.LabExperiments = (() => {
     return ui.topology.methods.find(item => item.id === id);
   }
 
-  function selectedClients(selectors) {
-    const selected = new Set(selectors || []);
-    return ui.topology.clients.filter(client => selected.has(client.name) || selected.has("all") ||
-      selected.has("provider:" + client.provider) || selected.has("region:" + client.region))
-      .map(client => client.name);
+  function matches(client, selector) {
+    return ["all", client.name, "provider:" + client.provider, "isp:" + client.provider_id,
+      "region:" + client.region, "province:" + client.location,
+      "pair:" + client.provider_id + ":" + client.location].includes(selector);
+  }
+
+  function selectedClients(selectors, exclusions = []) {
+    return ui.topology.clients.filter(client => selectors.some(key => matches(client, key)) &&
+      !exclusions.some(key => matches(client, key))).map(client => client.name);
   }
 
   function newRule(id = ui.topology.methods[0].id) {
     const spec = method(id);
-    const rule = {id, site: spec.default_site, clients: selectedClients(["region:north"])};
-    if (id === "shutdown") rule.clients = selectedClients(["all"]);
+    const rule = {id, site: spec.default_site, clients: ["region:north"]};
+    if (!selectedClients(rule.clients).length) rule.clients = ["all"];
+    if (id === "shutdown") rule.clients = ["all"];
     if (spec.parameter) rule.value = spec.parameter.default;
     return rule;
   }
@@ -29,9 +34,12 @@ window.LabExperiments = (() => {
 
   function normalizeStep(raw) {
     const rules = (raw.rules || []).map(item => {
-      const rule = {...newRule(item.id), ...item};
-      rule.clients = selectedClients(item.clients);
-      return rule;
+      return {
+        ...newRule(item.id), site: item.site || method(item.id).default_site,
+        ...(item.value == null ? {} : {value: item.value}),
+        clients: [...(item.selectors || item.clients || [])],
+        ...(item.except?.length ? {except: [...item.except]} : {}),
+      };
     });
     return {label: raw.label, seconds: raw.seconds, rules};
   }
@@ -53,43 +61,42 @@ window.LabExperiments = (() => {
 
   function scopeGrid(rule, updateStepCount) {
     const selection = new Set(rule.clients);
+    const exceptions = new Set(rule.except || []);
     const matrix = ui.element("fieldset", undefined, "scope-grid");
     const count = ui.element("small");
     const legend = ui.element("legend", "Apply to clients");
     legend.append(count);
     const shortcuts = ui.element("div", undefined, "scope-shortcuts");
     const selectors = [["all", "All"], ...Object.entries(ui.topology.scopes).filter(([id]) => id !== "all")];
-    const checks = new Map();
-    const toggles = [];
+    const checks = new Map(), toggles = new Map();
+
     function update() {
-      rule.clients = ui.topology.clients.filter(client => selection.has(client.name)).map(client => client.name);
-      for (const [key, input] of checks) input.checked = selection.has(key);
-      for (const [group, toggle] of toggles) {
-        toggle.setAttribute("aria-pressed", String(group.length > 0 && group.every(key => selection.has(key))));
-      }
-      count.textContent = selection.size + " selected";
+      rule.clients = [...selection];
+      if (exceptions.size) rule.except = [...exceptions];
+      else delete rule.except;
+      const selected = new Set(selectedClients(rule.clients, rule.except));
+      for (const [key, input] of checks) input.checked = selected.has(key);
+      for (const [key, toggle] of toggles) toggle.setAttribute("aria-pressed", String(selection.has(key)));
+      count.textContent = selected.size + " running clients selected";
       updateStepCount();
     }
+
     for (const [selector, label] of selectors) {
-      const group = selectedClients([selector]);
-      if (!group.length) continue;
+      if (!selectedClients([selector]).length) continue;
       const toggle = ui.button(label, () => {
-        const remove = group.every(key => selection.has(key));
-        for (const key of group) {
-          if (remove) selection.delete(key);
-          else selection.add(key);
-        }
+        if (selection.has(selector)) selection.delete(selector);
+        else selection.add(selector);
         update();
       }, "scope-shortcut");
-      toggles.push([group, toggle]);
+      toggles.set(selector, toggle);
       shortcuts.append(toggle);
     }
     const table = ui.element("table", undefined, "client-selection");
     table.setAttribute("aria-label", "Select clients by provider and region");
     const providers = [...new Set(ui.topology.clients.map(client => client.provider))];
-    const regions = [...new Set(ui.topology.clients.map(client => client.region))];
+    const regions = [...new Set(ui.topology.clients.map(client => client.location || client.region))];
     const header = table.createTHead().insertRow();
-    for (const name of ["Region", ...providers.map(name => "Provider " + name.toUpperCase())]) {
+    for (const name of ["Location", ...providers.map(slot => ui.providerName(slot, ui.topology))]) {
       const th = ui.element("th", name);
       th.scope = "col";
       header.append(th);
@@ -97,20 +104,28 @@ window.LabExperiments = (() => {
     const body = table.createTBody();
     for (const region of regions) {
       const row = body.insertRow();
-      const th = ui.element("th", ui.titleCase(region));
+      const th = ui.element("th", ui.topology.locations?.[region]?.en || ui.titleCase(region));
       th.scope = "row";
       row.append(th);
       for (const provider of providers) {
         const cell = row.insertCell();
-        const client = ui.topology.clients.find(item => item.region === region && item.provider === provider);
+        const client = ui.topology.clients.find(item => (item.location || item.region) === region && item.provider === provider);
         if (!client) continue;
         const toggle = ui.element("input");
         const label = ui.element("label", undefined, "client-toggle");
         toggle.type = "checkbox";
-        toggle.setAttribute("aria-label", ui.clientLabel(client));
+        toggle.setAttribute("aria-label", ui.clientLabel(client, ui.topology));
         toggle.addEventListener("change", () => {
-          if (toggle.checked) selection.add(client.name);
-          else selection.delete(client.name);
+          const pair = "pair:" + client.provider_id + ":" + client.location;
+          if (toggle.checked) {
+            exceptions.delete(client.name);
+            exceptions.delete(pair);
+            if (!selectedClients([...selection], [...exceptions]).includes(client.name)) selection.add(pair);
+          } else {
+            selection.delete(client.name);
+            selection.delete(pair);
+            if (selectedClients([...selection], [...exceptions]).includes(client.name)) exceptions.add(pair);
+          }
           update();
         });
         checks.set(client.name, toggle);
@@ -131,6 +146,7 @@ window.LabExperiments = (() => {
     methodField.addEventListener("change", () => {
       const replacement = newRule(methodField.value);
       replacement.clients = rule.clients;
+      if (rule.except) replacement.except = rule.except;
       step.rules[index] = replacement;
       render();
       ruleField(step, index, "method")?.focus();
@@ -214,7 +230,7 @@ window.LabExperiments = (() => {
     settings.append(field("Step label", name), field("Duration, seconds", duration));
     panel.append(heading, settings);
     function updateStepCount() {
-      const distinct = new Set(step.rules.flatMap(rule => rule.clients)).size;
+      const distinct = new Set(step.rules.flatMap(rule => selectedClients(rule.clients, rule.except))).size;
       count.textContent = distinct === 0 ? "Healthy condition" :
         distinct + " of " + ui.topology.clients.length + " clients selected";
     }
@@ -282,7 +298,7 @@ window.LabExperiments = (() => {
         snapshot: idea?.snapshot ?? null,
         steps: idea?.steps?.length ? idea.steps.map(normalizeStep) : [newStep()],
       };
-      openedPreset = null;
+      openedPreset = idea?.preset ? {...idea, id: idea.preset, normalized: JSON.stringify(draft.steps)} : null;
       ui.$("builder-name").value = idea?.title || "Combined experiment";
       ui.$("builder-preset").value = "";
       ui.$("builder-transfer").value = idea?.transfer_site || "allowed";
@@ -321,7 +337,8 @@ window.LabExperiments = (() => {
         const unchanged = openedPreset && name === openedPreset.title &&
           options.transfer_site === (openedPreset.transfer_site || "allowed") &&
           JSON.stringify(draft.steps) === openedPreset.normalized;
-        const request = unchanged ? {preset: openedPreset.id, ...options} :
+        const request = unchanged ? {preset: openedPreset.id,
+          ...(Number.isInteger(draft.snapshot) ? {snapshot: draft.snapshot} : {}), ...options} :
           {name, steps: draft.steps, ...(draft.reference ? {reference: draft.reference} : {}),
             ...(Number.isInteger(draft.snapshot) ? {snapshot: draft.snapshot} : {}), ...options};
         await ui.command("/api/runs", request);

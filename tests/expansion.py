@@ -121,7 +121,7 @@ def verify(url, output):
                 stream.write(block)
         with zipfile.ZipFile(stream) as archive:
             export = json.loads(archive.read("manifest.json"))
-            assert export["format"] == "filtering-lab/run-v2"
+            assert export["format"] == "filtering-lab/run-v3"
             assert export["run"]["config"]["plan"] == manifest["run"]["config"]["plan"]
             for record in export["captures"]:
                 digest = hashlib.sha256()
@@ -144,6 +144,8 @@ def historical(url):
     historical_steps = [p for p in plan if p["rules"]]
     assert len(historical_steps) >= 2
     assert len({p["id"] for p in plan}) == len(plan)
+    assert historical_steps[0]["observed_providers"] == ["mci", "irancell", "rightel"]
+    assert historical_steps[0]["comparison_providers"] == ["tci"]
     transfers = fetch(url, sequence, kind="transfer", client="client-c-central")
     progress = collections.defaultdict(set)
     for change in transfers:

@@ -43,7 +43,7 @@ def resolve(client, name, event, tcp=False):
 
 
 def active(agent, run):
-    return agent.state.get("run") == run and agent.state.get("phase") in PHASES
+    return agent.state.get("run") == run and agent.state.get("phase") in PHASES and not agent.state.get("hold")
 
 
 def start_event(client, site, protocol, state):
@@ -76,12 +76,14 @@ def request_start(agent, client, site, protocol, state, *, download=False):
         if address != t.SITE_IPS[site]:
             if address == t.SITE_IPS["domestic"] and not download and protocol == "HTTP":
                 event["outcome"] = "dns-redirected"
+                event["reason"] = "unexpected-answer"
                 event["detail"] = "DNS returned the address of the simulated notice"
                 step = "http"
                 event["redirect_status"] = read_notice(client, token)
                 return event, None, None
             event["outcome"] = "dns-failed"
             event["detail"] = result if not address else "Answer does not match the lab destination"
+            event["reason"] = "unexpected-answer" if address else result
             return event, None, None
         if protocol == "DNS TCP":
             event["outcome"] = "ok"
@@ -135,6 +137,18 @@ def request_start(agent, client, site, protocol, state, *, download=False):
                 event["outcome"] = "body-mismatch"
     except (OSError, EOFError, ValueError, struct.error, http.client.HTTPException) as exc:
         event["outcome"] = f"{step}-failed"
+        if isinstance(exc, ConnectionResetError):
+            event["reason"] = "reset"
+        elif isinstance(exc, TimeoutError):
+            event["reason"] = "timeout"
+        elif isinstance(exc, ConnectionRefusedError):
+            event["reason"] = "refused"
+        elif isinstance(exc, ssl.SSLCertVerificationError):
+            event["reason"] = "certificate"
+        elif isinstance(exc, ssl.SSLError) and "ALERT" in (exc.reason or ""):
+            event["reason"] = "tls-alert"
+        elif isinstance(exc, (EOFError, ssl.SSLEOFError)):
+            event["reason"] = "closed"
         event["detail"] = str(exc)[:160] or type(exc).__name__
     finally:
         event["elapsed_ms"] = seconds(begin)
@@ -206,11 +220,25 @@ def probe(agent, client, site, protocol, state):
 
 
 def repeated_probes(agent, client):
+    last_session = None
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         while True:
             state = agent.state
             if not active(agent, state.get("run")):
                 time.sleep(.18)
+                continue
+            sequence = state.get("sequence")
+            if sequence and sequence["client"] == client.name and state["phase"] == "experiment":
+                index = sequence["snapshot"]
+                if index is None:
+                    index = state["sequence_step"]
+                identity = (state["run"], state["step_id"])
+                if state.get("sequence_ready") and identity != last_session:
+                    last_session = identity
+                    event, _, _ = request_start(agent, client, sequence["site"], sequence["protocol"], state)
+                    agent.emit("probe", state=state, **event, session_index=index,
+                               planned=sequence["outcomes"][index])
+                time.sleep(.12)
                 continue
             jobs = [pool.submit(probe, agent, client, site, protocol, state)
                     for site in t.SITE_IPS for protocol in ("HTTP", "HTTPS")]

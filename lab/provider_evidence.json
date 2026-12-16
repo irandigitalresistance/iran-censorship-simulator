@@ -1,0 +1,192 @@
+{
+  "version": "2026-12-15.1",
+  "sources": {
+    "polygon": {
+      "title": "OONI and Miaan Group · Provider outcomes for the Polygon Gallery website",
+      "url": "https://ooni.org/post/2025-iran-censorship-womens-rights/",
+      "type": "published connection measurements",
+      "limits": "Measurements concern the reported site and sample dates. The source does not establish a province, the location of a filter, or current behavior."
+    },
+    "telegram": {
+      "title": "OONI · Telegram tests during the 2017–18 protests",
+      "url": "https://ooni.org/post/2018-iran-protests/",
+      "type": "published connection measurements",
+      "limits": "The first failed measurement need not mark the start of the interruption. The table covers three networks."
+    },
+    "mobile": {
+      "title": "OONI, IODA, Cloudflare and Kentik · Evening mobile network outages",
+      "url": "https://ooni.org/post/2022-iran-technical-multistakeholder-report/",
+      "type": "published aggregated infrastructure observations",
+      "limits": "Network-wide indicators describe recurring windows. They do not measure each subscriber or province."
+    },
+    "dot": {
+      "title": "OONI · DNS over TLS comparison",
+      "url": "https://ooni.org/post/2020-iran-dot/",
+      "type": "published connection measurements",
+      "limits": "The measurements cover a selected set of resolvers and two days. The result varied by resolver, address and tested network."
+    },
+    "atlas": {
+      "title": "RIPE Atlas · Public reachability results",
+      "url": "https://atlas.ripe.net/docs/apis/rest-api-manual/authentication/anonymous-access",
+      "type": "measurement source",
+      "limits": "Reachability, timing and path context can supplement a case when the dates and observation points match. A path or latency result alone cannot identify DNS or TLS interference."
+    }
+  },
+  "cases": [
+    {
+      "id": "polygon-2024",
+      "title": "One destination, different failure stages",
+      "from": "2024-07-09",
+      "to": "2025-05",
+      "destination": "Polygon Gallery website (thepolygon.ca)",
+      "local_site": "restricted",
+      "protocol": "HTTPS",
+      "source": "polygon",
+      "observations": [
+        {
+          "provider": "shatel",
+          "asn": "AS31549",
+          "stage": "DNS",
+          "outcome": "Unexpected loopback answer",
+          "status": "Measured",
+          "cause": "DNS interference supported by the reply",
+          "method": "dns-wrong",
+          "sample_date": "4 October 2024",
+          "sample_url": "https://explorer.ooni.org/m/20241004001624.079062_IR_webconnectivity_25f8839fc8d8f96b"
+        },
+        {
+          "provider": "irancell",
+          "asn": "AS44244",
+          "stage": "TLS",
+          "outcome": "Most measurements reset during secure setup",
+          "status": "Measured",
+          "cause": "Interference inferred. Source of the reset unknown",
+          "method": "tls-reset",
+          "sample_date": "20 July 2024",
+          "sample_url": "https://explorer.ooni.org/m/20240721003456.753215_IR_webconnectivity_15b6b1c76412f1ca"
+        },
+        {
+          "provider": "mci",
+          "asn": "AS197207",
+          "stage": "TCP",
+          "outcome": "Connection timeouts in four reviewed examples",
+          "status": "Measured",
+          "cause": "Destination reachability failed. The cause is unknown",
+          "method": "tcp-drop",
+          "observed_from": "2024-12-22",
+          "observed_to": "2024-12-25",
+          "sample_date": "22–25 December 2024",
+          "sample_url": "https://explorer.ooni.org/m/20241225230222.095978_IR_webconnectivity_23051414b89b4d73"
+        },
+        {
+          "provider": "mobinnet",
+          "asn": "AS50810",
+          "stage": "TCP",
+          "outcome": "Connection timeout in one cited example",
+          "status": "Measured",
+          "cause": "Destination reachability failed. The cause is unknown",
+          "method": "tcp-drop",
+          "observed_from": "2024-08-03",
+          "observed_to": "2024-08-03",
+          "sample_date": "3 August 2024",
+          "sample_url": "https://explorer.ooni.org/m/20240803132942.134908_IR_webconnectivity_dfb4ef089dead465"
+        }
+      ],
+      "description": "Compare reported failures at DNS, TCP and TLS using the same local destination. These observations come from different dates. The source reports mostly successful measurements for this destination around May 2025."
+    },
+    {
+      "id": "dot-2020",
+      "title": "DNS over TLS across four providers",
+      "from": "2020-05-29",
+      "to": "2020-05-30",
+      "destination": "Multiple public DNS over TLS endpoints",
+      "local_site": "restricted",
+      "protocol": "DoT",
+      "source": "dot",
+      "observations": [
+        {
+          "provider": "irancell",
+          "asn": "AS44244",
+          "stage": "TLS",
+          "outcome": "30 measurement failures with handshake timeouts",
+          "status": "Measured",
+          "cause": "Interference during secure setup inferred",
+          "method": "dns-dot",
+          "count": 30,
+          "attempts": 116
+        },
+        {
+          "provider": "mci",
+          "asn": "AS197207",
+          "stage": "TLS",
+          "outcome": "30 measurement failures with handshake timeouts",
+          "status": "Measured",
+          "cause": "Interference during secure setup inferred",
+          "method": "dns-dot",
+          "count": 30,
+          "attempts": 116
+        },
+        {
+          "provider": "tci",
+          "asn": "AS58224",
+          "stage": "TLS",
+          "outcome": "16 measurement failures with handshake timeouts",
+          "status": "Measured",
+          "cause": "Interference during secure setup inferred",
+          "method": "dns-dot",
+          "count": 16,
+          "attempts": 116
+        },
+        {
+          "provider": "shatel",
+          "asn": "AS31549",
+          "stage": "TLS",
+          "outcome": "22 measurement failures classified as handshake timeouts",
+          "status": "Measured",
+          "cause": "Interference during secure setup inferred",
+          "method": "dns-dot",
+          "count": 22,
+          "attempts": 82
+        }
+      ],
+      "description": "Reproduce an example interruption during secure resolver setup. The selected outcome does not represent every test or the current network."
+    }
+  ],
+  "atlas_context": {
+    "measurement": 1001,
+    "url": "https://atlas.ripe.net/measurements/1001/",
+    "period": "8 May 2025, UTC",
+    "target": "k.root-servers.net",
+    "description": "Existing public IPv4 pings from probes listed for each ASN at retrieval. Each result can contain several pings. Median round-trip time uses only results that reported an average. Probe assignments can change. Coverage was limited and missing samples support no conclusion. The sample does not test the gallery website or identify the cause of any interruption.",
+    "samples": [
+      {
+        "provider": "shatel",
+        "results": 688,
+        "with_rtt": 359,
+        "probes": 2,
+        "median_ms": 35.7
+      },
+      {
+        "provider": "irancell",
+        "results": 659,
+        "with_rtt": 326,
+        "probes": 2,
+        "median_ms": 44.8
+      },
+      {
+        "provider": "mci",
+        "results": 0,
+        "with_rtt": 0,
+        "probes": 0,
+        "median_ms": null
+      },
+      {
+        "provider": "tci",
+        "results": 3464,
+        "with_rtt": 3256,
+        "probes": 10,
+        "median_ms": 33.1
+      }
+    ]
+  }
+}

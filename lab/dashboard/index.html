@@ -9,6 +9,7 @@
   <script defer src="/guide.js"></script>
   <script defer src="/experiments.js"></script>
   <script defer src="/feedback.js"></script>
+  <script defer src="/providers.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
     </div>
     <nav aria-label="Workspace">
       <button data-page="live" aria-current="page">Live network</button>
+      <button data-page="providers">Providers</button>
       <button data-page="methods">Methods</button>
       <button data-page="history">History</button>
       <button data-page="runs">Saved experiments</button>
@@ -34,7 +36,7 @@
         <div class="run-id"><small>EXPERIMENT</small><strong id="run-id">Ready to start</strong></div>
       </header>
       <div class="metrics" aria-label="Experiment statistics">
-        <div class="metric"><small>Client nodes</small><strong id="metric-clients">9</strong><span>3 providers × 3 regions</span></div>
+        <div class="metric"><small>Client nodes</small><strong id="metric-clients">9</strong><span id="metric-roster">3 providers</span></div>
         <div class="metric"><small>Packets at gateway</small><strong id="metric-packets">—</strong><span id="metric-forwarded">Gateway capture observations</span></div>
         <div class="metric"><small>Filter decisions</small><strong id="metric-decisions">—</strong><span id="metric-method">Logged blocks in this run</span></div>
         <div class="metric"><small>Recording storage</small><strong id="metric-storage">—</strong><span id="metric-free">Across saved experiments</span></div>
@@ -50,6 +52,8 @@
         </form>
         <div class="control-extras" id="control-extras">
           <button type="button" id="show-builder" aria-expanded="false" aria-controls="builder">Build an experiment</button>
+          <button type="button" id="manage-providers">Manage providers</button>
+          <button type="button" id="show-session-builder">Replay sessions</button>
           <button type="button" id="generate-feedback" aria-describedby="feedback-help" disabled>Generate feedback</button>
           <button type="button" id="find-methods" class="table-link">Explore methods</button>
           <small id="experiment-estimate" hidden></small>
@@ -60,6 +64,7 @@
           <button type="button" id="apply" data-action="apply">Apply change</button>
           <button type="button" id="restore" data-action="restore">Restore baseline</button>
           <button type="button" id="revise" hidden>Change methods</button>
+          <button type="button" id="manage-live-providers">Manage providers</button>
           <button type="button" id="stop" data-action="stop">End recording</button>
         </div>
         <ol class="run-sequence" id="run-sequence" aria-label="Experiment steps" hidden></ol>
@@ -130,12 +135,51 @@
             <option value="transfer">Persistent transfers</option><option value="traffic">Traffic shaping</option>
             <option value="change">Control changes</option><option value="ack">Node acknowledgements</option>
             <option value="route">Routing changes</option>
+            <option value="join">Provider joins</option>
             <option value="condition">Applied conditions</option>
             <option value="capture">Recorder health</option>
           </select></label>
           <label>Location<select id="filter-site"></select></label>
         </div>
         <div id="traffic" class="table-scroll"></div>
+      </section>
+    </section>
+    <section id="page-providers" class="workspace" hidden>
+      <header class="hero"><div><h1>Providers</h1><p>Choose the networks and locations in the lab. Open a measured case to compare outcomes.</p></div></header>
+      <div class="overview provider-layout">
+        <section class="panel">
+          <div class="panel-head"><div><h2>Manage providers</h2><p id="launcher-status" role="status"></p></div></div>
+          <form id="provider-form">
+            <div class="builder-fields">
+              <label>Find a provider<input type="search" id="provider-search" placeholder="Name, Persian name or ASN"></label>
+              <label>Provider<select id="provider-choice" required></select></label>
+              <label>Change<select id="provider-action"><option value="">Add provider or locations</option></select></label>
+              <label>When<select id="provider-timing"><option value="now">Join now</option><option value="next">Join next experiment</option></select></label>
+            </div>
+            <fieldset id="provider-location-field"><legend>Locations</legend><div class="provider-locations" id="provider-locations"></div></fieldset>
+            <fieldset id="provider-override-field" hidden><legend>Rules to exclude for the new clients</legend><div class="provider-locations" id="provider-overrides"></div></fieldset>
+            <div class="control-extras">
+              <button type="submit" id="provider-preview">Preview resources</button>
+              <button type="button" class="primary" id="provider-launch" disabled>Add to lab</button>
+            </div>
+          </form>
+          <div id="provider-cost" class="table-scroll"></div>
+          <p id="provider-notice" class="notice" role="status" hidden></p>
+        </section>
+        <section class="panel"><div class="panel-head"><div><h2>Running networks</h2><p id="provider-catalog-count"></p></div></div>
+          <div class="table-scroll" id="provider-roster"></div>
+          <div id="provider-requests" aria-live="polite"></div>
+        </section>
+      </div>
+      <section class="panel" id="provider-evidence-panel">
+        <div class="panel-head"><div><h2>Provider evidence</h2><p>Results describe the documented service, network and period.</p></div></div>
+        <div class="filters"><label>Case<select id="provider-case"></select></label>
+          <button type="button" id="run-provider-case">Record simulated case</button></div>
+        <div id="provider-observations" class="table-scroll"></div>
+        <div id="provider-case-source"></div>
+        <details id="provider-atlas" class="configured-conditions"><summary>RIPE Atlas reachability context</summary>
+          <div id="provider-atlas-context"></div>
+        </details>
       </section>
     </section>
     <section id="page-methods" class="workspace" hidden>
@@ -182,8 +226,11 @@
       <header class="hero"><div><h1>Saved experiments</h1><p>Review outcomes or export the original captures with their run settings and event history.</p></div></header>
       <p id="saved-notice" role="status" hidden></p>
       <div class="panel"><div id="saved" class="table-scroll"></div></div>
-      <section class="panel compare"><div class="panel-head"><div><h2>Compare runs</h2><p>See how request and filter counts differ across two recorded experiments.</p></div></div>
+      <section class="panel compare"><div class="panel-head"><div><h2>Compare runs</h2><p>Compare successful requests during shared observation windows.</p></div></div>
         <div class="filters"><label>First run<select id="compare-a"></select></label><label>Second run<select id="compare-b"></select></label>
+        <label>Provider and location<select id="compare-client"><option value="">All matching clients</option></select></label>
+        <label>Destination<select id="compare-site"><option value="allowed">allowed.test</option><option value="restricted">restricted.test</option><option value="domestic">domestic.test</option></select></label>
+        <label>Protocol<select id="compare-protocol"><option>HTTPS</option><option>HTTP</option><option>DoT</option><option>DoH</option><option>DNS TCP</option><option>UDP</option></select></label>
         <button type="button" id="compare">Compare</button></div><div id="comparison" class="table-scroll"></div>
       </section>
     </section>
@@ -215,6 +262,21 @@
       <section class="panel feedback-panel" aria-labelledby="version-heading"><header class="panel-head"><div><h2 id="version-heading">Approved revisions</h2><p>Restoring a version applies to future runs. Saved recordings retain their own settings.</p></div></header><div id="feedback-presets"></div></section>
     </section>
   </main>
+  <dialog id="session-dialog">
+    <header><h2>Replay sessions</h2><button type="button" id="close-session-builder">Close</button></header>
+    <form id="session-form">
+      <div class="builder-fields">
+        <label>Client<select id="session-client" required></select></label>
+        <label>Destination<select id="session-site"></select></label>
+        <label>Protocol<select id="session-protocol"><option>HTTPS</option><option>HTTP</option></select></label>
+        <label>Recording<select id="session-mode"></select></label>
+      </div>
+      <div id="session-list"></div>
+      <div class="dialog-actions"><button type="button" id="add-session">Add outcome</button>
+        <button type="submit" class="primary">Start replay</button></div>
+      <p class="notice" id="session-error" role="status" hidden></p>
+    </form>
+  </dialog>
   <dialog id="trace">
     <header><div><small>TRAFFIC EVIDENCE</small><h2 id="trace-title">Request trace</h2></div><button id="close-trace" aria-label="Close trace">Close</button></header>
     <div id="trace-meta"></div>

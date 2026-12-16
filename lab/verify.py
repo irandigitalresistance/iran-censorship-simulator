@@ -5,10 +5,14 @@ import socket
 import uuid
 
 from . import dnswire, topology as t
-from .common import outbound_default_routes, run_command
+from .common import control_request, outbound_default_routes, run_command
 
 
 def run(node):
+    if node != "controller":
+        state = control_request(f"/state?node={node}")
+        if "roster" in state:
+            t.activate(t.Roster(state["roster"]))
     if node not in ("controller", *t.NODE_NAMES):
         raise SystemExit("Unknown lab node")
     assert not outbound_default_routes(), f"{node} has an external default route"

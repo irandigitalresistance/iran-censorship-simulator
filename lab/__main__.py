@@ -1,6 +1,7 @@
 import argparse
 import os
 import signal
+import sys
 from pathlib import Path
 
 
@@ -20,10 +21,28 @@ def main():
     feedback = sub.add_parser("feedback", help="Record and save a feedback ZIP from the running local lab")
     feedback.add_argument("--port", type=int, default=os.environ.get("LAB_PORT", "8090"), help="Dashboard loopback port")
     feedback.add_argument("--output", type=Path, help="Save to this new ZIP file")
+    launcher = sub.add_parser("providers", help="Run the local provider launcher")
+    review = sub.add_parser("review", help="Review volunteer reports and authorized captures privately")
+    sub.add_parser("launcher-key", help=argparse.SUPPRESS)
+    # Keep host-only dependencies out of the small data-plane containers.
+    selected = sys.argv[1:2]
+    if selected == ["providers"]:
+        from . import host
+        host.configure(launcher)
+    elif selected == ["review"]:
+        from . import review_cli
+        review_cli.configure(review)
     args = parser.parse_args()
     if args.command == "controller":
         from . import controller
         controller.run()
+    elif args.command == "providers":
+        raise SystemExit(host.main(args))
+    elif args.command == "review":
+        raise SystemExit(review_cli.main(args))
+    elif args.command == "launcher-key":
+        from .common import ROOT
+        print((ROOT / ".launcher-key").read_text().strip())
     elif args.command == "node":
         from .agent import Agent
         agent = Agent(args.name)

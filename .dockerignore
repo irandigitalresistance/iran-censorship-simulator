@@ -7,5 +7,7 @@
 !volunteer/
 !volunteer/__init__.py
 !volunteer/report.py
+!volunteer/networks.py
+!volunteer/networks.json
 **/__pycache__/
 **/*.pyc

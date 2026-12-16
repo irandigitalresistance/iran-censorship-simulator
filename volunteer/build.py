@@ -38,6 +38,7 @@ def build(app, profile, workspace, release):
         "--paths", str(PROJECT), "--specpath", str(workspace),
         "--distpath", str(workspace / "dist"), "--workpath", str(workspace / "work"),
         "--add-data", f"{profile}:volunteer",
+        "--add-data", f"{PACKAGE / 'networks.json'}:volunteer",
     ]
     if app == "desktop" and sys.platform in ("darwin", "win32"):
         arguments.append("--windowed")

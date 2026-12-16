@@ -8,7 +8,9 @@ Open the app or terminal program to review the available checks. You can prepare
 
 The network operator and the test services may see your requests. The lookup estimates the public network and may report a VPN or other intermediary. The output cannot prove your location. [OONI measurement risks](https://ooni.org/about/risks/)
 
-Review the JSON before saving. You can share a coarse region or your provider number if you choose. The ZIP contains the results and elapsed timings of this session. It excludes IP addresses, browsing history, packet captures, response contents and device identifiers.
+Review the JSON before saving. You can choose a provider by name and separately choose whether to include the observed network number. Location is optional. Share a broad region or one province if you want to include it. A provider together with a province and date gives more detail about your session. The report preview shows the fields you selected.
+
+The ZIP contains outcomes and relative timings from this session. It excludes addresses, browsing history, original packet captures, response bodies and device identifiers. If you have a saved capture of your own diagnostic session, the desktop review screen can summarize it locally. Install TShark for this optional step. The CLI accepts `--capture /path/to/your-session.pcapng`. The report includes only approved counts from matching TCP and TLS connections. DNS outcomes come from the diagnostic checks. Review the counts before saving and remove them if you prefer the ordinary diagnostic report. The tool skips the summary if the capture cannot be tied to the session.
 
 Share the ZIP manually using the address in the project README when the organizer lists it. Email can identify the sender. The optional lab importer has a 30-day retention period for detailed reports. Files in your downloads and email have their own retention. [Project README](../README.md#submission-email) · [EFF guide to communication metadata](https://ssd.eff.org/module/why-metadata-matters)
 
@@ -21,6 +23,8 @@ The CLI uses Python 3.9 or later. The desktop app uses Python 3.10 or later with
 ```text
 python -m volunteer --language en
 python -m volunteer --language fa
+python -m volunteer --list-locations
+python -m volunteer --list-providers
 python -m volunteer --profile path/to/approved-profile.json
 python -m pip install PySide6-Essentials==6.12.1
 python -m volunteer.desktop

@@ -82,8 +82,9 @@ window.LabFeedback = (() => {
       actions.append(ui.button(label, () => ui.navigate("live", {key: run}), "table-link"));
     }
     if (job.status === "ready") {
-      actions.append(decisionButton("Approve tested revision", "approve", job.id, "primary"),
-        decisionButton("Reject proposal", "reject", job.id, "text-action"));
+      if (job.eligible_for_approval) actions.append(decisionButton("Approve tested revision", "approve", job.id, "primary"));
+      else item.append(ui.element("p", "Experimental result. Approval requires three comparable sessions or independent corroboration."));
+      actions.append(decisionButton("Reject proposal", "reject", job.id, "text-action"));
     }
     if (actions.children.length) item.append(actions);
     return item;

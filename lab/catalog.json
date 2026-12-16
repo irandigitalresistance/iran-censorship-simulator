@@ -507,6 +507,29 @@
       "model": "fixture"
     },
     {
+      "id": "tls-timeout",
+      "family": "tls",
+      "title": "Secure setup receives no reply",
+      "description": "A TCP connection can open and the client can send its first TLS message, yet secure setup can stall until the client stops waiting.",
+      "normal": "The lab endpoint replies to ClientHello and finishes the handshake.",
+      "affected": "The lab endpoint receives ClientHello and withholds its reply until the client times out.",
+      "signal": "Look for a completed TCP setup and a ClientHello. The client records a timeout before the HTTPS request begins.",
+      "limits": "The timeout narrows down the observed failure stage. It leaves the origin and reason for the silence uncertain.",
+      "confidence": "observed",
+      "stage": "TLS",
+      "behaviors": [
+        "tls-failed",
+        "handshake-timeout"
+      ],
+      "sources": [
+        "whatsapp25"
+      ],
+      "demo": {
+        "id": "tls-timeout"
+      },
+      "model": "fixture"
+    },
+    {
       "id": "tls-alert",
       "family": "tls",
       "title": "A TLS peer signals an error",
@@ -872,6 +895,11 @@
       "id": "tls-failed",
       "title": "Secure setup fails",
       "description": "The network connects but the secure session never becomes ready."
+    },
+    {
+      "id": "handshake-timeout",
+      "title": "No secure setup reply",
+      "description": "The client waits for a TLS message until its deadline expires."
     },
     {
       "id": "closed",

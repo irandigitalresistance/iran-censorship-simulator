@@ -15,7 +15,8 @@ class EvidenceTests(unittest.TestCase):
             capture.write_bytes(b"fixture for manifest ownership")
             record = {
                 "schema": evidence.SCHEMA, "id": "authorized-capture", "title": "Authorized fixture",
-                "origin": "authorized-host", "vantage": "Authorized reference host",
+                "origin": "public", "vantage": "Reference fixture",
+                "citation": "https://example.org/evidence",
                 "observed_at": "2026-12-14", "scope": "Test fixture only",
                 "limitations": "No network observations", "usage": "Local unit test",
                 "capture_sha256": evidence.digest(capture), "rea_evidence_id": "ev_" + "0" * 64,

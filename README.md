@@ -1,26 +1,58 @@
 # Filtering Lab
 
-A local Docker Compose laboratory for studying observable internet filtering and connectivity failures. Nine automated clients cover every combination of three simulated providers and three regions. They issue fresh DNS, HTTP and HTTPS requests and keep a separate download open. The controller shows how a change moves through the lab and how each client experiences it.
+A local Docker Compose laboratory for studying observable internet filtering and connectivity failures. Nine automated clients start on Hamrah-e Aval (MCI), Irancell and Shatel across North, Central and South. They issue fresh DNS, HTTP and HTTPS requests and keep a separate download open. The controller shows how a change moves through the lab and how each client experiences it.
 
 ## Start the lab
 
-Start the lab from this directory with Docker Compose 2.36 or later.
+Start the lab from this directory with Python 3.9 or later, Docker Engine 28 or later, and Docker Compose 2.36 or later. Leave the local launcher open to add providers from the dashboard. [Docker Engine networking requirements](https://docs.docker.com/engine/release-notes/28/)
 
 ~~~sh
-docker compose up -d --build
+python3 -m lab providers start
 ~~~
 
 Open [the local dashboard](http://127.0.0.1:8090). Wait for all 18 containers, choose a scenario and select **Start recording**. Automatic runs move through a baseline, an experimental change and recovery. Turn off **Auto advance** to apply and restore a change manually. Use **Saved experiments** to compare two completed runs or export a ZIP with the original packet files, checksums and event history.
 
-Open **Methods** to see the research behind each observable effect, compare normal and affected requests and open a demonstration. **History** filters the sources by period and provider. Open an incident to play a sequence with persistent connections or record one historical condition from a fresh start.
+Open **Providers** to choose named networks, review dated observations and add locations. Open **Methods** to see the research behind each observable effect, compare normal and affected requests and open a demonstration. **History** filters the sources by period and provider. Open an incident to play a sequence with persistent connections or record one historical condition from a fresh start.
 
-Stop the lab after ending any active recording.
+Closing the launcher leaves the lab and recordings running. To stop the lab, finish any active recording, close the launcher and run the stop command.
 
 ~~~sh
-docker compose down
+python3 -m lab providers stop
 ~~~
 
 Saved data stays in var/lab. Set LAB_PORT to change the loopback port, LAB_RECORDING_MIB to change the shared recording budget or LAB_RATE_KBIT to change the stream rate per client. Defaults are 8090, 2048 MiB and 500 kbit/s. LAB_DATA_DIR selects a different host folder for experiments. Export a run before removing it if you want to keep a copy.
+
+## Choose providers and locations
+
+The default 18-container layout uses 1,022 MiB of configured memory and two CPU cores. **Providers** has 51 named organizations and a search over 862 registered Iranian network numbers from the 13 December 2026 RIPEstat snapshot. Entries labeled **Registry only** can be simulated. The registry alone does not establish a retail subscription or a filtering policy. [Provider coverage and sources](evidence/README.md#provider-evidence)
+
+Choose any of five broad regions or 31 provinces. The broad region groups are a documented convention of this lab. Choose a provider, its locations and when it should join. **Preview resources** shows the container count, configured memory and CPU limits, capture points and estimated recording space. Only the selected clients are started. Adding a provider in three locations to the default lab brings the total to 22 containers and 17 capture points.
+
+For a live addition, matching nationwide, provider and geographic rules apply by default. Use **Rules to exclude for the new clients** to keep part of the test as a comparison. The recording tracks when each client joined. Earlier intervals without that client’s traffic have no samples. Use **Join next experiment** to include the new provider from the baseline. You can also replace the provider assigned to a slot between experiments.
+
+**The dashboard uses a local launcher.** Docker access stays with the host. A queued dashboard request shows a matching CLI command when the launcher is offline. To use the CLI directly, close the foreground launcher first. The containers and active recordings keep running while you switch between the two controls.
+
+~~~sh
+python3 -m lab providers add rightel --location ir-23 --preview
+python3 -m lab providers add rightel --location ir-23
+python3 -m lab providers add shatel --location ir-12 --next
+~~~
+
+Plain `docker compose up -d --build` also starts the default deployment. Use the launcher to restore a previously expanded roster. For an existing installation, finish the active recording, close the old deployment with `docker compose down`, then start the launcher. The Compose network ranges changed to accommodate additional routers. Keep the existing data directory to read earlier recordings. Exports retain their saved provider names and settings.
+
+A separate local deployment lets you try the new version alongside a running lab. Pick an unused port and private prefix. This example keeps its recordings under `var/preview`. Pass the same options to `providers stop` when you finish.
+
+~~~sh
+python3 -m lab providers start --port 8093 --prefix 10.214 --project filtering-preview --data-dir var/preview
+~~~
+
+**Replay sessions** records an explicitly ordered list of connection outcomes, or opens one outcome in its own snapshot. The saved view shows the planned action and actual result. **History** preserves gaps in the source data. Editing a historical scenario creates a labeled hypothetical variant. Simulated requests stay on the test network.
+
+### Compare a dated observation
+
+1. Open **Providers** and choose **One destination, different failure stages**. The report links to published examples for the same website on Shatel, Irancell, MCI and MobinNet. The rows describe when each example was measured.
+2. Select **Record simulated case**. During the experiment, choose HTTPS and the restricted site. Follow a Shatel request to the unexpected DNS answer, an Irancell request to the TLS reset, and an MCI request to the TCP timeout. Add MobinNet before the run to include its clients.
+3. Open an affected request in the live or saved view to see the failed stage, the local rule, and the frame references. Compare the same provider and location during baseline and recovery in **Saved experiments**. [Published OONI comparison](https://ooni.org/post/2025-iran-censorship-womens-rights/)
 
 ## Follow a request
 
@@ -32,7 +64,7 @@ Saved data stays in var/lab. Set LAB_PORT to change the loopback port, LAB_RECOR
 
 ## Experiments
 
-The nine original scenarios remain in the control panel. **Build an experiment** adds independent rules for selected clients, providers, regions or all nine clients. Add a step to change the rules during playback. In a manual run, **Change current methods** records a new step and leaves the remaining planned steps available. Use the route diagram and request trace to see the earliest observed failure. A rule can be enabled even when a request never reaches it.
+The nine original scenarios remain in the control panel. **Build an experiment** adds independent rules for individual clients, providers, provinces, regions or the whole lab. Add a step to change the rules during playback. In a manual run, **Change current methods** records a new step and leaves the remaining planned steps available. Use the route diagram and request trace to see the earliest observed failure. Compare provider and location pairs in equivalent observation windows in **Saved experiments**. A rule can be enabled even when a request never reaches it.
 
 | Scenario | What changes and what to compare |
 | --- | --- |
@@ -41,7 +73,7 @@ The nine original scenarios remain in the control panel. **Build an experiment**
 | HTTP filtering | The restricted HTTP fixture returns a denial. The same site’s HTTPS endpoint remains usable in this scenario. |
 | HTTPS disruption | The restricted TLS fixture closes an affected connection during the handshake. The gateway records visible handshake metadata. |
 | Regional outage | One region or provider loses both outside routes. Other clients provide the comparison. |
-| International shutdown | All nine clients lose both outside routes. Fresh domestic DNS and web requests continue. |
+| International shutdown | Every active client loses both outside routes. Fresh domestic DNS and web requests continue. |
 | Bandwidth degradation | Linux traffic control limits replies on the allowed site’s download port. Compare throughput, pauses and recovery. |
 | Packet loss | Linux traffic control drops some allowed site replies. Compare its actual drop counters with observed stalls and packet recordings. |
 | Increased latency | Linux traffic control delays allowed site replies. Compare response times with an unaffected client. |
@@ -70,11 +102,11 @@ The helper uses REA’s packet inspector with TShark, reads at most 4,500 input 
 
 ## Evidence from an authorized host
 
-The application already accepts a versioned offline evidence manifest from public research or an authorized host. This interface can accommodate captures from different observation points without adding nodes to the simulation. When you have an authorized machine, record its provenance and use the same importer for a saved capture and REA result. See [the evidence format](evidence/README.md).
+Use the public manifest importer for reviewed publishable sources. Use the private review command for a separately authorized capture and its offline REA analysis. Both workflows accept evidence from different observation points. Read the [evidence format](evidence/README.md) for scope and retention details.
 
 ## Generate a feedback ZIP
 
-On **Live network**, select **Generate feedback**. For ten seconds, all nine clients make fresh DNS, HTTP and HTTPS requests to the domestic service and both simulated international destinations. Select **Download feedback ZIP** when the recording finishes. The ZIP includes a summary, request timings, event history and packet captures with checksums. The recording also stays in **Saved experiments**.
+On **Live network**, select **Generate feedback**. For ten seconds, the running clients make fresh DNS, HTTP and HTTPS requests to the domestic service and both simulated international destinations. Select **Download feedback ZIP** when the recording finishes. The ZIP includes a summary, request timings, event history and packet captures with checksums. The recording also stays in **Saved experiments**.
 
 The terminal command runs the same short recording in the local lab.
 
@@ -88,11 +120,27 @@ For diagnostics on your own network without Docker, use the organizer’s HTTPS 
 
 The organizer will list the submission address here. Review your ZIP and attach it to an email you send yourself.
 
-The separate volunteer review screen and automatic comparison runs are disabled by default. An operator can re-enable them with `LAB_FEEDBACK_REVIEW=1` when recreating the controller.
+The volunteer review screen is hidden by default. Import and review a volunteer ZIP privately from the local terminal. The first successful private import enables automatic local trials for eligible observations. The owner still approves each revision.
+
+~~~sh
+python3 -m lab review import /path/to/volunteer-report.zip
+python3 -m lab review status
+python3 -m lab review resolve REPORT_ID shatel
+python3 -m lab review link SECONDARY_REPORT_ID PRIMARY_REPORT_ID
+python3 -m lab review corroborate REPORT_ID polygon-2024 --same-test
+python3 -m lab review decide TRIAL_ID approve
+python3 -m lab review rollback PRESET_ID 0
+~~~
+
+When a volunteer’s selected ISP and observed ASN disagree, the review keeps both values and requires an attribution decision. A report, its packet summary and the same privately analyzed recording count as one session. Three comparable sessions or independent corroboration are required before approving a tested revision. Use the IDs shown by the status command. The lab checks the 30-day expiry of detailed reports, private capture references and associated trial recordings on startup and while running. The source files and email copies have separate retention.
+
+The private status output flags reports with identical attempt timings and outcomes as possible overlaps. Link reports only when they describe one session. Use corroboration when the public case independently measured the same service and agrees with the report’s provider, period, location precision and protocol. Rollback selects an earlier profile revision for future runs. Saved recordings preserve the version they used.
+
+For an explicitly enabled review screen set `LAB_FEEDBACK_REVIEW=1` when recreating the controller.
 
 ## Capacity and tests
 
-The current Compose allocation is 998 MiB of container memory and two CPU cores in aggregate. The 2 GiB recording budget is shared across experiments. The host browser, Docker VM and separate REA analysis have their own resource costs.
+The current Compose allocation is 1,022 MiB of container memory and two CPU cores in aggregate. The 2 GiB recording budget is shared across experiments. The host browser, Docker VM and separate REA analysis have their own resource costs.
 
 ~~~sh
 python3 -m unittest discover -s tests
@@ -101,7 +149,7 @@ python3 tests/recovery.py
 docker compose exec -T client-a-north python -m lab verify client-a-north
 ~~~
 
-The topology generator reads the provider, region and service definitions in lab/topology.py. After editing it, regenerate the checked-in definition with python3 scripts/compose.py and recheck aggregate resource limits.
+The topology generator reads the default roster in lab/topology.py and the shared provider catalog in volunteer/networks.json. After editing it, regenerate the checked-in definition with python3 scripts/compose.py and recheck aggregate resource limits.
 
 Use a distinct project, data directory, port and private prefix for local failure tests. The example below uses 10.204 if that prefix is free.
 
@@ -114,3 +162,4 @@ python3 tests/expansion.py --url http://127.0.0.1:8091
 
 See the [validation record](evidence/validation.md) for measured resource usage, scenario results and public evidence comparisons.
 The [expansion validation](evidence/expansion-validation.md) covers combined experiments, historical recordings and the volunteer tools.
+The [provider validation](evidence/provider-validation.md) covers the named profiles, live joins and current capacity checks.

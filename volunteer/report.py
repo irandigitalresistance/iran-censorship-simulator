@@ -9,7 +9,10 @@ import zlib
 from datetime import date
 from pathlib import Path
 
-SCHEMA = "filtering-volunteer/v1"
+from . import networks
+
+LEGACY_SCHEMA = "filtering-volunteer/v1"
+SCHEMA = "filtering-volunteer/v2"
 TESTS_VERSION = 1
 MAX_ZIP_BYTES = 64 * 1024
 MAX_JSON_BYTES = 64 * 1024
@@ -38,6 +41,10 @@ REQUIRED_REPORT = frozenset((
     "verification", "attempts",
 ))
 OPTIONAL_REPORT = frozenset(("provider", "provider_source", "region"))
+OPTIONAL_V2 = OPTIONAL_REPORT | {"reported_isp", "observed_asn", "province", "packet_summary"}
+PACKET_COUNTS = frozenset(("frames_analyzed", "matched_packets", "flows", "tcp_resets",
+                           "tcp_retransmissions", "tls_hellos", "tls_alerts"))
+PACKET_DNS = frozenset(("dns_replies", "dns_errors"))
 REQUIRED_ATTEMPT = frozenset(("check", "kind", "stage", "outcome", "elapsed_ms"))
 OPTIONAL_ATTEMPT = frozenset(("status_code", "throughput_kbps", "events"))
 REQUIRED_EVENT = frozenset(("offset_ms", "event"))
@@ -94,8 +101,9 @@ def validate_attempt(attempt):
 
 
 def validate_report(report):
-    require_object(report, REQUIRED_REPORT, OPTIONAL_REPORT)
-    if report["schema"] != SCHEMA:
+    schema = report.get("schema") if isinstance(report, dict) else None
+    require_object(report, REQUIRED_REPORT, OPTIONAL_V2 if schema == SCHEMA else OPTIONAL_REPORT)
+    if schema not in (SCHEMA, LEGACY_SCHEMA):
         raise ValueError("Unsupported volunteer report version")
     if type(report["tests_version"]) is not int or report["tests_version"] != TESTS_VERSION:
         raise ValueError("Unsupported volunteer report version")
@@ -114,6 +122,32 @@ def validate_report(report):
         raise ValueError("Provider source has no corresponding provider")
     if "region" in report:
         require_choice(report["region"], REGIONS)
+    if "province" in report and ("region" in report or not isinstance(report["province"], str)
+                                or report["province"] not in networks.catalog()["provinces"]):
+        raise ValueError("Choose either a broad region or one province")
+    if "reported_isp" in report and not networks.provider(report["reported_isp"]):
+        raise ValueError("Choose a provider from the catalog")
+    if "observed_asn" in report:
+        require_match(report["observed_asn"], PROVIDER)
+        if report["verification"] not in ("consistent", "different"):
+            raise ValueError("Observed network number has no verification result")
+        if report.get("provider_source") == "lookup":
+            raise ValueError("The lookup is already represented by the observed network number")
+    if "packet_summary" in report:
+        packet_summary = report["packet_summary"]
+        require_object(packet_summary, PACKET_COUNTS | {"span_ms", "partial"}, PACKET_DNS)
+        for field in PACKET_COUNTS | PACKET_DNS.intersection(packet_summary):
+            require_integer(packet_summary[field], 4500)
+        dns_replies, dns_errors = (packet_summary.get(key, 0) for key in ("dns_replies", "dns_errors"))
+        require_integer(packet_summary["span_ms"], 120_000)
+        if type(packet_summary["partial"]) is not bool or report["mode"] != "online":
+            raise ValueError("The packet summary needs a matching online diagnostic session")
+        if (not 0 < packet_summary["flows"] <= packet_summary["matched_packets"] <= packet_summary["frames_analyzed"]
+                or any(packet_summary[field] > packet_summary["matched_packets"] for field in
+                       ("tcp_resets", "tcp_retransmissions", "tls_hellos", "tls_alerts"))
+                or dns_errors > dns_replies
+                or dns_replies + packet_summary["matched_packets"] > packet_summary["frames_analyzed"]):
+            raise ValueError("Packet summary counts are inconsistent")
     attempts = report["attempts"]
     if not isinstance(attempts, list) or not 1 <= len(attempts) <= MAX_ATTEMPTS:
         raise ValueError("Invalid diagnostic attempt count")
