@@ -316,6 +316,27 @@ class Store:
         keys = [values.get(key) for key in ("flow", "dns_flow", "request") if values.get(key)]
         if not keys:
             return []
+        if values.get("request"):
+            # One probe per dedicated relay port per stage. Include all captured
+            # connection attempts in that window, even if the handshake failed.
+            with self.lock:
+                row = self.db.execute(
+                    "SELECT * FROM events WHERE run=? AND kind='tunnel' AND request=? LIMIT 1",
+                    (run, values["request"])).fetchone()
+                if row:
+                    check = self.row_event(row)
+                    for field in ("flow", "dns_flow"):
+                        if check.get(field) and check[field] not in keys:
+                            keys.append(check[field])
+                    if check.get("relay_port"):
+                        outer = f"{check['source']}:%>{check['relay']}:{check['relay_port']}"
+                        keys.extend(item[0] for item in self.db.execute(
+                            "SELECT DISTINCT flow FROM events WHERE run=? AND kind='packet' "
+                            "AND time_ms BETWEEN ? AND ? AND flow LIKE ? LIMIT 24",
+                            (run, check["started_ms"] - 1, check["time_ms"] + 1, outer)))
+                        keys.extend(item[0] for item in self.db.execute(
+                            "SELECT DISTINCT flow FROM events WHERE run=? AND kind='server' AND request=? "
+                            "AND flow IS NOT NULL LIMIT 1", (run, check["request"])))
         args = ",".join("?" for _ in keys)
         timeline = ""
         parameters = (run, *keys, *keys, *keys)
@@ -347,7 +368,7 @@ class Store:
             rows = self.db.execute("""
                 SELECT * FROM (SELECT events.*, ROW_NUMBER() OVER (
                     PARTITION BY client,site,protocol ORDER BY time_ms DESC,id DESC
-                ) AS recent FROM events WHERE run=? AND kind='probe' """ + " ".join(extra) +
+                ) AS recent FROM events WHERE run=? AND kind IN ('probe','tunnel') """ + " ".join(extra) +
                 ") WHERE recent=1", values).fetchall()
         return [self.row_event(row) for row in rows]
 
@@ -359,7 +380,7 @@ class Store:
             grouped = [dict(row) for row in self.db.execute("""
                 SELECT phase,COALESCE(step_id,phase) AS step_id,client,site,protocol,outcome,
                        reason,COUNT(*) AS count
-                FROM events WHERE run=? AND kind='probe' AND time_ms>=? AND time_ms<?
+                FROM events WHERE run=? AND kind IN ('probe','tunnel') AND time_ms>=? AND time_ms<?
                 GROUP BY phase,step_id,client,site,protocol,outcome,reason
             """, (run, since, until))]
             decisions = [dict(row) for row in self.db.execute("""
@@ -375,7 +396,7 @@ class Store:
             """, (run,))]
             delay = [row[0] for row in self.db.execute("""
                 SELECT MAX(0,received_ms-time_ms) FROM events
-                WHERE run=? AND kind IN ('probe','decision','change','transfer')
+                WHERE run=? AND kind IN ('probe','decision','change','transfer','tunnel')
                 ORDER BY id DESC LIMIT 3000
             """, (run,))]
         delay.sort()

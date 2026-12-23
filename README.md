@@ -14,6 +14,8 @@ Open [the local dashboard](http://127.0.0.1:8090). Wait for all 18 containers, c
 
 Open **Providers** to choose named networks, review dated observations and add locations. Open **Methods** to see the research behind each observable effect, compare normal and affected requests and open a demonstration. **History** filters the sources by period and provider. Open an incident to play a sequence with persistent connections or record one historical condition from a fresh start.
 
+Open [Access methods](http://127.0.0.1:8090/#access) for the historical review of 54 methods. Choose a provider, a sample day or inclusive date range, and a network condition. Select a method and expand a result to see its test criterion, counts, time windows and sources. **With failures** includes mixed samples. **Measured** restricts the view to tests and studies. The [research notes](evidence/access-methods/iran-samples.md) explain gaps in coverage. Viewing the archive runs no network experiments.
+
 Closing the launcher leaves the lab and recordings running. To stop the lab, finish any active recording, close the launcher and run the stop command.
 
 ~~~sh
@@ -53,6 +55,47 @@ python3 -m lab providers start --port 8093 --prefix 10.214 --project filtering-p
 1. Open **Providers** and choose **One destination, different failure stages**. The report links to published examples for the same website on Shatel, Irancell, MCI and MobinNet. The rows describe when each example was measured.
 2. Select **Record simulated case**. During the experiment, choose HTTPS and the restricted site. Follow a Shatel request to the unexpected DNS answer, an Irancell request to the TLS reset, and an MCI request to the TCP timeout. Add MobinNet before the run to include its clients.
 3. Open an affected request in the live or saved view to see the failed stage, the local rule, and the frame references. Compare the same provider and location during baseline and recovery in **Saved experiments**. [Published OONI comparison](https://ooni.org/post/2025-iran-censorship-womens-rights/)
+
+## Compare tunnels
+
+Open [Tunnels](http://127.0.0.1:8090/#tunnels), choose a client network and select **Run comparison**. Choose **All conditions** for ten stages or one condition for a baseline, a change and recovery. Each stage starts after the nodes acknowledge the policy. The default comparison uses five seconds per stage, plus setup and capture time.
+
+To upgrade an older running lab, finish any recording, close the launcher, run `python3 -m lab providers stop` and then `python3 -m lab providers start`. This rebuilds the node image and keeps the recording directory. Use the same port, project and data directory settings as before.
+
+The lab uses [Xray-core](https://github.com/XTLS/Xray-core) directly, the engine managed by [3x-ui](https://github.com/MHSanaei/3x-ui). The selected client and `allowed-web` run temporary peers. The relay can send requests only to `restricted.test` on TCP 80. The comparison adds no containers or published ports. The client starts a fresh peer after a failed batch to keep retries from crossing into recovery.
+
+| Client path | How it reaches the same test server |
+|---|---|
+| Direct HTTP | Fresh domestic DNS lookup, followed by TCP 80 |
+| VLESS over TLS | Local certificate verification and relay TCP 18081 |
+| VMess | Relay TCP 18082 |
+| Trojan over TLS | Local certificate verification and relay TCP 18083 |
+| Shadowsocks | AES-128-GCM and relay TCP 18084 |
+
+The tunneled paths use fixed lab addresses. With the synthetic DNS error or destination address block, only the direct path should fail. Blocking the relay should leave only the direct path working. Each individual port drop should affect one path. Removing both outside routes should interrupt all five. The results describe synthetic conditions. A port drop gives no evidence that a provider recognizes the protocol by inspecting its payload.
+
+Each cell reports one request. A pass requires HTTP 200 and a matching unique response token. Select a result to see the elapsed time, filter decisions and capture frame numbers. The trace matches the outer connection by client address, relay port and time window. The destination exchange uses the token. Allow a moment for the capture index to catch up during a run. Background downloads pause during a comparison. **Saved experiments** reopens the matrix and provides a ZIP export.
+
+### Open a shell on any node
+
+Use the **SSH into a container** section under **Tunnels** to copy a command for a running client, router, server, gateway or controller. The local host needs Docker, OpenSSH and `ssh-keygen`. Run these commands in the project directory. Put `--port 8093` before the node name or option when using a dashboard at port 8093.
+
+~~~sh
+python3 -m lab ssh --list
+python3 -m lab ssh client-a-north
+python3 -m lab ssh gateway 'ip -4 route'
+python3 -m lab ssh allowed-web 'ss -lnt'
+~~~
+
+For regular OpenSSH and SFTP clients, generate a configuration for the current containers. Regenerate it after a restart, rebuild or provider change.
+
+~~~sh
+config=$(python3 -m lab ssh --config)
+ssh -F "$config" router-b
+sftp -F "$config" restricted-web
+~~~
+
+The launcher pins host keys through local Docker and starts an SSH server for each session over a Docker stream. It keeps the project key in the ignored `var/ssh/` folder. There is no SSH listener, shared password, root login or forwarding. The `lab` account can run programs and write to its 8 MiB temporary home. Restarting the container clears the home. The system filesystem stays read-only and the original network restrictions apply. Only give local Docker access to trusted operators. Commands inside a node can change experiment traffic and appear in packet recordings.
 
 ## Follow a request
 
@@ -150,6 +193,8 @@ docker compose exec -T client-a-north python -m lab verify client-a-north
 ~~~
 
 The topology generator reads the default roster in lab/topology.py and the shared provider catalog in volunteer/networks.json. After editing it, regenerate the checked-in definition with python3 scripts/compose.py and recheck aggregate resource limits.
+
+With Playwright and Chromium installed, set `LAB_BROWSER_URL` to an idle test lab and run `LAB_BROWSER_RUN_TUNNELS=1 node tests/browser_filtering.js`. This opt-in test creates a full comparison, checks each of the 50 results and opens packet traces before and after reload.
 
 Use a distinct project, data directory, port and private prefix for local failure tests. The example below uses 10.204 if that prefix is free.
 

@@ -22,6 +22,128 @@ async function checkLayout(page, width) {
     "Page exceeds viewport width at " + width + " px on " + page.url());
 }
 
+async function exerciseAccess(page) {
+  await page.getByRole("button", {name: "Access methods", exact: true}).click();
+  const tab = page.locator("#page-access");
+  const detail = tab.locator("#access-detail");
+  const item = id => tab.locator('[data-method="' + id + '"]');
+  const select = (name, value) => tab.locator("#access-" + name).selectOption(value);
+  const title = () => detail.locator("h2").innerText();
+  await tab.getByText("54 of 54", {exact: true}).waitFor();
+  assert.equal(await tab.locator(".access-item").count(), 54);
+  assert.equal(await title(), "DNS over HTTPS (DoH)");
+  await screenshot(page, "access-methods.png");
+  await tab.getByLabel("Show evidence results").selectOption("With failures");
+  assert.equal(await detail.locator(".access-row .worked").count(), 0);
+  await detail.getByRole("button", {name: "Next"}).click();
+  assert.match(await detail.locator(".access-pager").innerText(), /8–14/);
+  await item(34).click();
+  await select("provider", "AS44244");
+  await select("day", "2022-09-24");
+  assert.equal(await title(), "Psiphon");
+  assert.equal(await detail.locator(".access-denominator").innerText(), "58 OONI records");
+  await detail.locator(".access-row summary").click();
+  assert.equal(await detail.locator(".access-window").count(), 4);
+  assert.equal(await detail.getByRole("link", {name: "Provider counts (CSV)"}).getAttribute("href"),
+    "/research/iran-provider-results.csv");
+  await select("condition", "curfew");
+  assert.equal(await detail.locator(".access-denominator").innerText(), "5 OONI records");
+  assert.equal(await detail.locator(".access-row").count(), 2);
+  await page.reload();
+  await detail.getByRole("heading", {name: "Psiphon"}).waitFor();
+  assert.equal(await detail.locator(".access-denominator").innerText(), "5 OONI records");
+  await select("provider", "AS57218");
+  await select("condition", "shutdown");
+  await select("day", "2025-06-18");
+  assert.equal(await item(34).count(), 0, "RighTel observations predate the shutdown");
+  await select("condition", "before");
+  await item(34).click();
+  assert.equal(await detail.locator(".access-positive").innerText(), "6 worked");
+  assert.equal(await detail.locator(".access-negative").innerText(), "1 failed");
+  await tab.locator("#access-from").fill("2025-06-19");
+  assert.equal(await title(), "Check the date range");
+  await tab.locator("#access-through").fill("2025-06-19");
+  assert.equal(await title(), "No matching evidence");
+  await tab.locator("#access-reset").click();
+  await select("day", "2026-01-12");
+  await select("evidence", "Measured");
+  assert.equal(await title(), "No matching evidence");
+  await select("provider", "AS9009");
+  assert(await detail.getByText(/Non-IR or unconfirmed/).count() > 0);
+  await tab.locator("#access-reset").click();
+  await select("provider", "AS44244");
+  await select("day", "2023-01-08");
+  await select("evidence", "Reported");
+  await item(21).click();
+  assert.match(await detail.innerText(), /Irancell LTE/);
+  assert.match(await detail.locator(".access-record a").first().getAttribute("href"), /issuecomment-/);
+  await tab.locator("#access-reset").click();
+  await tab.locator('[data-outcome="unverified"]').click();
+  await tab.locator("#access-search").fill("DTLS");
+  assert.equal(await title(), "DNS over DTLS");
+  await tab.locator("#access-reset").click();
+  await checkLayout(page, 320);
+  await checkLayout(page, 393);
+  await select("family", "Network tunnels");
+  await select("picker", "27");
+  assert.equal(await title(), "WireGuard");
+  assert.deepEqual((await detail.locator(".access-grades > span").allTextContents()).sort(),
+    ["MeasuredFailed", "ReportedWorked"]);
+  await tab.getByLabel("Show evidence results").selectOption("With failures");
+  await detail.locator(".access-row summary").first().click();
+  assert.match(await detail.innerText(), /no URL or ping succeeded/);
+  await screenshot(page, "access-mobile.png");
+  await checkLayout(page, 1280);
+  await page.getByRole("button", {name: "Live network", exact: true}).click();
+}
+
+async function exerciseTunnels(page, topology) {
+  await page.getByRole("button", {name: "Tunnels", exact: true}).click();
+  await page.locator("#tunnel-matrix table").waitFor();
+  assert.equal(await page.locator("#tunnel-matrix thead th").count(), 6);
+  assert.equal(await page.locator("#tunnel-client option").count(), topology.clients.length);
+  assert.equal(await page.locator("#ssh-node option").count(), topology.nodes.length + 1);
+  await page.locator("#tunnel-shell-link").click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), "ssh-node");
+  await page.locator("#ssh-node").selectOption("gateway");
+  assert.equal(await page.locator("#ssh-command").innerText(), "python3 -m lab ssh --port " + new URL(base).port + " gateway");
+  await page.locator("#tunnel-condition").selectOption("trojan");
+  await page.locator("#tunnel-seconds").fill("3");
+  await page.locator("#tunnel-duration").getByText(/3 stages · 9 s/).waitFor();
+  await checkLayout(page, 320);
+  await checkLayout(page, 390);
+  await screenshot(page, "tunnels-mobile.png");
+  await checkLayout(page, 1280);
+  if (process.env.LAB_BROWSER_RUN_TUNNELS === "1") {
+    await page.locator("#tunnel-condition").selectOption("all");
+    const client = topology.clients[1].name;
+    await page.locator("#tunnel-client").selectOption(client);
+    await page.locator("#tunnel-start").click();
+    await page.locator("#tunnel-stop").waitFor();
+    await page.locator("#tunnel-stop").waitFor({state: "hidden", timeout: 90000});
+    await page.locator("#tunnel-subtitle").getByText(/35 passed · 15 failed · 0 unmeasured · complete/).waitFor();
+    const rows = page.locator("#tunnel-matrix tbody tr");
+    const expected = ["11111", "01111", "01111", "10000", "10111", "11011", "11101", "11110", "00000", "11111"];
+    for (const [index, pattern] of expected.entries()) {
+      const actual = await rows.nth(index).locator("button").evaluateAll(buttons =>
+        buttons.map(button => button.classList.contains("passed") ? "1" : "0").join(""));
+      assert.equal(actual, pattern, "Unexpected results for stage " + index);
+    }
+    await screenshot(page, "tunnels.png");
+    await rows.nth(4).locator("button").nth(1).click();
+    await page.locator("#trace-events").getByText(/Drop VLESS/).waitFor();
+    assert.match(await page.locator("#trace-events").innerText(), /frame [0-9]+/);
+    assert.doesNotMatch(await page.locator("#trace-events").innerText(), /restricted-web · Server/);
+    await page.locator("#close-trace").click();
+    await page.reload();
+    await page.locator("#tunnel-matrix .passed").first().click();
+    await page.locator("#trace-events").getByText(/restricted-web · Server/).waitFor();
+    await page.locator("#close-trace").click();
+    assert.equal(await page.locator(".tunnel-check").count(), 50);
+  }
+  await page.getByRole("button", {name: "Live network", exact: true}).click();
+}
+
 async function exerciseControls(page) {
   const topology = await fetch(base + "/api/topology").then(response => response.json());
   topology.feedback_review = true;
@@ -78,7 +200,7 @@ async function exerciseControls(page) {
     if (url.endsWith("/events") || url === "/api/runs") return send([]);
     if (url === "/api/feedback") return send({
       jobs: [{id: jobId, status: jobStatus, metric: "Latency", unit: "ms", observed: 350, current: 100,
-        candidate: 325, version: 1, run_ids: [], current_steps: [], proposed_steps: []}],
+        candidate: 325, version: 1, eligible_for_approval: true, run_ids: [], current_steps: [], proposed_steps: []}],
       reports: [], comparisons: [], aggregate: [],
       presets: [{id: "reviewed-latency", title: "Latency", active_version: activeVersion,
         versions: [{version: 1}, {version: 0}]}],
@@ -156,7 +278,8 @@ async function run() {
     page.setDefaultTimeout(12000);
     if (sourceAssets) {
       const staticFiles = new Set(["/index.html", "/app.js", "/guide.js", "/experiments.js",
-        "/feedback.js", "/providers.js", "/style.css", "/research.css"]);
+        "/feedback.js", "/providers.js", "/style.css", "/research.css", "/access.js", "/access.css",
+        "/tunnels.js", "/tunnels.css"]);
       await page.route(base + "/**", async route => {
         const address = new URL(route.request().url()).pathname;
         const name = address === "/" ? "/index.html" : address;
@@ -184,6 +307,8 @@ async function run() {
     await checkLayout(page, 393);
     await checkLayout(page, 1280);
 
+    await exerciseAccess(page);
+    await exerciseTunnels(page, topology);
     const archivedDns = process.env.LAB_BROWSER_RECORDED_DNS;
     if (archivedDns) {
       const step = process.env.LAB_BROWSER_RECORDED_STEP || "experiment";
@@ -294,7 +419,7 @@ async function run() {
     if (process.env.LAB_BROWSER_GENERATE_FEEDBACK === "1") await generateFeedback(page);
     if (process.env.LAB_BROWSER_MOCK_WRITES === "1") await exerciseControls(page);
     assert.deepEqual(errors, []);
-    console.log("Browser checks passed for selected routes, catalog filters, independent client assignments, historical snapshots and feedback.");
+    console.log("Browser checks passed for the catalogs, access evidence, tunnels, clients, history and feedback.");
   } finally {
     await browser.close();
   }

@@ -12,7 +12,7 @@ import urllib.parse
 import uuid
 import zipfile
 
-from . import catalog, scenarios, topology as t
+from . import catalog, scenarios, topology as t, tunnels
 from .common import CONTROL, PROJECT, ROOT, SOCKET, prepare_certificates, remove_default_routes, unix_now
 from .expansion import ACTIVE_PHASES, Expansion
 from .feedback import Feedback
@@ -67,11 +67,13 @@ class Coordinator:
                 self.seen[node] = unix_now()
             state = {key: self.state[key] for key in (
                 "run", "phase", "scenario", "scope", "revision", "step_id", "rules",
-                "rate_kbit", "extra_probes", "transfer_site", "diagnostic", "sequence",
+                "rate_kbit", "extra_probes", "transfer_site", "diagnostic", "sequence", "tunnel",
             ) if key in self.state}
             stage = self.expansion.staged_id()
             layout_key = stage or str(roster.version)
             state.update(layout=layout_key, staging=stage, hold=hold)
+            if "tunnel" in state:
+                state["tunnel_ready"] = len(self.acks) == len(t.NODE_NAMES) and not self.broken
             if "sequence" in state:
                 state["sequence_ready"] = self.state["phase"] == "experiment" and len(self.acks) == len(t.NODE_NAMES)
                 state["sequence_step"] = self.state["step_index"] - 1
@@ -241,6 +243,8 @@ class Coordinator:
             if trial:
                 state["trial_clients"] = scenarios.expand_clients(config.get("trial_selectors", ["provider:a"]))
             topology = t.topology()
+            if "tunnel" in state:
+                tunnels.new_secret()
             self.store.create(state | {"topology": topology, "initial_topology": topology,
                                        "topology_changes": []} | ({"trial_key": trial} if trial else {}))
             self.state = state
@@ -317,7 +321,11 @@ class Coordinator:
                     self.problem("Comparison cancelled by the operator")
                 if self.state.get("diagnostic"):
                     self.problem("Feedback recording ended before all scheduled probes")
+                if self.state.get("tunnel"):
+                    self.problem("Tunnel comparison stopped by the operator")
                 self.advance("draining")
+            elif self.state.get("tunnel"):
+                raise ValueError("Tunnel stages advance automatically after the checks finish.")
             elif action in ("next", "apply") and phase in ("baseline", "experiment") and not self.state["steady"]:
                 self.require_ack()
                 self.next_step()
@@ -468,8 +476,17 @@ class Coordinator:
                         self.problem("Packet index did not finish")
                     if self.closed_recorders != set(t.CAPTURE_NODES):
                         self.problem("Capture files may need offline recovery")
+                    if "tunnel" in state and not self.broken:
+                        expected = {(step["id"], path) for step in state["plan"] for path in ("direct", *t.TUNNELS)}
+                        measured = {(row["step_id"], row.get("path"))
+                                    for row in self.store.trial_events(state["run"], "tunnel")
+                                    if row.get("revision") == row.get("end_revision")}
+                        if expected != measured:
+                            self.problem("Some tunnel checks were missing or crossed a stage boundary")
                     self.store.finish(state["run"], "incomplete" if self.broken else "complete",
                                       " · ".join(self.broken))
+                    if "tunnel" in state:
+                        tunnels.SECRET.unlink(missing_ok=True)
                     self.state = EMPTY
                     self.acks = {}
                 return
@@ -688,6 +705,9 @@ class DashboardHTTP(QuietHandler):
             self.reply(control.status())
         elif path == "/api/catalog":
             self.reply(catalog.research())
+        elif path == "/api/access-methods":
+            from .access import research
+            self.reply(research())
         elif path == "/api/provider-evidence":
             from .provider_profiles import evidence
             self.reply(evidence())
@@ -853,16 +873,26 @@ class DashboardHTTP(QuietHandler):
             "/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
             "/style.css": ("style.css", "text/css"),
             "/guide.js": ("guide.js", "text/javascript; charset=utf-8"),
+            "/access.js": ("access.js", "text/javascript; charset=utf-8"),
+            "/access.css": ("access.css", "text/css; charset=utf-8"),
+            "/tunnels.js": ("tunnels.js", "text/javascript; charset=utf-8"),
+            "/tunnels.css": ("tunnels.css", "text/css; charset=utf-8"),
             "/experiments.js": ("experiments.js", "text/javascript; charset=utf-8"),
             "/providers.js": ("providers.js", "text/javascript; charset=utf-8"),
             "/feedback.js": ("feedback.js", "text/javascript; charset=utf-8"),
             "/research.css": ("research.css", "text/css; charset=utf-8"),
         }
-        if path not in assets or not (PROJECT / "dashboard" / assets[path][0]).is_file():
+        folder = PROJECT / "dashboard"
+        if path in ("/research/iran-provider-results.csv", "/research/iran-event-windows.csv",
+                    "/research/iran-samples.md", "/research/iran-results.md"):
+            folder = PROJECT.parent / "evidence" / "access-methods"
+            kind = "text/csv" if path.endswith(".csv") else "text/plain"
+            assets[path] = (path.rsplit("/", 1)[1], kind + "; charset=utf-8")
+        if path not in assets or not (folder / assets[path][0]).is_file():
             self.reply({"error": "Not found"}, 404)
             return
         name, kind = assets[path]
-        body = (PROJECT / "dashboard" / name).read_bytes()
+        body = (folder / name).read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
@@ -916,6 +946,8 @@ def run():
     if not 64 <= quota_mib <= 65536 or not 240 <= rate <= 2000:
         raise SystemExit("Use 64–65536 LAB_RECORDING_MIB and 240–2000 LAB_RATE_KBIT.")
     CONTROL.mkdir(exist_ok=True)
+    CONTROL.chmod(0o700)
+    tunnels.SECRET.unlink(missing_ok=True)
     prepare_certificates()
     control = Coordinator(Store(ROOT, quota_mib * MIB), rate)
     review_enabled = os.environ.get("LAB_FEEDBACK_REVIEW") == "1"

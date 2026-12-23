@@ -1,0 +1,870 @@
+method_id,method,variant,period_start_utc,period_end_utc,asn,network_label,registration_cc,period_context,ooni_test,source,positive_criterion,positive_records,total_records
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS16322,Pars Online,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,6,37
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS24631,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,187
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS31549,Shatel,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,38,367
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS43343,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,1,51
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS43395,Ertebatat-Doorbord-Fars,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,41,123
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS43754,Asiatech,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,10,515
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS44244,Irancell,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,11,533
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS48715,Sefroyek Pardaz,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,15,19
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS49100,Pishgaman Toseeh Ertebatat,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,1,66
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS50810,Mobinnet,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,9,357
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS57218,RighTel,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,1,47
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS58224,Telecommunication Company of Iran (TCI),IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,384,2349
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS59573,Sari System Bandarabas,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,94
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS197207,Hamrah-e Aval (MCI),IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,130,241
+2,DNS over TLS (DoT),Unspecified,2022-09-16,2022-09-16,AS206065,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,12,364
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS16322,Pars Online,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,32,683
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS24631,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,240
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS25124,Datak,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS31549,Shatel,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,50,1363
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS39501,Neda Gostar Saba,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,335
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS42337,Respina,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,3,54
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS43754,Asiatech,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,335
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS44244,Irancell,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,36,1049
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS48715,Sefroyek Pardaz,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS49100,Pishgaman Toseeh Ertebatat,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS50810,Mobinnet,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,313
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS51074,Mabna Telecom,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS57218,RighTel,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,187
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS58224,Telecommunication Company of Iran (TCI),IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,94,2990
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS197207,Hamrah-e Aval (MCI),IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,210
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS200796,DPA-AS,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS201150,Didehban Net,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,92
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS201540,Pishgaman,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,10,11
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS205207,AbreNik-Cloud,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS206065,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,5,1048
+2,DNS over TLS (DoT),Unspecified,2022-09-24,2022-09-24,AS207381,AfraRasa-AS-2,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,94
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS16322,Pars Online,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS31549,Shatel,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,494
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS44244,Irancell,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,114
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS49100,Pishgaman Toseeh Ertebatat,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,38
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS50810,Mobinnet,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,160
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS58224,Telecommunication Company of Iran (TCI),IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,76,907
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS59580,Batterflyai Media,RU,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,18,19
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS197207,Hamrah-e Aval (MCI),IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,12,553
+2,DNS over TLS (DoT),Unspecified,2022-10-05,2022-10-05,AS202468,AbrArvan-AS,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS6736,Institute for Research in Fundamental Sciences,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,16,152
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS12660,Sharif University of Technology,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS16322,Pars Online,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS24631,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS31549,Shatel,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,26,284
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS39501,Neda Gostar Saba,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,38
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS42337,Respina,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS43754,Asiatech,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,75
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS44244,Irancell,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,3,813
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS48715,Sefroyek Pardaz,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS49100,Pishgaman Toseeh Ertebatat,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS50810,Mobinnet,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,815
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS51759,PIROOZLEEN,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,8,76
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS57218,RighTel,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,1,76
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,48,1194
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,27,233
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS202468,AbrArvan-AS,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,6,76
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS205647,AFAGH,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,228
+2,DNS over TLS (DoT),Unspecified,2023-02-01,2023-02-01,AS206065,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,22,316
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS31549,Shatel,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,10,38
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS39501,Neda Gostar Saba,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,171
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,323
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS44244,Irancell,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS51074,Mabna Telecom,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,96,420
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,9,76
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS57218,RighTel,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,171
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2024-10-09,2024-10-09,AS205647,AFAGH,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS25124,Datak,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,133
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,137
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS57218,RighTel,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,36,619
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,6,57
+2,DNS over TLS (DoT),Unspecified,2025-02-14,2025-02-14,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS43754,Asiatech,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS44244,Irancell,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,56
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS48715,Sefroyek Pardaz,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS57218,RighTel,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS58224,Telecommunication Company of Iran (TCI),IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,13,201
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS197207,Hamrah-e Aval (MCI),IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-06-10,2025-06-10,AS202468,AbrArvan-AS,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2025-06-18,2025-06-18,AS43754,Asiatech,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-06-18,2025-06-18,AS57218,RighTel,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-06-18,2025-06-18,AS202468,AbrArvan-AS,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-06-21,2025-06-21,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),Unspecified,2025-06-25,2025-06-25,AS43754,Asiatech,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,22
+2,DNS over TLS (DoT),Unspecified,2025-06-25,2025-06-25,AS44244,Irancell,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-06-25,2025-06-25,AS57218,RighTel,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2025-06-25,2025-06-25,AS58224,Telecommunication Company of Iran (TCI),IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,4,38
+2,DNS over TLS (DoT),Unspecified,2025-06-25,2025-06-25,AS197207,Hamrah-e Aval (MCI),IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-07,2026-01-07,AS44244,Irancell,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-07,2026-01-07,AS48715,Sefroyek Pardaz,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-07,2026-01-07,AS57218,RighTel,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-07,2026-01-07,AS58224,Telecommunication Company of Iran (TCI),IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,11,174
+2,DNS over TLS (DoT),Unspecified,2026-01-07,2026-01-07,AS197207,Hamrah-e Aval (MCI),IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,113
+2,DNS over TLS (DoT),Unspecified,2026-01-07,2026-01-07,AS202468,AbrArvan-AS,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,38
+2,DNS over TLS (DoT),Unspecified,2026-01-29,2026-01-29,AS44244,Irancell,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-29,2026-01-29,AS48715,Sefroyek Pardaz,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-29,2026-01-29,AS57218,RighTel,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-01-29,2026-01-29,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,133
+2,DNS over TLS (DoT),Unspecified,2026-01-29,2026-01-29,AS202468,AbrArvan-AS,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-02-20,2026-02-20,AS48715,Sefroyek Pardaz,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),Unspecified,2026-02-20,2026-02-20,AS58224,Telecommunication Company of Iran (TCI),IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,2,156
+2,DNS over TLS (DoT),Unspecified,2026-02-20,2026-02-20,AS202468,AbrArvan-AS,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,38
+2,DNS over TLS (DoT),Unspecified,2026-05-27,2026-05-27,AS58224,Telecommunication Company of Iran (TCI),IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoT answer for example.org,0,171
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS16322,Pars Online,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,26,59
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS24631,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,125,303
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS31549,Shatel,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,281,594
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS43343,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,33,82
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS43395,Ertebatat-Doorbord-Fars,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,120,201
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS43754,Asiatech,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,346,835
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS44244,Irancell,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,436,823
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS48715,Sefroyek Pardaz,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,23
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS49100,Pishgaman Toseeh Ertebatat,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,49,109
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS50810,Mobinnet,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,241,580
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS57218,RighTel,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,32,76
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS58224,Telecommunication Company of Iran (TCI),IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1686,3655
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS59573,Sari System Bandarabas,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,64,152
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS197207,Hamrah-e Aval (MCI),IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,313,360
+3,DNS over HTTPS (DoH),Unspecified,2022-09-16,2022-09-16,AS206065,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,218,558
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS16322,Pars Online,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,158,1100
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS24631,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,42,388
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS25124,Datak,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,7,76
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS31549,Shatel,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,272,2123
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS39308,Andishe Sabz Khazar,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,1
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS39501,Neda Gostar Saba,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,51,539
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS42337,Respina,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,14,91
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS43754,Asiatech,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,56,541
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS44244,Irancell,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,211,1681
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS48715,Sefroyek Pardaz,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS49100,Pishgaman Toseeh Ertebatat,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS50810,Mobinnet,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,50,502
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS51074,Mabna Telecom,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,76
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS57218,RighTel,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,32,304
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS58224,Telecommunication Company of Iran (TCI),IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,500,4592
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS197207,Hamrah-e Aval (MCI),IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,55,333
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS200796,DPA-AS,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS201150,Didehban Net,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,15,148
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS201540,Pishgaman,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,12,14
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS205207,AbreNik-Cloud,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS206065,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,71,1438
+3,DNS over HTTPS (DoH),Unspecified,2022-09-24,2022-09-24,AS207381,AfraRasa-AS-2,IR,Mobile curfews and increased resolver filtering,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,15,152
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS16322,Pars Online,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS31549,Shatel,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,598
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS44244,Irancell,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,138
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS49100,Pishgaman Toseeh Ertebatat,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,46
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS50810,Mobinnet,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,213
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS58224,Telecommunication Company of Iran (TCI),IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,121,1222
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS59580,Batterflyai Media,RU,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,23,23
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS197207,Hamrah-e Aval (MCI),IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,156,888
+3,DNS over HTTPS (DoH),Unspecified,2022-10-05,2022-10-05,AS202468,AbrArvan-AS,IR,Early October Snowflake disruption,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS6736,Institute for Research in Fundamental Sciences,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,40,184
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS12660,Sharif University of Technology,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS16322,Pars Online,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,10,46
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS24631,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,10,46
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS31549,Shatel,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,71,345
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS39501,Neda Gostar Saba,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,46
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS42337,Respina,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,23
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS43754,Asiatech,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,90
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS44244,Irancell,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,9,1002
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS48715,Sefroyek Pardaz,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS49100,Pishgaman Toseeh Ertebatat,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS50810,Mobinnet,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,986
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS51759,PIROOZLEEN,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,12,92
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS57218,RighTel,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,92
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,123,1491
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,5,23
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,60,285
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS202468,AbrArvan-AS,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,10,92
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS205647,AFAGH,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,276
+3,DNS over HTTPS (DoH),Unspecified,2023-02-01,2023-02-01,AS206065,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,17,386
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS31549,Shatel,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,9,46
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS39501,Neda Gostar Saba,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,207
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,391
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS44244,Irancell,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,23
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS51074,Mabna Telecom,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,105,507
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,13,92
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS57218,RighTel,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,207
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,23
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,46
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,46
+3,DNS over HTTPS (DoH),Unspecified,2024-10-09,2024-10-09,AS205647,AFAGH,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,23
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS25124,Datak,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,161
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,168
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,23
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,46
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS57218,RighTel,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,55,750
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,23
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,9,69
+3,DNS over HTTPS (DoH),Unspecified,2025-02-14,2025-02-14,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,46
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS31549,Shatel,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,96
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS43754,Asiatech,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,9,55
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS44208,Farahoosh Dena,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,14,80
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS44244,Irancell,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,101
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS48715,Sefroyek Pardaz,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,23
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS57218,RighTel,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS58224,Telecommunication Company of Iran (TCI),IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,52,359
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS197207,Hamrah-e Aval (MCI),IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,71
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS202468,AbrArvan-AS,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,46
+3,DNS over HTTPS (DoH),Unspecified,2025-06-10,2025-06-10,AS206065,Fanap Telecom,IR,Before the June shutdown,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,32
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS43754,Asiatech,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,39
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS44208,Farahoosh Dena,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,48
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS50810,Mobinnet,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS57218,RighTel,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,15,116
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS58224,Telecommunication Company of Iran (TCI),IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,15,32
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS197207,Hamrah-e Aval (MCI),IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,9,16
+3,DNS over HTTPS (DoH),Unspecified,2025-06-18,2025-06-18,AS202468,AbrArvan-AS,IR,International traffic fell during the day,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,23
+3,DNS over HTTPS (DoH),Unspecified,2025-06-21,2025-06-21,AS12880,Iran Information Technology Company,IR,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,16
+3,DNS over HTTPS (DoH),Unspecified,2025-06-21,2025-06-21,AS24940,Hetzner Online,DE,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,16
+3,DNS over HTTPS (DoH),Unspecified,2025-06-21,2025-06-21,AS31549,Shatel,IR,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,24,48
+3,DNS over HTTPS (DoH),Unspecified,2025-06-21,2025-06-21,AS43754,Asiatech,IR,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,62
+3,DNS over HTTPS (DoH),Unspecified,2025-06-21,2025-06-21,AS44208,Farahoosh Dena,IR,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,62
+3,DNS over HTTPS (DoH),Unspecified,2025-06-21,2025-06-21,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven return of international traffic,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,23,179
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS16322,Pars Online,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS31549,Shatel,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,64
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS43754,Asiatech,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,93
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS44244,Irancell,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,152
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS57218,RighTel,IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,23
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS58224,Telecommunication Company of Iran (TCI),IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,36,355
+3,DNS over HTTPS (DoH),Unspecified,2025-06-25,2025-06-25,AS197207,Hamrah-e Aval (MCI),IR,Recovery with continuing restrictions,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,247
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS39501,Neda Gostar Saba,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,64
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS42337,Respina,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS44208,Farahoosh Dena,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,75
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS44244,Irancell,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,53,247
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS48359,Hesabgar Pardaz Gharb,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS48715,Sefroyek Pardaz,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,39
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS49100,Pishgaman Toseeh Ertebatat,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,11,176
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS49556,webdade,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS50810,Mobinnet,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS57218,RighTel,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,23
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS58224,Telecommunication Company of Iran (TCI),IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,132,998
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS61173,Green Web Samaneh Novin,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS197207,Hamrah-e Aval (MCI),IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,41,414
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS202468,AbrArvan-AS,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,78
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS205647,AFAGH,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS206065,Fanap Telecom,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,32
+3,DNS over HTTPS (DoH),Unspecified,2026-01-07,2026-01-07,AS210392,AriaOxin-AS,IR,"HTTP/3 decline, before the national shutdown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,15,97
+3,DNS over HTTPS (DoH),Unspecified,2026-01-12,2026-01-12,AS9009,M247 Europe,RO,"National shutdown, no IR-registered results here",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,13,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS16322,Pars Online,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS24631,Fanap Telecom,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS31549,Shatel,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,32
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS43754,Asiatech,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,6,32
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS44208,Farahoosh Dena,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,224
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS44244,Irancell,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,10,259
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS48715,Sefroyek Pardaz,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,39
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS50810,Mobinnet,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,5,80
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS57218,RighTel,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,4,71
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,23,755
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS61173,Green Web Samaneh Novin,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS197207,Hamrah-e Aval (MCI),IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,12,351
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS200645,faraertebatmabna,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,59
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS202468,AbrArvan-AS,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,55
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS205647,AFAGH,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,32
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS206065,Fanap Telecom,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,160
+3,DNS over HTTPS (DoH),Unspecified,2026-01-29,2026-01-29,AS210392,AriaOxin-AS,IR,Uneven restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,5,93
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS31549,Shatel,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,128
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS39308,Andishe Sabz Khazar,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS39501,Neda Gostar Saba,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,64
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS41881,Fanava Group,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS43754,Asiatech,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS44244,Irancell,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,19,191
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS48715,Sefroyek Pardaz,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,3,39
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS49100,Pishgaman Toseeh Ertebatat,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,59,280
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS50810,Mobinnet,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,43,303
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS52140,UNHCR-IR-AS,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,13,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS57218,RighTel,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS58224,Telecommunication Company of Iran (TCI),IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,42,1000
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS61173,Green Web Samaneh Novin,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS142578,E-Large (Hong Kong),HK,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,255,512
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS197207,Hamrah-e Aval (MCI),IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,5,129
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS200406,berbidserver,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,16
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS202468,AbrArvan-AS,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,8,78
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS206065,Fanap Telecom,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,336
+3,DNS over HTTPS (DoH),Unspecified,2026-02-20,2026-02-20,AS210392,AriaOxin-AS,IR,"Between shutdowns, selected for ECH coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,18,111
+3,DNS over HTTPS (DoH),Unspecified,2026-03-20,2026-03-20,AS52140,UNHCR-IR-AS,IR,"Prolonged shutdown, very sparse coverage",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,14,16
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS16322,Pars Online,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS31549,Shatel,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,2,181
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS39501,Neda Gostar Saba,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,32
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS44244,Irancell,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,10,16
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS49100,Pishgaman Toseeh Ertebatat,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,192
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS50810,Mobinnet,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,80
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS51074,Mabna Telecom,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,24,48
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS52140,UNHCR-IR-AS,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,13,16
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS58224,Telecommunication Company of Iran (TCI),IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,33,1069
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS61173,Green Web Samaneh Novin,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS142578,E-Large (Hong Kong),HK,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,27,48
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS197207,Hamrah-e Aval (MCI),IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,141
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS202468,AbrArvan-AS,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,1,16
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS206065,Fanap Telecom,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,48
+3,DNS over HTTPS (DoH),Unspecified,2026-05-27,2026-05-27,AS210392,AriaOxin-AS,IR,Early partial restoration,dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,120
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS31549,Shatel,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,234,272
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS42337,Respina,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,60
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS44244,Irancell,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,48
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS52140,UNHCR-IR-AS,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,14,16
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS58224,Telecommunication Company of Iran (TCI),IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,544
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS61173,Green Web Samaneh Novin,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS197207,Hamrah-e Aval (MCI),IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,80
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS202468,AbrArvan-AS,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,0,48
+3,DNS over HTTPS (DoH),Unspecified,2026-11-10,2026-11-10,AS205647,AFAGH,IR,"Later restrictions, exact policy unknown",dnscheck,OONI raw archive,Public address in a DoH answer for example.org,10,32
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS12880,Iran Information Technology Company,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,2,2
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS15696,Unverified,Unknown,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,2,2
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS16322,Pars Online,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,209,209
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS25184,Afranet,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS31549,Shatel,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,3,3
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS43754,Asiatech,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS44244,Irancell,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,218,219
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS48434,Tebyan,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS50591,Unverified,Unknown,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS50810,Mobinnet,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,94,94
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS56466,Bahar-Samaneh-Shargh,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS57218,RighTel,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS57474,Nazhin,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,1,1
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS61173,Green Web Samaneh Novin,IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,6,6
+9,HTTPS,Unspecified,2017-01-01,2017-12-31,AS197207,Hamrah-e Aval (MCI),IR,"2017 annual aggregate, HTTP blocking reported on related hostname",web_connectivity,OONI API aggregate,OONI OK classification for https://globalvoices.org/,168,170
+10,Encrypted Client Hello (ECH),Unspecified,2026-01-07,2026-01-07,AS44244,Irancell,IR,"HTTP/3 decline, before the national shutdown",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,7,7
+10,Encrypted Client Hello (ECH),Unspecified,2026-01-07,2026-01-07,AS210392,AriaOxin-AS,IR,"HTTP/3 decline, before the national shutdown",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,14,14
+10,Encrypted Client Hello (ECH),Unspecified,2026-01-12,2026-01-12,AS9009,M247 Europe,RO,"National shutdown, no IR-registered results here",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,2,2
+10,Encrypted Client Hello (ECH),Unspecified,2026-01-29,2026-01-29,AS43754,Asiatech,IR,Uneven restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,2,2
+10,Encrypted Client Hello (ECH),Unspecified,2026-01-29,2026-01-29,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS44244,Irancell,IR,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS49100,Pishgaman Toseeh Ertebatat,IR,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,37,37
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS52140,UNHCR-IR-AS,IR,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS58224,Telecommunication Company of Iran (TCI),IR,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,2
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS142578,E-Large (Hong Kong),HK,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,64,64
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS200406,berbidserver,IR,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-02-20,2026-02-20,AS210392,AriaOxin-AS,IR,"Between shutdowns, selected for ECH coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,6,6
+10,Encrypted Client Hello (ECH),Unspecified,2026-03-20,2026-03-20,AS52140,UNHCR-IR-AS,IR,"Prolonged shutdown, very sparse coverage",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-05-27,2026-05-27,AS31549,Shatel,IR,Early partial restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,2,2
+10,Encrypted Client Hello (ECH),Unspecified,2026-05-27,2026-05-27,AS44244,Irancell,IR,Early partial restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-05-27,2026-05-27,AS52140,UNHCR-IR-AS,IR,Early partial restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-05-27,2026-05-27,AS58224,Telecommunication Company of Iran (TCI),IR,Early partial restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,3,3
+10,Encrypted Client Hello (ECH),Unspecified,2026-05-27,2026-05-27,AS142578,E-Large (Hong Kong),HK,Early partial restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,6,6
+10,Encrypted Client Hello (ECH),Unspecified,2026-05-27,2026-05-27,AS197207,Hamrah-e Aval (MCI),IR,Early partial restoration,echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-11-10,2026-11-10,AS52140,UNHCR-IR-AS,IR,"Later restrictions, exact policy unknown",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-11-10,2026-11-10,AS197207,Hamrah-e Aval (MCI),IR,"Later restrictions, exact policy unknown",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,1,1
+10,Encrypted Client Hello (ECH),Unspecified,2026-11-10,2026-11-10,AS205647,AFAGH,IR,"Later restrictions, exact policy unknown",echcheck,OONI raw archive,Verified TLS 1.3 handshake with ECH configuration,2,2
+27,WireGuard,Unspecified,2022-11-21,2022-11-21,AS201295,Shabakeh Ertebatat Artak Towseeh,IR,"Late 2022 test series, specific policy unknown",wireguard,OONI raw archive,Successful URL retrieval,0,1
+27,WireGuard,Unspecified,2022-11-28,2022-11-28,AS201295,Shabakeh Ertebatat Artak Towseeh,IR,"Late 2022 test series, specific policy unknown",wireguard,OONI raw archive,Successful URL retrieval,0,95
+27,WireGuard,Unspecified,2022-11-29,2022-11-29,AS201295,Shabakeh Ertebatat Artak Towseeh,IR,"Late 2022 test series, specific policy unknown",wireguard,OONI raw archive,Successful URL retrieval,0,253
+27,WireGuard,Unspecified,2022-11-30,2022-11-30,AS201295,Shabakeh Ertebatat Artak Towseeh,IR,"Late 2022 test series, specific policy unknown",wireguard,OONI raw archive,Successful URL retrieval,0,255
+27,WireGuard,Unspecified,2022-12-01,2022-12-01,AS201295,Shabakeh Ertebatat Artak Towseeh,IR,"Late 2022 test series, specific policy unknown",wireguard,OONI raw archive,Successful URL retrieval,0,84
+29,OpenVPN,No added transport (TCP and UDP),2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",openvpn,OONI raw archive,OpenVPN test success,0,2591
+29,OpenVPN,With obfs4 (TCP),2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",openvpn,OONI raw archive,OpenVPN test success,34,277
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS31549,Shatel,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,8
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS39501,Neda Gostar Saba,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,2
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,2,4
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS44244,Irancell,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,24,48
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS44285,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,12
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS50810,Mobinnet,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,17
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS57497,FarasoSamanehPasargad,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,285
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,6,40
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,3
+29,OpenVPN,Unspecified,2024-10-09,2024-10-09,AS205647,AFAGH,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,3,6
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS16322,Pars Online,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,2,37
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS31549,Shatel,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,8
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,8,18
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS44244,Irancell,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,5,12
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS50810,Mobinnet,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,8
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,30
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,4
+29,OpenVPN,Unspecified,2025-02-14,2025-02-14,AS204834,shabakieh-Esfahan,IR,"Comparison day, specific policy unknown",openvpn,OONI raw archive,OpenVPN test success,0,6
+29,OpenVPN,Unspecified,2025-06-10,2025-06-10,AS50810,Mobinnet,IR,Before the June shutdown,openvpn,OONI raw archive,OpenVPN test success,0,2
+29,OpenVPN,Unspecified,2025-06-10,2025-06-10,AS58224,Telecommunication Company of Iran (TCI),IR,Before the June shutdown,openvpn,OONI raw archive,OpenVPN test success,0,16
+29,OpenVPN,Unspecified,2025-06-25,2025-06-25,AS50810,Mobinnet,IR,Recovery with continuing restrictions,openvpn,OONI raw archive,OpenVPN test success,0,6
+29,OpenVPN,Unspecified,2025-06-25,2025-06-25,AS58224,Telecommunication Company of Iran (TCI),IR,Recovery with continuing restrictions,openvpn,OONI raw archive,OpenVPN test success,0,4
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS16322,Pars Online,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS24631,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS31549,Shatel,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,12,12
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS41881,Fanava Group,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,13,13
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS42337,Respina,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS43343,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS43395,Ertebatat-Doorbord-Fars,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,16,17
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS43754,Asiatech,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,13,13
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS44244,Irancell,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,21,21
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS47285,PTP,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS48715,Sefroyek Pardaz,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS49100,Pishgaman Toseeh Ertebatat,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS50810,Mobinnet,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,10,10
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS57218,RighTel,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,20
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS58224,Telecommunication Company of Iran (TCI),IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,87,88
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS59573,Sari System Bandarabas,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS61173,Green Web Samaneh Novin,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS197207,Hamrah-e Aval (MCI),IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,7
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS202468,AbrArvan-AS,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS206065,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,8,8
+34,Psiphon,Unspecified,2022-09-16,2022-09-16,AS208555,Mobinhost,IR,"Early protest period, before the escalation in resolver filtering",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS9009,M247 Europe,RO,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS16322,Pars Online,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,11,15
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS24631,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,8,8
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS25124,Datak,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS31549,Shatel,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,48,60
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS39308,Andishe Sabz Khazar,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS39501,Neda Gostar Saba,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,8
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS41881,Fanava Group,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,5
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS42337,Respina,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS43754,Asiatech,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,6,8
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS44244,Irancell,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,58,58
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS48309,AGS-AS,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS48715,Sefroyek Pardaz,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS49100,Pishgaman Toseeh Ertebatat,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS50810,Mobinnet,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,10,12
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS51074,Mabna Telecom,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS57218,RighTel,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,7,13
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS58224,Telecommunication Company of Iran (TCI),IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,131,139
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS61173,Green Web Samaneh Novin,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS197207,Hamrah-e Aval (MCI),IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,6
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS200796,DPA-AS,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS201150,Didehban Net,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS201540,Pishgaman,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS202468,AbrArvan-AS,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS205207,AbreNik-Cloud,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS206065,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,11,14
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS207381,AfraRasa-AS-2,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-09-24,2022-09-24,AS209836,NHCO,IR,Mobile curfews and increased resolver filtering,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS24631,Fanap Telecom,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS31549,Shatel,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,30,43
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS41881,Fanava Group,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,8,12
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS44244,Irancell,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,6
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS49100,Pishgaman Toseeh Ertebatat,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS50810,Mobinnet,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,7
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS57218,RighTel,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,6
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS58224,Telecommunication Company of Iran (TCI),IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,18,53
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS59580,Batterflyai Media,RU,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS61173,Green Web Samaneh Novin,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS197207,Hamrah-e Aval (MCI),IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,13,16
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS202468,AbrArvan-AS,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,4
+34,Psiphon,Unspecified,2022-10-05,2022-10-05,AS203684,Imen_Sanat,IR,Early October Snowflake disruption,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,11
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS6736,Institute for Research in Fundamental Sciences,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,6
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS12660,Sharif University of Technology,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS16322,Pars Online,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS24631,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,3
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS31549,Shatel,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,15,29
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS39501,Neda Gostar Saba,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS42337,Respina,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS43754,Asiatech,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS44244,Irancell,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,20,42
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS48715,Sefroyek Pardaz,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS49100,Pishgaman Toseeh Ertebatat,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS50810,Mobinnet,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,43,46
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS51759,PIROOZLEEN,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,5
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS57218,RighTel,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,74,101
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,9,16
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS202468,AbrArvan-AS,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,4
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS203684,Imen_Sanat,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS205647,AFAGH,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,12,12
+34,Psiphon,Unspecified,2023-02-01,2023-02-01,AS206065,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,19,21
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS24631,Fanap Telecom,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS31549,Shatel,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,6
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS39501,Neda Gostar Saba,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,7,10
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,17,19
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS44244,Irancell,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,8,25
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS44285,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,6,7
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS50810,Mobinnet,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,9,9
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS51074,Mabna Telecom,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,22,22
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,5
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS57218,RighTel,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,2
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,32,50
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,7
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,2
+34,Psiphon,Unspecified,2024-10-09,2024-10-09,AS205647,AFAGH,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS16322,Pars Online,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,6
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS25124,Datak,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,6
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS25184,Afranet,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS31549,Shatel,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,11,12
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS44244,Irancell,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS50810,Mobinnet,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS57218,RighTel,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,29,38
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2025-02-14,2025-02-14,AS204834,shabakieh-Esfahan,IR,"Comparison day, specific policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS25124,Datak,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS31549,Shatel,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,8
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS43754,Asiatech,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS44208,Farahoosh Dena,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS44244,Irancell,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,6
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS48715,Sefroyek Pardaz,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS50810,Mobinnet,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS57218,RighTel,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS58224,Telecommunication Company of Iran (TCI),IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,19,25
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS197207,Hamrah-e Aval (MCI),IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,12
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS202468,AbrArvan-AS,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,2
+34,Psiphon,Unspecified,2025-06-10,2025-06-10,AS206065,Fanap Telecom,IR,Before the June shutdown,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS43754,Asiatech,IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS44208,Farahoosh Dena,IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS48434,Tebyan,IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS50810,Mobinnet,IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS57218,RighTel,IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,6,7
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS58224,Telecommunication Company of Iran (TCI),IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS197207,Hamrah-e Aval (MCI),IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-18,2025-06-18,AS202468,AbrArvan-AS,IR,International traffic fell during the day,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS12880,Iran Information Technology Company,IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS24940,Hetzner Online,DE,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS31549,Shatel,IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS43754,Asiatech,IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS44208,Farahoosh Dena,IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS50810,Mobinnet,IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,7
+34,Psiphon,Unspecified,2025-06-21,2025-06-21,AS206065,Fanap Telecom,IR,Uneven return of international traffic,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS16322,Pars Online,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS31549,Shatel,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,3
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS43754,Asiatech,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,6,7
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS44244,Irancell,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,11
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS50810,Mobinnet,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS57218,RighTel,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS58224,Telecommunication Company of Iran (TCI),IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,11,26
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS197207,Hamrah-e Aval (MCI),IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,7,22
+34,Psiphon,Unspecified,2025-06-25,2025-06-25,AS200645,faraertebatmabna,IR,Recovery with continuing restrictions,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS39501,Neda Gostar Saba,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS42337,Respina,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS44208,Farahoosh Dena,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,5
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS44244,Irancell,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,11,16
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS48359,Hesabgar Pardaz Gharb,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS48715,Sefroyek Pardaz,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS49100,Pishgaman Toseeh Ertebatat,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,11
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS49556,webdade,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS50810,Mobinnet,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS57218,RighTel,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS58224,Telecommunication Company of Iran (TCI),IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,59,81
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS61173,Green Web Samaneh Novin,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS197207,Hamrah-e Aval (MCI),IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,20
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS202468,AbrArvan-AS,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,4
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS205647,AFAGH,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS206065,Fanap Telecom,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2026-01-07,2026-01-07,AS210392,AriaOxin-AS,IR,"HTTP/3 decline, before the national shutdown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,6
+34,Psiphon,Unspecified,2026-01-12,2026-01-12,AS9009,M247 Europe,RO,"National shutdown, no IR-registered results here",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS16322,Pars Online,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS31549,Shatel,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,3
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS43754,Asiatech,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS44208,Farahoosh Dena,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,13
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS44244,Irancell,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,20
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS48715,Sefroyek Pardaz,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,2
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS50810,Mobinnet,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,7
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS52140,UNHCR-IR-AS,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS57218,RighTel,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,5
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,11,45
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS61173,Green Web Samaneh Novin,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS197207,Hamrah-e Aval (MCI),IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,6,23
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS200645,faraertebatmabna,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,4
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS202468,AbrArvan-AS,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,3
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS206065,Fanap Telecom,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,9
+34,Psiphon,Unspecified,2026-01-29,2026-01-29,AS210392,AriaOxin-AS,IR,Uneven restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,5
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS31549,Shatel,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,10
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS39308,Andishe Sabz Khazar,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS39501,Neda Gostar Saba,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,4
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS41881,Fanava Group,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS43754,Asiatech,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS44244,Irancell,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,13
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS48715,Sefroyek Pardaz,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,2
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS49100,Pishgaman Toseeh Ertebatat,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,18,18
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS50810,Mobinnet,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,15,17
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS52140,UNHCR-IR-AS,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS57218,RighTel,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,3
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS58224,Telecommunication Company of Iran (TCI),IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,20,62
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS61173,Green Web Samaneh Novin,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS142578,E-Large (Hong Kong),HK,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,32,32
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS197207,Hamrah-e Aval (MCI),IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,6
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS200406,berbidserver,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS202468,AbrArvan-AS,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,4
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS205647,AFAGH,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS206065,Fanap Telecom,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,23
+34,Psiphon,Unspecified,2026-02-20,2026-02-20,AS210392,AriaOxin-AS,IR,"Between shutdowns, selected for ECH coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,7,8
+34,Psiphon,Unspecified,2026-03-20,2026-03-20,AS31549,Shatel,IR,"Prolonged shutdown, very sparse coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-03-20,2026-03-20,AS52140,UNHCR-IR-AS,IR,"Prolonged shutdown, very sparse coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-03-20,2026-03-20,AS142578,E-Large (Hong Kong),HK,"Prolonged shutdown, very sparse coverage",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS31549,Shatel,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,14
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS39501,Neda Gostar Saba,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS43754,Asiatech,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS44244,Irancell,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,16
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS49100,Pishgaman Toseeh Ertebatat,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,16
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS50810,Mobinnet,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,6
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS51074,Mabna Telecom,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS52140,UNHCR-IR-AS,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS57218,RighTel,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS58224,Telecommunication Company of Iran (TCI),IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,16,77
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS61173,Green Web Samaneh Novin,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS142578,E-Large (Hong Kong),HK,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS197207,Hamrah-e Aval (MCI),IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,2,16
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS202468,AbrArvan-AS,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS205647,AFAGH,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,2
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS206065,Fanap Telecom,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,5
+34,Psiphon,Unspecified,2026-05-27,2026-05-27,AS210392,AriaOxin-AS,IR,Early partial restoration,psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,5,6
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS31549,Shatel,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,19,19
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS34369,Shatel Mobile,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,6
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS35043,ALLAMEH-UNIVERSITY-AS,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,9
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS42337,Respina,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS44244,Irancell,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,12
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS52140,UNHCR-IR-AS,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS57218,RighTel,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS58224,Telecommunication Company of Iran (TCI),IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,4,38
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS61173,Green Web Samaneh Novin,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS197207,Hamrah-e Aval (MCI),IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,4
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS202468,AbrArvan-AS,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,3
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS205647,AFAGH,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,5
+34,Psiphon,Unspecified,2026-11-10,2026-11-10,AS206065,Fanap Telecom,IR,"Later restrictions, exact policy unknown",psiphon,OONI raw archive,Bootstrap and HTTP 2xx through Psiphon,0,1
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS16322,Pars Online,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,0,2
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS24631,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,1,4
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS31549,Shatel,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,3,8
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS43343,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,2,2
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS43754,Asiatech,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,4,12
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS44244,Irancell,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,4,7
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS48715,Sefroyek Pardaz,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS49100,Pishgaman Toseeh Ertebatat,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS50810,Mobinnet,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,3,7
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS58224,Telecommunication Company of Iran (TCI),IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,25,48
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS59573,Sari System Bandarabas,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,0,2
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS197207,Hamrah-e Aval (MCI),IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,4,4
+37,Tor public relays,Unspecified,2022-09-16,2022-09-16,AS206065,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",vanilla_tor,OONI raw archive,Tor bootstrap success,3,7
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS16322,Pars Online,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,1,13
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS24631,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,1,3
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS25124,Datak,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS31549,Shatel,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,6,29
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS39501,Neda Gostar Saba,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,1,4
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS42337,Respina,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS43754,Asiatech,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,1,6
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS44244,Irancell,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,8,19
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS48715,Sefroyek Pardaz,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS49100,Pishgaman Toseeh Ertebatat,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS50810,Mobinnet,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,0,7
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS57218,RighTel,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS58224,Telecommunication Company of Iran (TCI),IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,12,47
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS197207,Hamrah-e Aval (MCI),IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,1,2
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS201150,Didehban Net,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,1,2
+37,Tor public relays,Unspecified,2022-09-24,2022-09-24,AS206065,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,vanilla_tor,OONI raw archive,Tor bootstrap success,2,8
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS16322,Pars Online,IR,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS31549,Shatel,IR,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,0,25
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS44244,Irancell,IR,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,0,5
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS50810,Mobinnet,IR,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,0,5
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS58224,Telecommunication Company of Iran (TCI),IR,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,0,24
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS59580,Batterflyai Media,RU,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2022-10-05,2022-10-05,AS197207,Hamrah-e Aval (MCI),IR,Early October Snowflake disruption,vanilla_tor,OONI raw archive,Tor bootstrap success,0,5
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS6736,Institute for Research in Fundamental Sciences,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,4,7
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS12660,Sharif University of Technology,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS16322,Pars Online,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,2,2
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS24631,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,2,2
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS31549,Shatel,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,9,11
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS42337,Respina,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS43754,Asiatech,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS44244,Irancell,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,23
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS48715,Sefroyek Pardaz,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS50810,Mobinnet,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,1,44
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS51759,PIROOZLEEN,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,4,4
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS57218,RighTel,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,20,52
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,4,11
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS202468,AbrArvan-AS,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,1,4
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS205647,AFAGH,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,0,10
+37,Tor public relays,Unspecified,2023-02-01,2023-02-01,AS206065,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",vanilla_tor,OONI raw archive,Tor bootstrap success,2,18
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS31549,Shatel,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,3,6
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS39501,Neda Gostar Saba,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,12
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,19
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS44244,Irancell,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,23
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS44285,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,6
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS50810,Mobinnet,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,8
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS51074,Mabna Telecom,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,22,23
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,5
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS57218,RighTel,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,27
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,2
+37,Tor public relays,Unspecified,2024-10-09,2024-10-09,AS205647,AFAGH,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS16322,Pars Online,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,4,5
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS25124,Datak,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,6
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,3,11
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS44244,Irancell,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS50810,Mobinnet,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,4
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS56402,Dadeh Gostar Asr Novin,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,2
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS57218,RighTel,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,12,34
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS61173,Green Web Samaneh Novin,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,3,5
+37,Tor public relays,Unspecified,2025-02-14,2025-02-14,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",vanilla_tor,OONI raw archive,Tor bootstrap success,2,2
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS43754,Asiatech,IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS44208,Farahoosh Dena,IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,0,5
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS44244,Irancell,IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,2,3
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS48715,Sefroyek Pardaz,IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS57218,RighTel,IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS58224,Telecommunication Company of Iran (TCI),IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,11,17
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS197207,Hamrah-e Aval (MCI),IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,1,2
+37,Tor public relays,Unspecified,2025-06-10,2025-06-10,AS202468,AbrArvan-AS,IR,Before the June shutdown,vanilla_tor,OONI raw archive,Tor bootstrap success,2,2
+37,Tor public relays,Unspecified,2025-06-18,2025-06-18,AS44208,Farahoosh Dena,IR,International traffic fell during the day,vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2025-06-18,2025-06-18,AS50810,Mobinnet,IR,International traffic fell during the day,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-18,2025-06-18,AS58224,Telecommunication Company of Iran (TCI),IR,International traffic fell during the day,vanilla_tor,OONI raw archive,Tor bootstrap success,1,2
+37,Tor public relays,Unspecified,2025-06-21,2025-06-21,AS31549,Shatel,IR,Uneven return of international traffic,vanilla_tor,OONI raw archive,Tor bootstrap success,0,2
+37,Tor public relays,Unspecified,2025-06-21,2025-06-21,AS43754,Asiatech,IR,Uneven return of international traffic,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-21,2025-06-21,AS44208,Farahoosh Dena,IR,Uneven return of international traffic,vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2025-06-21,2025-06-21,AS50810,Mobinnet,IR,Uneven return of international traffic,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-21,2025-06-21,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven return of international traffic,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-25,2025-06-25,AS43754,Asiatech,IR,Recovery with continuing restrictions,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-25,2025-06-25,AS44244,Irancell,IR,Recovery with continuing restrictions,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-25,2025-06-25,AS50810,Mobinnet,IR,Recovery with continuing restrictions,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2025-06-25,2025-06-25,AS58224,Telecommunication Company of Iran (TCI),IR,Recovery with continuing restrictions,vanilla_tor,OONI raw archive,Tor bootstrap success,0,5
+37,Tor public relays,Unspecified,2025-06-25,2025-06-25,AS197207,Hamrah-e Aval (MCI),IR,Recovery with continuing restrictions,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS44208,Farahoosh Dena,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,4
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS44244,Irancell,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,7
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS48715,Sefroyek Pardaz,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS49100,Pishgaman Toseeh Ertebatat,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,5,7
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS49556,webdade,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS58224,Telecommunication Company of Iran (TCI),IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,7,37
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS61173,Green Web Samaneh Novin,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS197207,Hamrah-e Aval (MCI),IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,1,9
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS202468,AbrArvan-AS,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS206065,Fanap Telecom,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,2,2
+37,Tor public relays,Unspecified,2026-01-07,2026-01-07,AS210392,AriaOxin-AS,IR,"HTTP/3 decline, before the national shutdown",vanilla_tor,OONI raw archive,Tor bootstrap success,0,7
+37,Tor public relays,Unspecified,2026-01-12,2026-01-12,AS9009,M247 Europe,RO,"National shutdown, no IR-registered results here",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS44208,Farahoosh Dena,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,13
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS44244,Irancell,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,4
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS48715,Sefroyek Pardaz,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,2
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS57218,RighTel,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,16
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS197207,Hamrah-e Aval (MCI),IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS200645,faraertebatmabna,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,4
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS202468,AbrArvan-AS,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2026-01-29,2026-01-29,AS210392,AriaOxin-AS,IR,Uneven restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,6
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS31549,Shatel,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,1,3
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS39501,Neda Gostar Saba,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,1,2
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS44244,Irancell,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,7
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS48715,Sefroyek Pardaz,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,2
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS49100,Pishgaman Toseeh Ertebatat,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,18
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS50810,Mobinnet,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,11
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS52140,UNHCR-IR-AS,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS58224,Telecommunication Company of Iran (TCI),IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,5,31
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS61173,Green Web Samaneh Novin,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS142578,E-Large (Hong Kong),HK,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,32
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS197207,Hamrah-e Aval (MCI),IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,2,3
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS200406,berbidserver,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS202468,AbrArvan-AS,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS206065,Fanap Telecom,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,15
+37,Tor public relays,Unspecified,2026-02-20,2026-02-20,AS210392,AriaOxin-AS,IR,"Between shutdowns, selected for ECH coverage",vanilla_tor,OONI raw archive,Tor bootstrap success,0,8
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS31549,Shatel,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,11
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS39501,Neda Gostar Saba,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,1,1
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS49100,Pishgaman Toseeh Ertebatat,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,12
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS50810,Mobinnet,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS51074,Mabna Telecom,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,1,3
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS58224,Telecommunication Company of Iran (TCI),IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,53
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS61173,Green Web Samaneh Novin,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS142578,E-Large (Hong Kong),HK,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,2,3
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS197207,Hamrah-e Aval (MCI),IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,6
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS202468,AbrArvan-AS,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,1
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS206065,Fanap Telecom,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,3
+37,Tor public relays,Unspecified,2026-05-27,2026-05-27,AS210392,AriaOxin-AS,IR,Early partial restoration,vanilla_tor,OONI raw archive,Tor bootstrap success,0,8
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS16322,Pars Online,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,3,3
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS24631,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,3,4
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS31549,Shatel,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,6,8
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS43343,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,2,2
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS43754,Asiatech,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,12,13
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS44244,Irancell,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,7,7
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS48715,Sefroyek Pardaz,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS49100,Pishgaman Toseeh Ertebatat,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS50810,Mobinnet,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,7,7
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS58224,Telecommunication Company of Iran (TCI),IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,48,49
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS59573,Sari System Bandarabas,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,0,2
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS197207,Hamrah-e Aval (MCI),IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,4,4
+41,Snowflake,Unspecified,2022-09-16,2022-09-16,AS206065,Fanap Telecom,IR,"Early protest period, before the escalation in resolver filtering",torsf,OONI raw archive,Snowflake bootstrap success,7,7
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS16322,Pars Online,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,9,12
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS24631,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,2,2
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS25124,Datak,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS31549,Shatel,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,23,27
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS39501,Neda Gostar Saba,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,5,6
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS42337,Respina,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,3,3
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS43754,Asiatech,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,6,6
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS44244,Irancell,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,18,19
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS48715,Sefroyek Pardaz,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS49100,Pishgaman Toseeh Ertebatat,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS50810,Mobinnet,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,7,7
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS57218,RighTel,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,2,3
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS58224,Telecommunication Company of Iran (TCI),IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,32,42
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS197207,Hamrah-e Aval (MCI),IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS201150,Didehban Net,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,0,2
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS206065,Fanap Telecom,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,8,8
+41,Snowflake,Unspecified,2022-09-24,2022-09-24,AS207381,AfraRasa-AS-2,IR,Mobile curfews and increased resolver filtering,torsf,OONI raw archive,Snowflake bootstrap success,2,2
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS16322,Pars Online,IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS31549,Shatel,IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,25,25
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS44244,Irancell,IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,5,5
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS50810,Mobinnet,IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,4,5
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS58224,Telecommunication Company of Iran (TCI),IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,27,30
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS59580,Batterflyai Media,RU,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS197207,Hamrah-e Aval (MCI),IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,0,6
+41,Snowflake,Unspecified,2022-10-05,2022-10-05,AS202468,AbrArvan-AS,IR,Early October Snowflake disruption,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS6736,Institute for Research in Fundamental Sciences,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,8,8
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS12660,Sharif University of Technology,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS16322,Pars Online,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,2,2
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS24631,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,2,2
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS31549,Shatel,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,10,11
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS42337,Respina,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS43754,Asiatech,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,4,4
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS44244,Irancell,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,19,23
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS48715,Sefroyek Pardaz,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS50810,Mobinnet,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,40,45
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS51759,PIROOZLEEN,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,4,4
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS57218,RighTel,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,4,4
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,52,54
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS61173,Green Web Samaneh Novin,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS197207,Hamrah-e Aval (MCI),IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,1,10
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS202468,AbrArvan-AS,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,4,4
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS205647,AFAGH,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,0,10
+41,Snowflake,Unspecified,2023-02-01,2023-02-01,AS206065,Fanap Telecom,IR,"Comparison day, OpenVPN pilot on one network",torsf,OONI raw archive,Snowflake bootstrap success,7,18
+41,Snowflake,Unspecified,2024-10-09,2024-10-09,AS44244,Irancell,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2024-10-09,2024-10-09,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2024-10-09,2024-10-09,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,7
+41,Snowflake,Unspecified,2024-10-09,2024-10-09,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,2
+41,Snowflake,Unspecified,2024-10-09,2024-10-09,AS205647,AFAGH,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-02-14,2025-02-14,AS25124,Datak,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,7
+41,Snowflake,Unspecified,2025-02-14,2025-02-14,AS43754,Asiatech,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,7
+41,Snowflake,Unspecified,2025-02-14,2025-02-14,AS48715,Sefroyek Pardaz,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-02-14,2025-02-14,AS58224,Telecommunication Company of Iran (TCI),IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,18
+41,Snowflake,Unspecified,2025-02-14,2025-02-14,AS202468,AbrArvan-AS,IR,"Comparison day, specific policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,2
+41,Snowflake,Unspecified,2025-06-10,2025-06-10,AS44244,Irancell,IR,Before the June shutdown,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-06-10,2025-06-10,AS48715,Sefroyek Pardaz,IR,Before the June shutdown,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-06-10,2025-06-10,AS58224,Telecommunication Company of Iran (TCI),IR,Before the June shutdown,torsf,OONI raw archive,Snowflake bootstrap success,0,8
+41,Snowflake,Unspecified,2025-06-10,2025-06-10,AS202468,AbrArvan-AS,IR,Before the June shutdown,torsf,OONI raw archive,Snowflake bootstrap success,0,2
+41,Snowflake,Unspecified,2025-06-18,2025-06-18,AS58224,Telecommunication Company of Iran (TCI),IR,International traffic fell during the day,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-06-18,2025-06-18,AS202468,AbrArvan-AS,IR,International traffic fell during the day,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-06-21,2025-06-21,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven return of international traffic,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2025-06-25,2025-06-25,AS43754,Asiatech,IR,Recovery with continuing restrictions,torsf,OONI raw archive,Snowflake bootstrap success,0,2
+41,Snowflake,Unspecified,2025-06-25,2025-06-25,AS44244,Irancell,IR,Recovery with continuing restrictions,torsf,OONI raw archive,Snowflake bootstrap success,0,3
+41,Snowflake,Unspecified,2025-06-25,2025-06-25,AS58224,Telecommunication Company of Iran (TCI),IR,Recovery with continuing restrictions,torsf,OONI raw archive,Snowflake bootstrap success,0,3
+41,Snowflake,Unspecified,2025-06-25,2025-06-25,AS197207,Hamrah-e Aval (MCI),IR,Recovery with continuing restrictions,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-01-07,2026-01-07,AS44244,Irancell,IR,"HTTP/3 decline, before the national shutdown",torsf,OONI raw archive,Snowflake bootstrap success,1,2
+41,Snowflake,Unspecified,2026-01-07,2026-01-07,AS48715,Sefroyek Pardaz,IR,"HTTP/3 decline, before the national shutdown",torsf,OONI raw archive,Snowflake bootstrap success,1,2
+41,Snowflake,Unspecified,2026-01-07,2026-01-07,AS49100,Pishgaman Toseeh Ertebatat,IR,"HTTP/3 decline, before the national shutdown",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2026-01-07,2026-01-07,AS58224,Telecommunication Company of Iran (TCI),IR,"HTTP/3 decline, before the national shutdown",torsf,OONI raw archive,Snowflake bootstrap success,0,32
+41,Snowflake,Unspecified,2026-01-07,2026-01-07,AS197207,Hamrah-e Aval (MCI),IR,"HTTP/3 decline, before the national shutdown",torsf,OONI raw archive,Snowflake bootstrap success,1,3
+41,Snowflake,Unspecified,2026-01-07,2026-01-07,AS202468,AbrArvan-AS,IR,"HTTP/3 decline, before the national shutdown",torsf,OONI raw archive,Snowflake bootstrap success,0,3
+41,Snowflake,Unspecified,2026-01-29,2026-01-29,AS24631,Fanap Telecom,IR,Uneven restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-01-29,2026-01-29,AS44244,Irancell,IR,Uneven restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-01-29,2026-01-29,AS48715,Sefroyek Pardaz,IR,Uneven restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-01-29,2026-01-29,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,7
+41,Snowflake,Unspecified,2026-01-29,2026-01-29,AS61173,Green Web Samaneh Novin,IR,Uneven restoration,torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2026-01-29,2026-01-29,AS202468,AbrArvan-AS,IR,Uneven restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-02-20,2026-02-20,AS48715,Sefroyek Pardaz,IR,"Between shutdowns, selected for ECH coverage",torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-02-20,2026-02-20,AS58224,Telecommunication Company of Iran (TCI),IR,"Between shutdowns, selected for ECH coverage",torsf,OONI raw archive,Snowflake bootstrap success,0,8
+41,Snowflake,Unspecified,2026-02-20,2026-02-20,AS202468,AbrArvan-AS,IR,"Between shutdowns, selected for ECH coverage",torsf,OONI raw archive,Snowflake bootstrap success,1,3
+41,Snowflake,Unspecified,2026-03-20,2026-03-20,AS52140,UNHCR-IR-AS,IR,"Prolonged shutdown, very sparse coverage",torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-05-27,2026-05-27,AS39501,Neda Gostar Saba,IR,Early partial restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-05-27,2026-05-27,AS50810,Mobinnet,IR,Early partial restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-05-27,2026-05-27,AS52140,UNHCR-IR-AS,IR,Early partial restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,1
+41,Snowflake,Unspecified,2026-05-27,2026-05-27,AS58224,Telecommunication Company of Iran (TCI),IR,Early partial restoration,torsf,OONI raw archive,Snowflake bootstrap success,0,9
+41,Snowflake,Unspecified,2026-11-10,2026-11-10,AS52140,UNHCR-IR-AS,IR,"Later restrictions, exact policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2026-11-10,2026-11-10,AS58224,Telecommunication Company of Iran (TCI),IR,"Later restrictions, exact policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,1,1
+41,Snowflake,Unspecified,2026-11-10,2026-11-10,AS197207,Hamrah-e Aval (MCI),IR,"Later restrictions, exact policy unknown",torsf,OONI raw archive,Snowflake bootstrap success,0,1

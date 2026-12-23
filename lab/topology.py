@@ -18,6 +18,13 @@ DOT_PORT = 853
 UDP_PORT = 443
 ECHO_PORT = 8443
 IPV6_MODEL_PORT = 9446
+# Each protocol has its own synthetic TCP port, never published on the host.
+TUNNELS = {
+    "vless": ("VLESS + TLS", 18081),
+    "vmess": ("VMess", 18082),
+    "trojan": ("Trojan + TLS", 18083),
+    "shadowsocks": ("Shadowsocks", 18084),
+}
 SITE_IPS = {
     "domestic": f"{PREFIX}.201.11",
     "allowed": f"{PREFIX}.210.3",
@@ -29,11 +36,12 @@ SITES = {f"{site}-web": site for site in SITE_IPS}
 SHARED = ("domestic-dns", *SITES, "gateway")
 REGIONS = tuple(networks.catalog()["regions"])
 DEFAULT_REGIONS = ("north", "central", "south")
-CLIENT_LIMIT = (46, 6)
-ROUTER_LIMIT = (44, 8)
+# Leave room for an Xray peer, capture and a simultaneous interactive shell.
+CLIENT_LIMIT = (56, 6)
+ROUTER_LIMIT = (38, 8)
 SHARED_LIMITS = {
-    "domestic-dns": (40, 6), **{node: (44, 8) for node in SITES},
-    "gateway": (48, 20), "controller": (256, 72),
+    "domestic-dns": (40, 6), **{node: (60 if node == "allowed-web" else 44, 8) for node in SITES},
+    "gateway": (48, 20), "controller": (168, 72),
 }
 ROUTER_ADDRESSES = dict(zip(
     ("a", "b", "c", *(f"p{i}" for i in range(4, 59))),
@@ -178,6 +186,7 @@ class Roster:
                        {f"provider:{p}": data["name"] for p, data in assigned.items()}) if legacy else self.scopes(),
             "locations": networks.catalog()["regions"] | networks.catalog()["provinces"],
             "nodes": list(self.nodes), "capture_nodes": list(self.capture_nodes), "methods": method_index(),
+            "tunnels": [{"id": key, "label": label, "port": port} for key, (label, port) in TUNNELS.items()],
         }
 
 

@@ -7,10 +7,10 @@ from . import topology as t
 from .common import remove_default_routes, run_command
 
 PERFORMANCE = {"bandwidth": ("rate", "kbit"), "loss": ("loss", "%"), "latency": ("delay", "ms")}
-GATEWAY_FILTERS = {"ip", "tcp-drop", "port-block", "udp-drop", "quic-example", "protocol-policy", "ipv6-example"}
 ROUTER_FILTERS = {"regional", "shutdown", "outage-drop", "access-off", "allowlist", *PERFORMANCE}
 EXPERIMENT_CHAIN = "LAB_EXPERIMENT"
 GATEWAY_MATCHES = {
+    **{f"tunnel-{key}": (("tcp", port),) for key, (_, port) in t.TUNNELS.items()},
     "tcp-drop": (("tcp", None),),
     "port-block": (("tcp", 443),),
     "udp-drop": (("udp", t.ECHO_PORT), ("udp", t.UDP_PORT), ("udp", t.IPV6_MODEL_PORT)),
@@ -18,6 +18,18 @@ GATEWAY_MATCHES = {
     "protocol-policy": (("tcp", t.ECHO_PORT), ("udp", t.ECHO_PORT)),
     "ipv6-example": (("udp", t.IPV6_MODEL_PORT),),
 }
+GATEWAY_FILTERS = {"ip", *GATEWAY_MATCHES}
+
+
+def relay_route(node, enabled):
+    if node not in ("allowed-web", "restricted-web"):
+        return
+    own = t.SITES[node]
+    peer = t.SITE_IPS["restricted" if own == "allowed" else "allowed"] + "/32"
+    if enabled:
+        add_route(peer, t.SITE_IPS[own][:-1] + "2", "data")
+    else:
+        run_command("ip", "-4", "route", "del", peer, "dev", "data", check=False)
 
 
 def add_route(subnet, gateway, interface):

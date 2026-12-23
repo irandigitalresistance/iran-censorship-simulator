@@ -219,7 +219,10 @@ def start_web(agent, site):
 
         def do_GET(self):
             source, port = self.client_address[:2]
-            if not self.is_client():
+            relay = (site == "restricted" and source == t.SITE_IPS["allowed"]
+                     and self.server.server_port == 80 and self.headers.get("Host") == t.SITE_NAMES[site]
+                     and self.path.startswith("/probe/") and agent.state.get("tunnel"))
+            if not self.is_client() and not relay:
                 self.send_error(403)
                 return
             if site == "domestic" and self.path.startswith("/notice"):

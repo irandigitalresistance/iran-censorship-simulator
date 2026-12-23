@@ -11,6 +11,12 @@ def main():
     sub.add_parser("controller")
     node = sub.add_parser("node")
     node.add_argument("name")
+    ssh = sub.add_parser("ssh", help="Open a local OpenSSH session to a running lab node")
+    ssh.add_argument("--port", type=int, default=os.environ.get("LAB_PORT", "8090"))
+    ssh.add_argument("--list", action="store_true", help="Show running nodes")
+    ssh.add_argument("--config", action="store_true", help="Prepare and print an SSH config for all nodes")
+    ssh.add_argument("node", nargs="?")
+    ssh.add_argument("remote_command", nargs=argparse.REMAINDER)
     verify = sub.add_parser("verify")
     verify.add_argument("name")
     evidence = sub.add_parser("evidence")
@@ -36,6 +42,9 @@ def main():
     if args.command == "controller":
         from . import controller
         controller.run()
+    elif args.command == "ssh":
+        from . import ssh_cli
+        raise SystemExit(ssh_cli.run(args))
     elif args.command == "providers":
         raise SystemExit(host.main(args))
     elif args.command == "review":

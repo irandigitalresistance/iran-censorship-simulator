@@ -1,0 +1,267 @@
+method_id,method,date_utc,start_utc_inclusive,end_utc_exclusive,asn,network_label,registration_cc,window_context,ooni_test,positive_criterion,positive_records,total_records
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS16322,Pars Online,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,310
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS24631,Fanap Telecom,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,193
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS25124,Datak,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS31549,Shatel,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,39,752
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS39501,Neda Gostar Saba,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,282
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS42337,Respina,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,1
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS43754,Asiatech,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,193
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS44244,Irancell,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,36,823
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS48715,Sefroyek Pardaz,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,2,19
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS50810,Mobinnet,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,188
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS51074,Mabna Telecom,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS57218,RighTel,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,142
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS58224,Telecommunication Company of Iran (TCI),IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,53,1871
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS197207,Hamrah-e Aval (MCI),IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS200796,DPA-AS,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS201150,Didehban Net,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,92
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS201540,Pishgaman,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,10,11
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS205207,AbreNik-Cloud,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS206065,Fanap Telecom,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,5,561
+2,DNS over TLS (DoT),2022-09-24,00:00,12:30,AS207381,AfraRasa-AS-2,IR,Before typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,94
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS16322,Pars Online,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,51,502
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS24631,Fanap Telecom,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,34,312
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS25124,Datak,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,7,76
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS31549,Shatel,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,169,1178
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS39308,Andishe Sabz Khazar,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,0,1
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS39501,Neda Gostar Saba,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,43,455
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS42337,Respina,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,0,2
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS43754,Asiatech,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,32,313
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS44244,Irancell,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,180,1320
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS48715,Sefroyek Pardaz,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS50810,Mobinnet,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,32,304
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS51074,Mabna Telecom,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,3,76
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS57218,RighTel,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,24,232
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS58224,Telecommunication Company of Iran (TCI),IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,307,2893
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS197207,Hamrah-e Aval (MCI),IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,5,23
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS200796,DPA-AS,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS201150,Didehban Net,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,15,148
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS201540,Pishgaman,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,12,14
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS205207,AbreNik-Cloud,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS206065,Fanap Telecom,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,44,774
+3,DNS over HTTPS (DoH),2022-09-24,00:00,12:30,AS207381,AfraRasa-AS-2,IR,Before typical curfew hours,dnscheck,Public address in a DoH answer for example.org,15,152
+34,Psiphon,2022-09-24,00:00,12:30,AS9009,M247 Europe,RO,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS16322,Pars Online,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,4,6
+34,Psiphon,2022-09-24,00:00,12:30,AS24631,Fanap Telecom,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,7,7
+34,Psiphon,2022-09-24,00:00,12:30,AS25124,Datak,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS31549,Shatel,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,26,34
+34,Psiphon,2022-09-24,00:00,12:30,AS39308,Andishe Sabz Khazar,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,2022-09-24,00:00,12:30,AS39501,Neda Gostar Saba,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,6
+34,Psiphon,2022-09-24,00:00,12:30,AS41881,Fanava Group,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS42337,Respina,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,00:00,12:30,AS43754,Asiatech,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,5
+34,Psiphon,2022-09-24,00:00,12:30,AS44244,Irancell,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,44,44
+34,Psiphon,2022-09-24,00:00,12:30,AS48715,Sefroyek Pardaz,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS49100,Pishgaman Toseeh Ertebatat,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,00:00,12:30,AS50810,Mobinnet,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,5,6
+34,Psiphon,2022-09-24,00:00,12:30,AS51074,Mabna Telecom,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,2022-09-24,00:00,12:30,AS57218,RighTel,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,7,13
+34,Psiphon,2022-09-24,00:00,12:30,AS58224,Telecommunication Company of Iran (TCI),IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,66,69
+34,Psiphon,2022-09-24,00:00,12:30,AS61173,Green Web Samaneh Novin,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS197207,Hamrah-e Aval (MCI),IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,0,4
+34,Psiphon,2022-09-24,00:00,12:30,AS200796,DPA-AS,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,00:00,12:30,AS201150,Didehban Net,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,00:00,12:30,AS201540,Pishgaman,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS202468,AbrArvan-AS,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,2022-09-24,00:00,12:30,AS205207,AbreNik-Cloud,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS206065,Fanap Telecom,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,6,7
+34,Psiphon,2022-09-24,00:00,12:30,AS207381,AfraRasa-AS-2,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,00:00,12:30,AS209836,NHCO,IR,Before typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+37,Tor public relays,2022-09-24,00:00,12:30,AS16322,Pars Online,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,1,6
+37,Tor public relays,2022-09-24,00:00,12:30,AS24631,Fanap Telecom,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,1,2
+37,Tor public relays,2022-09-24,00:00,12:30,AS25124,Datak,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,00:00,12:30,AS31549,Shatel,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,5,16
+37,Tor public relays,2022-09-24,00:00,12:30,AS39501,Neda Gostar Saba,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,1,3
+37,Tor public relays,2022-09-24,00:00,12:30,AS42337,Respina,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,00:00,12:30,AS43754,Asiatech,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,1,4
+37,Tor public relays,2022-09-24,00:00,12:30,AS44244,Irancell,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,8,15
+37,Tor public relays,2022-09-24,00:00,12:30,AS48715,Sefroyek Pardaz,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,00:00,12:30,AS50810,Mobinnet,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,0,4
+37,Tor public relays,2022-09-24,00:00,12:30,AS57218,RighTel,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,0,3
+37,Tor public relays,2022-09-24,00:00,12:30,AS58224,Telecommunication Company of Iran (TCI),IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,12,31
+37,Tor public relays,2022-09-24,00:00,12:30,AS201150,Didehban Net,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,1,2
+37,Tor public relays,2022-09-24,00:00,12:30,AS206065,Fanap Telecom,IR,Before typical curfew hours,vanilla_tor,Tor bootstrap success,2,7
+41,Snowflake,2022-09-24,00:00,12:30,AS16322,Pars Online,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,3,5
+41,Snowflake,2022-09-24,00:00,12:30,AS24631,Fanap Telecom,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,00:00,12:30,AS25124,Datak,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,00:00,12:30,AS31549,Shatel,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,14,15
+41,Snowflake,2022-09-24,00:00,12:30,AS39501,Neda Gostar Saba,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,4,4
+41,Snowflake,2022-09-24,00:00,12:30,AS42337,Respina,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,00:00,12:30,AS43754,Asiatech,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,4,4
+41,Snowflake,2022-09-24,00:00,12:30,AS44244,Irancell,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,14,14
+41,Snowflake,2022-09-24,00:00,12:30,AS48715,Sefroyek Pardaz,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,00:00,12:30,AS50810,Mobinnet,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,4,4
+41,Snowflake,2022-09-24,00:00,12:30,AS57218,RighTel,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,2,3
+41,Snowflake,2022-09-24,00:00,12:30,AS58224,Telecommunication Company of Iran (TCI),IR,Before typical curfew hours,torsf,Snowflake bootstrap success,23,27
+41,Snowflake,2022-09-24,00:00,12:30,AS201150,Didehban Net,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,0,2
+41,Snowflake,2022-09-24,00:00,12:30,AS206065,Fanap Telecom,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,7,7
+41,Snowflake,2022-09-24,00:00,12:30,AS207381,AfraRasa-AS-2,IR,Before typical curfew hours,torsf,Snowflake bootstrap success,2,2
+2,DNS over TLS (DoT),2022-09-24,12:30,13:30,AS43754,Asiatech,IR,First hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,46
+2,DNS over TLS (DoT),2022-09-24,12:30,13:30,AS44244,Irancell,IR,First hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,2
+2,DNS over TLS (DoT),2022-09-24,12:30,13:30,AS57218,RighTel,IR,First hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,45
+2,DNS over TLS (DoT),2022-09-24,12:30,13:30,AS58224,Telecommunication Company of Iran (TCI),IR,First hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,1,34
+2,DNS over TLS (DoT),2022-09-24,12:30,13:30,AS197207,Hamrah-e Aval (MCI),IR,First hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,3,144
+2,DNS over TLS (DoT),2022-09-24,12:30,13:30,AS206065,Fanap Telecom,IR,First hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,156
+3,DNS over HTTPS (DoH),2022-09-24,12:30,13:30,AS43754,Asiatech,IR,First hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,8,74
+3,DNS over HTTPS (DoH),2022-09-24,12:30,13:30,AS44244,Irancell,IR,First hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,0,4
+3,DNS over HTTPS (DoH),2022-09-24,12:30,13:30,AS57218,RighTel,IR,First hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,8,72
+3,DNS over HTTPS (DoH),2022-09-24,12:30,13:30,AS58224,Telecommunication Company of Iran (TCI),IR,First hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,0,37
+3,DNS over HTTPS (DoH),2022-09-24,12:30,13:30,AS197207,Hamrah-e Aval (MCI),IR,First hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,45,234
+3,DNS over HTTPS (DoH),2022-09-24,12:30,13:30,AS206065,Fanap Telecom,IR,First hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,18,245
+34,Psiphon,2022-09-24,12:30,13:30,AS31549,Shatel,IR,First hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,12:30,13:30,AS41881,Fanava Group,IR,First hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,12:30,13:30,AS44244,Irancell,IR,First hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,2022-09-24,12:30,13:30,AS58224,Telecommunication Company of Iran (TCI),IR,First hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,2022-09-24,12:30,13:30,AS197207,Hamrah-e Aval (MCI),IR,First hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,12:30,13:30,AS206065,Fanap Telecom,IR,First hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,2
+37,Tor public relays,2022-09-24,12:30,13:30,AS197207,Hamrah-e Aval (MCI),IR,First hour of typical curfew,vanilla_tor,Tor bootstrap success,1,2
+37,Tor public relays,2022-09-24,12:30,13:30,AS206065,Fanap Telecom,IR,First hour of typical curfew,vanilla_tor,Tor bootstrap success,0,1
+41,Snowflake,2022-09-24,12:30,13:30,AS44244,Irancell,IR,First hour of typical curfew,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,12:30,13:30,AS197207,Hamrah-e Aval (MCI),IR,First hour of typical curfew,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,12:30,13:30,AS206065,Fanap Telecom,IR,First hour of typical curfew,torsf,Snowflake bootstrap success,1,1
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS16322,Pars Online,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,1,94
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS24631,Fanap Telecom,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS31549,Shatel,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,11,341
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS39501,Neda Gostar Saba,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS42337,Respina,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,36
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS43754,Asiatech,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,95
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS44244,Irancell,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,121
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS49100,Pishgaman Toseeh Ertebatat,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,47
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS50810,Mobinnet,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,125
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS58224,Telecommunication Company of Iran (TCI),IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,28,526
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS197207,Hamrah-e Aval (MCI),IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,1,47
+2,DNS over TLS (DoT),2022-09-24,13:30,19:30,AS206065,Fanap Telecom,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,198
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS16322,Pars Online,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,16,152
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS24631,Fanap Telecom,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS31549,Shatel,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,65,527
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS39501,Neda Gostar Saba,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS42337,Respina,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,7,63
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS43754,Asiatech,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,16,154
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS44244,Irancell,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,17,197
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS49100,Pishgaman Toseeh Ertebatat,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,8,76
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS50810,Mobinnet,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,18,198
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS58224,Telecommunication Company of Iran (TCI),IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,102,798
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS197207,Hamrah-e Aval (MCI),IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,5,76
+3,DNS over HTTPS (DoH),2022-09-24,13:30,19:30,AS206065,Fanap Telecom,IR,Middle six hours of typical curfew,dnscheck,Public address in a DoH answer for example.org,9,258
+34,Psiphon,2022-09-24,13:30,19:30,AS16322,Pars Online,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,2022-09-24,13:30,19:30,AS24631,Fanap Telecom,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,13:30,19:30,AS31549,Shatel,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,13,15
+34,Psiphon,2022-09-24,13:30,19:30,AS39501,Neda Gostar Saba,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,13:30,19:30,AS41881,Fanava Group,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,13:30,19:30,AS42337,Respina,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,13:30,19:30,AS43754,Asiatech,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,2022-09-24,13:30,19:30,AS44244,Irancell,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,13:30,19:30,AS48309,AGS-AS,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,13:30,19:30,AS49100,Pishgaman Toseeh Ertebatat,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,13:30,19:30,AS50810,Mobinnet,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,5,5
+34,Psiphon,2022-09-24,13:30,19:30,AS58224,Telecommunication Company of Iran (TCI),IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,37,41
+34,Psiphon,2022-09-24,13:30,19:30,AS206065,Fanap Telecom,IR,Middle six hours of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+37,Tor public relays,2022-09-24,13:30,19:30,AS16322,Pars Online,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,13:30,19:30,AS24631,Fanap Telecom,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,13:30,19:30,AS31549,Shatel,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,8
+37,Tor public relays,2022-09-24,13:30,19:30,AS39501,Neda Gostar Saba,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,13:30,19:30,AS42337,Respina,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,2
+37,Tor public relays,2022-09-24,13:30,19:30,AS43754,Asiatech,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,2
+37,Tor public relays,2022-09-24,13:30,19:30,AS44244,Irancell,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,13:30,19:30,AS49100,Pishgaman Toseeh Ertebatat,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2022-09-24,13:30,19:30,AS50810,Mobinnet,IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,3
+37,Tor public relays,2022-09-24,13:30,19:30,AS58224,Telecommunication Company of Iran (TCI),IR,Middle six hours of typical curfew,vanilla_tor,Tor bootstrap success,0,7
+41,Snowflake,2022-09-24,13:30,19:30,AS16322,Pars Online,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,13:30,19:30,AS24631,Fanap Telecom,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,13:30,19:30,AS31549,Shatel,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,5,7
+41,Snowflake,2022-09-24,13:30,19:30,AS39501,Neda Gostar Saba,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,13:30,19:30,AS42337,Respina,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,2,2
+41,Snowflake,2022-09-24,13:30,19:30,AS43754,Asiatech,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,2,2
+41,Snowflake,2022-09-24,13:30,19:30,AS49100,Pishgaman Toseeh Ertebatat,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,1,1
+41,Snowflake,2022-09-24,13:30,19:30,AS50810,Mobinnet,IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,3,3
+41,Snowflake,2022-09-24,13:30,19:30,AS58224,Telecommunication Company of Iran (TCI),IR,Middle six hours of typical curfew,torsf,Snowflake bootstrap success,3,6
+2,DNS over TLS (DoT),2022-09-24,19:30,20:30,AS31549,Shatel,IR,Last hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,99
+2,DNS over TLS (DoT),2022-09-24,19:30,20:30,AS39501,Neda Gostar Saba,IR,Last hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,6
+2,DNS over TLS (DoT),2022-09-24,19:30,20:30,AS42337,Respina,IR,Last hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,3,17
+2,DNS over TLS (DoT),2022-09-24,19:30,20:30,AS43754,Asiatech,IR,Last hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,1
+2,DNS over TLS (DoT),2022-09-24,19:30,20:30,AS58224,Telecommunication Company of Iran (TCI),IR,Last hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),2022-09-24,19:30,20:30,AS206065,Fanap Telecom,IR,Last hour of typical curfew,dnscheck,Public address in a DoT answer for example.org,0,19
+3,DNS over HTTPS (DoH),2022-09-24,19:30,20:30,AS31549,Shatel,IR,Last hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,15,154
+3,DNS over HTTPS (DoH),2022-09-24,19:30,20:30,AS39501,Neda Gostar Saba,IR,Last hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,0,8
+3,DNS over HTTPS (DoH),2022-09-24,19:30,20:30,AS42337,Respina,IR,Last hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,7,26
+3,DNS over HTTPS (DoH),2022-09-24,19:30,20:30,AS58224,Telecommunication Company of Iran (TCI),IR,Last hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,0,23
+3,DNS over HTTPS (DoH),2022-09-24,19:30,20:30,AS206065,Fanap Telecom,IR,Last hour of typical curfew,dnscheck,Public address in a DoH answer for example.org,0,23
+34,Psiphon,2022-09-24,19:30,20:30,AS31549,Shatel,IR,Last hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,4
+34,Psiphon,2022-09-24,19:30,20:30,AS50810,Mobinnet,IR,Last hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,2022-09-24,19:30,20:30,AS58224,Telecommunication Company of Iran (TCI),IR,Last hour of typical curfew,psiphon,Bootstrap and HTTP 2xx through Psiphon,5,5
+37,Tor public relays,2022-09-24,19:30,20:30,AS31549,Shatel,IR,Last hour of typical curfew,vanilla_tor,Tor bootstrap success,1,2
+41,Snowflake,2022-09-24,19:30,20:30,AS31549,Shatel,IR,Last hour of typical curfew,torsf,Snowflake bootstrap success,1,2
+41,Snowflake,2022-09-24,19:30,20:30,AS39501,Neda Gostar Saba,IR,Last hour of typical curfew,torsf,Snowflake bootstrap success,0,1
+2,DNS over TLS (DoT),2022-09-24,20:30,24:00,AS16322,Pars Online,IR,After typical curfew hours,dnscheck,Public address in a DoT answer for example.org,31,279
+2,DNS over TLS (DoT),2022-09-24,20:30,24:00,AS31549,Shatel,IR,After typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,171
+2,DNS over TLS (DoT),2022-09-24,20:30,24:00,AS44244,Irancell,IR,After typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,103
+2,DNS over TLS (DoT),2022-09-24,20:30,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,After typical curfew hours,dnscheck,Public address in a DoT answer for example.org,12,540
+2,DNS over TLS (DoT),2022-09-24,20:30,24:00,AS206065,Fanap Telecom,IR,After typical curfew hours,dnscheck,Public address in a DoT answer for example.org,0,114
+3,DNS over HTTPS (DoH),2022-09-24,20:30,24:00,AS16322,Pars Online,IR,After typical curfew hours,dnscheck,Public address in a DoH answer for example.org,91,446
+3,DNS over HTTPS (DoH),2022-09-24,20:30,24:00,AS31549,Shatel,IR,After typical curfew hours,dnscheck,Public address in a DoH answer for example.org,23,264
+3,DNS over HTTPS (DoH),2022-09-24,20:30,24:00,AS44244,Irancell,IR,After typical curfew hours,dnscheck,Public address in a DoH answer for example.org,14,160
+3,DNS over HTTPS (DoH),2022-09-24,20:30,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,After typical curfew hours,dnscheck,Public address in a DoH answer for example.org,91,841
+3,DNS over HTTPS (DoH),2022-09-24,20:30,24:00,AS206065,Fanap Telecom,IR,After typical curfew hours,dnscheck,Public address in a DoH answer for example.org,0,138
+34,Psiphon,2022-09-24,20:30,24:00,AS16322,Pars Online,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,5,6
+34,Psiphon,2022-09-24,20:30,24:00,AS31549,Shatel,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,5,6
+34,Psiphon,2022-09-24,20:30,24:00,AS39501,Neda Gostar Saba,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,20:30,24:00,AS41881,Fanava Group,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2022-09-24,20:30,24:00,AS44244,Irancell,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,9,9
+34,Psiphon,2022-09-24,20:30,24:00,AS49100,Pishgaman Toseeh Ertebatat,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2022-09-24,20:30,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,20,21
+34,Psiphon,2022-09-24,20:30,24:00,AS206065,Fanap Telecom,IR,After typical curfew hours,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,3
+37,Tor public relays,2022-09-24,20:30,24:00,AS16322,Pars Online,IR,After typical curfew hours,vanilla_tor,Tor bootstrap success,0,6
+37,Tor public relays,2022-09-24,20:30,24:00,AS31549,Shatel,IR,After typical curfew hours,vanilla_tor,Tor bootstrap success,0,3
+37,Tor public relays,2022-09-24,20:30,24:00,AS44244,Irancell,IR,After typical curfew hours,vanilla_tor,Tor bootstrap success,0,3
+37,Tor public relays,2022-09-24,20:30,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,After typical curfew hours,vanilla_tor,Tor bootstrap success,0,9
+41,Snowflake,2022-09-24,20:30,24:00,AS16322,Pars Online,IR,After typical curfew hours,torsf,Snowflake bootstrap success,5,6
+41,Snowflake,2022-09-24,20:30,24:00,AS31549,Shatel,IR,After typical curfew hours,torsf,Snowflake bootstrap success,3,3
+41,Snowflake,2022-09-24,20:30,24:00,AS44244,Irancell,IR,After typical curfew hours,torsf,Snowflake bootstrap success,3,4
+41,Snowflake,2022-09-24,20:30,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,After typical curfew hours,torsf,Snowflake bootstrap success,6,9
+2,DNS over TLS (DoT),2025-06-18,00:00,12:00,AS43754,Asiatech,IR,Before reported international traffic collapse,dnscheck,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),2025-06-18,00:00,12:00,AS57218,RighTel,IR,Before reported international traffic collapse,dnscheck,Public address in a DoT answer for example.org,0,19
+2,DNS over TLS (DoT),2025-06-18,00:00,12:00,AS202468,AbrArvan-AS,IR,Before reported international traffic collapse,dnscheck,Public address in a DoT answer for example.org,2,19
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS43754,Asiatech,IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,0,39
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS44208,Farahoosh Dena,IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,0,48
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS50810,Mobinnet,IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,0,16
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS57218,RighTel,IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,15,116
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS58224,Telecommunication Company of Iran (TCI),IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,2,16
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS197207,Hamrah-e Aval (MCI),IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,9,16
+3,DNS over HTTPS (DoH),2025-06-18,00:00,12:00,AS202468,AbrArvan-AS,IR,Before reported international traffic collapse,dnscheck,Public address in a DoH answer for example.org,3,23
+34,Psiphon,2025-06-18,00:00,12:00,AS43754,Asiatech,IR,Before reported international traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2025-06-18,00:00,12:00,AS44208,Farahoosh Dena,IR,Before reported international traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,3
+34,Psiphon,2025-06-18,00:00,12:00,AS50810,Mobinnet,IR,Before reported international traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2025-06-18,00:00,12:00,AS57218,RighTel,IR,Before reported international traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,6,7
+34,Psiphon,2025-06-18,00:00,12:00,AS58224,Telecommunication Company of Iran (TCI),IR,Before reported international traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,2
+34,Psiphon,2025-06-18,00:00,12:00,AS202468,AbrArvan-AS,IR,Before reported international traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,0,1
+37,Tor public relays,2025-06-18,00:00,12:00,AS44208,Farahoosh Dena,IR,Before reported international traffic collapse,vanilla_tor,Tor bootstrap success,0,3
+37,Tor public relays,2025-06-18,00:00,12:00,AS50810,Mobinnet,IR,Before reported international traffic collapse,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2025-06-18,00:00,12:00,AS58224,Telecommunication Company of Iran (TCI),IR,Before reported international traffic collapse,vanilla_tor,Tor bootstrap success,0,1
+41,Snowflake,2025-06-18,00:00,12:00,AS58224,Telecommunication Company of Iran (TCI),IR,Before reported international traffic collapse,torsf,Snowflake bootstrap success,0,1
+41,Snowflake,2025-06-18,00:00,12:00,AS202468,AbrArvan-AS,IR,Before reported international traffic collapse,torsf,Snowflake bootstrap success,0,1
+34,Psiphon,2025-06-18,12:00,13:00,AS197207,Hamrah-e Aval (MCI),IR,Onset of traffic collapse,psiphon,Bootstrap and HTTP 2xx through Psiphon,0,1
+3,DNS over HTTPS (DoH),2025-06-18,20:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Late day under severe restrictions,dnscheck,Public address in a DoH answer for example.org,13,16
+34,Psiphon,2025-06-18,20:00,24:00,AS48434,Tebyan,IR,Late day under severe restrictions,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2025-06-18,20:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Late day under severe restrictions,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+37,Tor public relays,2025-06-18,20:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Late day under severe restrictions,vanilla_tor,Tor bootstrap success,1,1
+2,DNS over TLS (DoT),2025-06-21,02:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven partial recovery,dnscheck,Public address in a DoT answer for example.org,2,19
+3,DNS over HTTPS (DoH),2025-06-21,02:00,24:00,AS12880,Iran Information Technology Company,IR,Uneven partial recovery,dnscheck,Public address in a DoH answer for example.org,8,16
+3,DNS over HTTPS (DoH),2025-06-21,02:00,24:00,AS24940,Hetzner Online,DE,Uneven partial recovery,dnscheck,Public address in a DoH answer for example.org,8,16
+3,DNS over HTTPS (DoH),2025-06-21,02:00,24:00,AS31549,Shatel,IR,Uneven partial recovery,dnscheck,Public address in a DoH answer for example.org,24,48
+3,DNS over HTTPS (DoH),2025-06-21,02:00,24:00,AS43754,Asiatech,IR,Uneven partial recovery,dnscheck,Public address in a DoH answer for example.org,0,62
+3,DNS over HTTPS (DoH),2025-06-21,02:00,24:00,AS44208,Farahoosh Dena,IR,Uneven partial recovery,dnscheck,Public address in a DoH answer for example.org,6,62
+3,DNS over HTTPS (DoH),2025-06-21,02:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven partial recovery,dnscheck,Public address in a DoH answer for example.org,23,179
+34,Psiphon,2025-06-21,02:00,24:00,AS12880,Iran Information Technology Company,IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2025-06-21,02:00,24:00,AS24940,Hetzner Online,DE,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2025-06-21,02:00,24:00,AS31549,Shatel,IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,3,3
+34,Psiphon,2025-06-21,02:00,24:00,AS43754,Asiatech,IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,2
+34,Psiphon,2025-06-21,02:00,24:00,AS44208,Farahoosh Dena,IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+34,Psiphon,2025-06-21,02:00,24:00,AS50810,Mobinnet,IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,0,1
+34,Psiphon,2025-06-21,02:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,2,7
+34,Psiphon,2025-06-21,02:00,24:00,AS206065,Fanap Telecom,IR,Uneven partial recovery,psiphon,Bootstrap and HTTP 2xx through Psiphon,1,1
+37,Tor public relays,2025-06-21,02:00,24:00,AS31549,Shatel,IR,Uneven partial recovery,vanilla_tor,Tor bootstrap success,0,2
+37,Tor public relays,2025-06-21,02:00,24:00,AS43754,Asiatech,IR,Uneven partial recovery,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2025-06-21,02:00,24:00,AS44208,Farahoosh Dena,IR,Uneven partial recovery,vanilla_tor,Tor bootstrap success,0,3
+37,Tor public relays,2025-06-21,02:00,24:00,AS50810,Mobinnet,IR,Uneven partial recovery,vanilla_tor,Tor bootstrap success,0,1
+37,Tor public relays,2025-06-21,02:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven partial recovery,vanilla_tor,Tor bootstrap success,0,1
+41,Snowflake,2025-06-21,02:00,24:00,AS58224,Telecommunication Company of Iran (TCI),IR,Uneven partial recovery,torsf,Snowflake bootstrap success,0,1

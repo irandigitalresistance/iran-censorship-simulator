@@ -6,7 +6,11 @@
   <title>Filtering Lab</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/access.css">
+  <link rel="stylesheet" href="/tunnels.css">
   <script defer src="/guide.js"></script>
+  <script defer src="/access.js"></script>
+  <script defer src="/tunnels.js"></script>
   <script defer src="/experiments.js"></script>
   <script defer src="/feedback.js"></script>
   <script defer src="/providers.js"></script>
@@ -22,6 +26,8 @@
       <button data-page="live" aria-current="page">Live network</button>
       <button data-page="providers">Providers</button>
       <button data-page="methods">Methods</button>
+      <button data-page="access">Access methods</button>
+      <button data-page="tunnels">Tunnels</button>
       <button data-page="history">History</button>
       <button data-page="runs">Saved experiments</button>
       <button data-page="evidence">Research evidence</button>
@@ -56,11 +62,13 @@
           <button type="button" id="show-session-builder">Replay sessions</button>
           <button type="button" id="generate-feedback" aria-describedby="feedback-help" disabled>Generate feedback</button>
           <button type="button" id="find-methods" class="table-link">Explore methods</button>
+          <a href="#tunnels">Compare tunnels</a>
           <small id="experiment-estimate" hidden></small>
         </div>
         <span id="feedback-help" class="sr-only">Run a short probe recording and prepare a ZIP for manual sharing.</span>
         <div class="run-actions" id="run-actions" hidden>
           <span id="acknowledgements">Waiting for nodes</span>
+          <a href="#tunnels" id="running-tunnels" hidden>View tunnel results</a>
           <button type="button" id="apply" data-action="apply">Apply change</button>
           <button type="button" id="restore" data-action="restore">Restore baseline</button>
           <button type="button" id="revise" hidden>Change methods</button>
@@ -131,6 +139,7 @@
           <label>Protocol<select id="filter-protocol"></select></label>
           <label>Event<select id="filter-kind">
             <option value="visible">Recent events</option><option value="probe">Client requests</option>
+            <option value="tunnel">Tunnel checks</option>
             <option value="decision">Filter decisions</option><option value="packet">Packet observations</option>
             <option value="transfer">Persistent transfers</option><option value="traffic">Traffic shaping</option>
             <option value="change">Control changes</option><option value="ack">Node acknowledgements</option>
@@ -204,6 +213,121 @@
         </div>
       </section>
     </section>
+    <section id="page-access" class="workspace" hidden>
+      <header class="research-hero">
+        <div><p class="section-label">Historical evidence</p><h1>Access methods in Iran</h1>
+          <p>Compare what worked, what failed and how each result was verified.</p></div>
+        <div class="hero-meta"><strong>Research archive · 2017–2026</strong>
+          <p>Results describe the observed test or report. Current availability can differ.</p></div>
+      </header>
+      <div id="access-status" role="status" class="notice">Loading access evidence…</div>
+      <section id="access-controls" class="panel" aria-label="Filter access evidence" hidden>
+        <div class="access-filters">
+          <label>Provider<select id="access-provider"></select></label>
+          <label>From<input type="date" id="access-from"></label>
+          <label>Through<input type="date" id="access-through"></label>
+          <label>Network condition<select id="access-condition"></select></label>
+          <label>Evidence<select id="access-evidence">
+            <option value="">All evidence</option><option>Measured</option><option>Reported</option>
+            <option>Telemetry</option><option>Unverified</option>
+          </select></label>
+          <button type="button" class="table-link" id="access-reset">Reset filters</button>
+        </div>
+        <div class="access-toolbar">
+          <div id="access-outcomes" role="group" aria-label="Method outcomes"></div>
+          <select id="access-day" aria-label="Jump to sample day"></select>
+        </div>
+      </section>
+      <div id="access-browser" hidden>
+        <aside class="panel" aria-label="Matching methods">
+          <div class="access-search">
+            <div><h2>Methods</h2><span id="access-count" role="status"></span></div>
+            <input id="access-search" type="search" aria-label="Search access methods" placeholder="Name or number">
+            <select id="access-family" aria-label="Method family"></select>
+            <label class="access-mobile">Select a method<select id="access-picker"></select></label>
+          </div>
+          <div id="access-list"></div>
+        </aside>
+        <article class="panel" id="access-detail" aria-label="Method evidence"></article>
+      </div>
+      <details class="panel" id="access-help">
+        <summary>How to interpret the results and download the data</summary>
+        <p>The outcome filters count methods across the selected observations. Mixed means both outcomes occurred or accounts differed. Use the result menu inside a method to find individual successes and failures. Indirect evidence covers usage or traffic. Unverified means the sources could not establish the outcome.</p>
+        <p>Worked and failed refer to the criterion shown for each result. A failed test alone cannot establish blocking. Reports have no independent verification. OONI totals include only the selected measurement records, which can include repeat tests from one probe.</p>
+        <p>Dates are inclusive UTC dates. Use the same date twice for one day. Studies and reports appear when their stated period overlaps the filter. Counts for a longer period always cover that entire period. A report date can differ from a test date.</p>
+        <p>With a network condition selected, available hourly windows replace daily records. Other conditions describe the period and may not apply to every connection. Missing records can reflect a loss of connectivity. The default view omits six foreign or unconfirmed network registrations. Provider names on user reports reflect the stated brand.</p>
+        <div class="access-links">
+          <a href="/research/iran-provider-results.csv" download>Provider counts (CSV)</a>
+          <a href="/research/iran-event-windows.csv" download>Event windows (CSV)</a>
+          <a href="/research/iran-samples.md" target="_blank" rel="noopener">Measurement notes</a>
+          <a href="/research/iran-results.md" target="_blank" rel="noopener">Full review</a>
+        </div>
+      </details>
+    </section>
+    <section id="page-tunnels" class="workspace" hidden>
+      <header class="research-hero tunnel-hero">
+        <div><p class="section-label">Isolated experiment</p><h1>Tunnel comparison</h1>
+          <p>Compare a direct HTTP request with four Xray protocols on the same simulated network.</p></div>
+        <svg viewBox="0 0 510 126" role="img" aria-label="Client through provider and gateway to restricted.test, directly or via an Xray relay on allowed-web.">
+          <path d="M37 50 H456" stroke="#92bbca" stroke-dasharray="4 4" stroke-width="2"/>
+          <path d="M37 50 H229 C265 50 259 99 301 99 H379 C425 99 415 50 456 50" fill="none" stroke="#65debe" stroke-width="2.5"/>
+          <g stroke="#bcebdd" stroke-width="1.5" fill="#12323e">
+            <circle cx="37" cy="50" r="13"/><circle cx="131" cy="50" r="13"/>
+            <circle cx="225" cy="50" r="13"/><circle cx="456" cy="50" r="13"/>
+            <rect x="287" y="83" width="111" height="32" rx="8" fill="#194b50" stroke="#65debe"/>
+          </g>
+          <g fill="none" stroke="#cdfff1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M30 45 h14 v9 H30z M28 56 h18 M124 55 L131 44 138 55z M131 44v11 M218 47 h14 l-3 -3 M232 53 h-14 l3 3 M450 44h12v12h-12z M450 50h12"/>
+          </g>
+          <g fill="#e2f5f7" text-anchor="middle" font-size="13" font-weight="600">
+            <text x="37" y="22">Client</text><text x="131" y="22">Provider</text><text x="225" y="22">Gateway</text>
+            <text x="456" y="22">restricted.test</text><text x="342" y="42" fill="#b7d1dc">Direct</text>
+            <text x="342" y="104" fill="#94f0d7">Xray relay</text>
+          </g>
+        </svg>
+      </header>
+      <section class="panel control">
+        <div class="panel-head"><h2>Experiment setup</h2><span class="pill" id="tunnel-state" role="status">Connecting</span></div>
+        <form class="experiment" id="tunnel-form">
+          <label>Client network<select id="tunnel-client" required></select></label>
+          <label>Network condition<select id="tunnel-condition" required></select></label>
+          <label>Seconds per stage<input id="tunnel-seconds" type="number" value="5" min="3" max="600" required></label>
+          <button type="submit" class="primary" id="tunnel-start" disabled>Run comparison</button>
+          <button type="button" id="tunnel-stop" hidden>Stop comparison</button>
+        </form>
+        <div class="tunnel-foot"><span id="tunnel-duration"></span><span id="tunnel-estimate"></span>
+          <button type="button" class="table-link" id="tunnel-shell-link">SSH into a container ↓</button></div>
+        <p id="tunnel-error" role="alert" hidden></p>
+      </section>
+      <section class="panel tunnel-results">
+        <div class="panel-head">
+          <div><h2>Protocol results</h2><p id="tunnel-subtitle" role="status"></p></div>
+          <select id="tunnel-record" aria-label="Choose a tunnel recording" hidden></select>
+        </div>
+        <div id="tunnel-matrix" tabindex="0" role="region" aria-label="Tunnel checks by network condition"></div>
+        <div class="tunnel-foot" id="tunnel-links" hidden>
+          <p>Select any result to inspect the packets and decisions behind it.</p>
+          <div><a id="tunnel-live">Traffic log</a><a id="tunnel-export" download>Export ZIP</a></div>
+        </div>
+        <p id="tunnel-note" hidden></p>
+      </section>
+      <section class="panel" id="tunnel-shell">
+        <div class="panel-head"><div><h2>SSH into a container</h2>
+          <p>Run this command from the project folder on your Docker host. The lab account has a temporary home and no root privileges.</p></div>
+          <span class="pill" id="ssh-count"></span></div>
+        <div class="tunnel-shell-row">
+          <select id="ssh-node" aria-label="SSH container"></select>
+          <code id="ssh-command"></code><button id="ssh-copy" type="button">Copy command</button>
+        </div>
+        <p id="ssh-status" role="status">Local Docker opens a key-only SSH session on demand. No SSH port is published.</p>
+      </section>
+      <details class="panel" id="tunnel-guide"><summary>How to read a comparison</summary>
+        <p>Each stage begins after every node acknowledges the policy. Each path gets one fresh request. A pass requires HTTP 200 and the exact unique response token within the probe timeout. A failure reports the observed symptom. A missing check stays unmeasured.</p>
+        <p>The direct request uses domestic DNS. The tunnels use fixed lab addresses and carry the request to Xray on allowed-web. The relay can contact only restricted.test on TCP 80, through the gateway. TLS peers verify the local relay certificate.</p>
+        <p>Each protocol has a dedicated TCP port. Dropping that port tests the gateway rule. It does not establish that a filter can identify the protocol by inspecting its payload. The provider label describes a simulated client. See <a href="#access">Access methods</a> for historical evidence.</p>
+      </details>
+    </section>
+
     <section id="page-history" class="workspace" hidden>
       <header class="research-hero">
         <div><p class="section-label">Dated observations</p><h1>History and playback</h1><p>Compare reports from different periods and providers, then study one condition or follow changes in a recorded lab run.</p></div>
@@ -235,7 +359,7 @@
       </section>
     </section>
     <section id="page-evidence" class="workspace" hidden>
-      <header class="hero"><div><h1>Research evidence</h1><p>Offline observations used to compare the simulated network with published measurements.</p></div></header>
+      <header class="hero"><div><h1>Research evidence</h1><p>Offline observations used to compare the simulated network with published measurements.</p></div><a href="#access">Explore 54 access methods</a></header>
       <div id="reference-list" class="reference-list"></div>
       <div id="reference-pages" class="guide-meta" hidden>
         <button type="button" id="reference-next">Load more evidence</button>

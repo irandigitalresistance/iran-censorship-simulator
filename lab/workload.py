@@ -10,7 +10,7 @@ import threading
 import time
 import uuid
 
-from . import dnswire, topology as t
+from . import dnswire, topology as t, tunnels
 from .common import CONTROL, unix_now
 from .fixtures import connect_id, read_exact
 
@@ -219,6 +219,34 @@ def probe(agent, client, site, protocol, state):
     agent.emit("probe", state=state, **event)
 
 
+def compare_tunnel(agent, client, state, key):
+    if key == "direct":
+        event, _, _ = request_start(agent, client, "restricted", "HTTP", state)
+    else:
+        title, port = t.TUNNELS[key]
+        event = start_event(client, "restricted", title, state)
+        event.pop("qname")
+        event.update(relay=t.SITE_IPS["allowed"], relay_port=port, resolution="fixed lab address")
+        token = event["request"]
+        start = time.monotonic()
+        try:
+            with contextlib.closing(http.client.HTTPConnection("127.0.0.1", tunnels.LOCAL[key], timeout=1.6)) as connection:
+                connection.request("GET", "/probe/" + token,
+                                   headers={"Host": t.SITE_NAMES["restricted"], "Connection": "close"})
+                with connection.getresponse() as response:
+                    event["status"] = response.status
+                    if response.status != 200:
+                        event["outcome"] = "http-error"
+                    else:
+                        event["outcome"] = "ok" if response.read(128) == (token + "\n").encode() else "body-mismatch"
+        except (OSError, EOFError, http.client.HTTPException) as exc:
+            event["outcome"] = "timeout" if isinstance(exc, socket.timeout) else "connection-failed"
+            event["detail"] = str(exc)[:160] or type(exc).__name__
+        event.update(elapsed_ms=seconds(start), end_revision=agent.state.get("revision"))
+    agent.emit("tunnel", state=state, path=key, **event)
+    return key != "direct" and event["outcome"] != "ok"
+
+
 def repeated_probes(agent, client):
     last_session = None
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
@@ -226,6 +254,23 @@ def repeated_probes(agent, client):
             state = agent.state
             if not active(agent, state.get("run")):
                 time.sleep(.18)
+                continue
+            if state.get("tunnel", {}).get("client") == client.name:
+                identity = (state["run"], state["step_id"])
+                if state.get("tunnel_ready") and identity != last_session:
+                    last_session = identity
+                    jobs = [pool.submit(compare_tunnel, agent, client, state, key)
+                            for key in ("direct", *t.TUNNELS)]
+                    retrying = False
+                    for job in jobs:
+                        try:
+                            retrying |= job.result()
+                        except Exception as exc:
+                            retrying = True
+                            agent.emit("fault", state=state, detail=f"Tunnel probe failed: {type(exc).__name__}")
+                    if retrying:
+                        agent.expired_batch = (state["run"], state["revision"])
+                time.sleep(.1)
                 continue
             sequence = state.get("sequence")
             if sequence and sequence["client"] == client.name and state["phase"] == "experiment":
@@ -257,7 +302,7 @@ def transfers(agent, client):
     while True:
         state = agent.state
         run = state.get("run")
-        if state.get("diagnostic") or not active(agent, run):
+        if state.get("diagnostic") or state.get("tunnel") or not active(agent, run):
             time.sleep(.15)
             continue
         if run != prior_run:

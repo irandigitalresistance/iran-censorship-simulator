@@ -60,9 +60,10 @@ def atomic_json(path, data):
 def prepare_certificates():
     build_certificate("lab", "domestic.test,allowed.test,restricted.test")
     build_certificate("alternate", "different.test")
+    build_certificate("relay", "allowed.test", key_type="rsa:2048")
 
 
-def build_certificate(label, names):
+def build_certificate(label, names, key_type="ed25519"):
     certificate = CONTROL / f"{label}-cert.pem"
     key = CONTROL / f"{label}-key.pem"
     if certificate.exists() and key.exists():
@@ -72,7 +73,7 @@ def build_certificate(label, names):
             return
     tmp_cert = CONTROL / f"{label}-new-cert.pem"
     tmp_key = CONTROL / f"{label}-new-key.pem"
-    run_command("openssl", "req", "-x509", "-newkey", "ed25519", "-nodes", "-days", "30",
+    run_command("openssl", "req", "-x509", "-newkey", key_type, "-nodes", "-days", "30",
                 "-subj", "/CN=Filtering Lab",
                 "-addext", "subjectAltName=" + ",".join(f"DNS:{name}" for name in names.split(",")),
                 "-keyout", str(tmp_key), "-out", str(tmp_cert))

@@ -7,7 +7,7 @@ x-lab: &lab
     target: lab
   init: true
   read_only: true
-  tmpfs: ["/tmp:size=12m,mode=1777"]
+  tmpfs: ["/tmp:size=12m,mode=1777", "/home/lab:size=8m,uid=10001,gid=10001,mode=0700", "/run/lab-ssh:size=1m,mode=0711"]
   volumes: ["control:/control"]
   cap_drop: ["ALL"]
   security_opt: ["no-new-privileges:true"]
@@ -21,109 +21,109 @@ services:
   client-a-north:
     <<: *lab
     command: ["node", "client-a-north"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-a-north": {"ipv4_address": "10.203.11.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-a-central:
     <<: *lab
     command: ["node", "client-a-central"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-a-central": {"ipv4_address": "10.203.12.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-a-south:
     <<: *lab
     command: ["node", "client-a-south"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-a-south": {"ipv4_address": "10.203.13.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-b-north:
     <<: *lab
     command: ["node", "client-b-north"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-b-north": {"ipv4_address": "10.203.14.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-b-central:
     <<: *lab
     command: ["node", "client-b-central"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-b-central": {"ipv4_address": "10.203.15.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-b-south:
     <<: *lab
     command: ["node", "client-b-south"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-b-south": {"ipv4_address": "10.203.16.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-c-north:
     <<: *lab
     command: ["node", "client-c-north"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-c-north": {"ipv4_address": "10.203.17.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-c-central:
     <<: *lab
     command: ["node", "client-c-central"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-c-central": {"ipv4_address": "10.203.18.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   client-c-south:
     <<: *lab
     command: ["node", "client-c-south"]
-    mem_limit: "46m"
-    memswap_limit: "46m"
+    mem_limit: "56m"
+    memswap_limit: "56m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"client-c-south": {"ipv4_address": "10.203.19.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   router-a:
     <<: *lab
     command: ["node", "router-a"]
-    mem_limit: "44m"
-    memswap_limit: "44m"
+    mem_limit: "38m"
+    memswap_limit: "38m"
     cpus: 0.08
-    cap_add: ["NET_ADMIN"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE"]
     networks: {"transit": {"ipv4_address": "10.203.200.2", "interface_name": "transit"}, "domestic": {"ipv4_address": "10.203.201.2", "interface_name": "domestic"}, "client-a-north": {"ipv4_address": "10.203.11.2", "interface_name": "access11"}, "client-a-central": {"ipv4_address": "10.203.12.2", "interface_name": "access12"}, "client-a-south": {"ipv4_address": "10.203.13.2", "interface_name": "access13"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1", "net.ipv4.ip_forward": "1", "net.ipv4.conf.all.rp_filter": "0"}
   router-b:
     <<: *lab
     command: ["node", "router-b"]
-    mem_limit: "44m"
-    memswap_limit: "44m"
+    mem_limit: "38m"
+    memswap_limit: "38m"
     cpus: 0.08
-    cap_add: ["NET_ADMIN"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE"]
     networks: {"transit": {"ipv4_address": "10.203.200.3", "interface_name": "transit"}, "domestic": {"ipv4_address": "10.203.201.3", "interface_name": "domestic"}, "client-b-north": {"ipv4_address": "10.203.14.2", "interface_name": "access14"}, "client-b-central": {"ipv4_address": "10.203.15.2", "interface_name": "access15"}, "client-b-south": {"ipv4_address": "10.203.16.2", "interface_name": "access16"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1", "net.ipv4.ip_forward": "1", "net.ipv4.conf.all.rp_filter": "0"}
   router-c:
     <<: *lab
     command: ["node", "router-c"]
-    mem_limit: "44m"
-    memswap_limit: "44m"
+    mem_limit: "38m"
+    memswap_limit: "38m"
     cpus: 0.08
-    cap_add: ["NET_ADMIN"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE"]
     networks: {"transit": {"ipv4_address": "10.203.200.4", "interface_name": "transit"}, "domestic": {"ipv4_address": "10.203.201.4", "interface_name": "domestic"}, "client-c-north": {"ipv4_address": "10.203.17.2", "interface_name": "access17"}, "client-c-central": {"ipv4_address": "10.203.18.2", "interface_name": "access18"}, "client-c-south": {"ipv4_address": "10.203.19.2", "interface_name": "access19"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1", "net.ipv4.ip_forward": "1", "net.ipv4.conf.all.rp_filter": "0"}
   domestic-dns:
@@ -132,7 +132,7 @@ services:
     mem_limit: "40m"
     memswap_limit: "40m"
     cpus: 0.06
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID", "NET_BIND_SERVICE"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW", "NET_BIND_SERVICE"]
     networks: {"domestic": {"ipv4_address": "10.203.201.10", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   domestic-web:
@@ -141,16 +141,16 @@ services:
     mem_limit: "44m"
     memswap_limit: "44m"
     cpus: 0.08
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID", "NET_BIND_SERVICE"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW", "NET_BIND_SERVICE"]
     networks: {"domestic": {"ipv4_address": "10.203.201.11", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   allowed-web:
     <<: *lab
     command: ["node", "allowed-web"]
-    mem_limit: "44m"
-    memswap_limit: "44m"
+    mem_limit: "60m"
+    memswap_limit: "60m"
     cpus: 0.08
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID", "NET_BIND_SERVICE"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW", "NET_BIND_SERVICE"]
     networks: {"outside-allowed": {"ipv4_address": "10.203.210.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   restricted-web:
@@ -159,7 +159,7 @@ services:
     mem_limit: "44m"
     memswap_limit: "44m"
     cpus: 0.08
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID", "NET_BIND_SERVICE"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW", "NET_BIND_SERVICE"]
     networks: {"outside-restricted": {"ipv4_address": "10.203.211.3", "interface_name": "data"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
   gateway:
@@ -168,22 +168,22 @@ services:
     mem_limit: "48m"
     memswap_limit: "48m"
     cpus: 0.2
-    cap_add: ["NET_ADMIN", "NET_RAW", "SETGID", "SETUID"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE", "NET_RAW"]
     networks: {"transit": {"ipv4_address": "10.203.200.9", "interface_name": "transit"}, "outside-allowed": {"ipv4_address": "10.203.210.2", "interface_name": "allowed"}, "outside-restricted": {"ipv4_address": "10.203.211.2", "interface_name": "restricted"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1", "net.ipv4.ip_forward": "1", "net.ipv4.conf.all.rp_filter": "0"}
   controller:
     <<: *lab
     command: ["controller"]
-    mem_limit: "256m"
-    memswap_limit: "256m"
+    mem_limit: "168m"
+    memswap_limit: "168m"
     cpus: 0.72
-    cap_add: ["NET_ADMIN"]
+    cap_add: ["NET_ADMIN", "SETGID", "SETUID", "SYS_CHROOT", "CHOWN", "AUDIT_WRITE"]
     networks: {"dashboard": {"ipv4_address": "10.203.220.2", "interface_name": "ui"}}
     sysctls: {"net.ipv6.conf.all.disable_ipv6": "1"}
     pids_limit: 320
     ports: ["127.0.0.1:${LAB_PORT:-8090}:8080"]
-    environment: {"LAB_RECORDING_MIB": "${LAB_RECORDING_MIB:-2048}", "LAB_RATE_KBIT": "${LAB_RATE_KBIT:-500}", "LAB_FEEDBACK_REVIEW": "${LAB_FEEDBACK_REVIEW:-0}"}
-    volumes: ["control:/control", "${LAB_DATA_DIR:-./var/lab}:/data"]
+    environment: {"LAB_ROOT": "/root/lab-data", "LAB_RECORDING_MIB": "${LAB_RECORDING_MIB:-2048}", "LAB_RATE_KBIT": "${LAB_RATE_KBIT:-500}", "LAB_FEEDBACK_REVIEW": "${LAB_FEEDBACK_REVIEW:-0}"}
+    volumes: ["control:/control", "${LAB_DATA_DIR:-./var/lab}:/root/lab-data"]
 networks:
   transit:
     internal: false

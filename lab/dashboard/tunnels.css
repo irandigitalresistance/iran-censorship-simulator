@@ -1,0 +1,72 @@
+.tunnel-hero { padding: 22px 30px; align-items: center; }
+.tunnel-hero > div:first-child { flex: 1 1 375px; }
+.tunnel-hero h1 { font-size: clamp(29px, 3.3vw, 42px); }
+.tunnel-hero svg { flex: 1 1 375px; min-width: 0; max-width: 510px; }
+#page-tunnels .panel-head { align-items: center; flex-wrap: wrap; }
+#tunnel-form label { min-width: 0; }
+#tunnel-form label select, #ssh-node, #tunnel-record { font-size: 13px; font-weight: 500; }
+#tunnel-form label:nth-child(2) { flex-basis: 210px; }
+#tunnel-stop { color: var(--red); }
+.tunnel-foot, .tunnel-shell-row {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 18px 15px; align-items: center;
+}
+.tunnel-foot, #ssh-status { font-size: 12px; color: var(--muted); }
+#tunnel-estimate { padding-left: 15px; border-left: 1px solid var(--line); }
+#tunnel-shell-link { margin-left: auto; }
+#tunnel-error, #tunnel-note { color: var(--red); padding: 0 18px 15px; }
+#tunnel-record { width: auto; max-width: 100%; }
+#tunnel-subtitle { font-variant-numeric: tabular-nums; }
+#tunnel-matrix { overflow-x: auto; }
+#tunnel-matrix table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 795px; table-layout: fixed; }
+#tunnel-matrix th, #tunnel-matrix td {
+  text-align: center; padding: 4px; font-size: 13px; border-top: 1px solid var(--line);
+}
+#tunnel-matrix th { font-weight: 620; }
+#tunnel-matrix th:first-child {
+  text-align: left; width: 20%; padding: 11px 8px 11px 18px; position: sticky; left: 0; background: white;
+}
+#tunnel-matrix th small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+#tunnel-matrix thead th, #tunnel-matrix thead th:first-child { background: #f5f8fc; padding-block: 9px; }
+#tunnel-matrix [aria-current] th { background: var(--accent-bg); color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+#tunnel-matrix td { color: var(--muted); }
+.tunnel-check { padding: 6px 4px; width: 100%; border: 0; min-height: 34px; border-radius: 6px; font-size: 12px; }
+.tunnel-check small { margin-left: 7px; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 450; }
+.tunnel-check.passed { background: var(--teal-bg); color: var(--teal); }
+.tunnel-check.failed { background: var(--red-bg); color: var(--red); }
+.tunnel-check.overlap { background: var(--amber-bg); color: var(--amber); }
+.tunnel-check:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+.tunnel-missing { font-size: 12px; }
+#tunnel-links { justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+#tunnel-links a { font-weight: 600; margin-right: 12px; }
+.tunnel-shell-row { gap: 10px; padding-bottom: 8px; }
+#ssh-node { flex: 1 1 180px; }
+#ssh-command {
+  flex: 4 1 370px; color: #d6f5ea; background: var(--research-dark); padding: 11px 15px;
+  border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; user-select: all;
+}
+#ssh-status { padding: 0 18px 15px; }
+#tunnel-guide { padding: 14px 18px; }
+#tunnel-guide summary { cursor: pointer; font-weight: 650; }
+#tunnel-guide p { margin: 10px 0 2px; max-width: 100ch; }
+.tunnel-evidence { background: var(--research-pale); padding: 14px; border-radius: 9px; color: var(--research-text); }
+.tunnel-evidence p { margin-top: 5px; font-size: 13px; }
+@media (max-width: 1280px) {
+  .brandbar { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: 50px auto; gap: 0 10px; }
+  .brandbar nav { grid-row: 2; grid-column: 1 / -1; min-height: 39px; justify-content: start; flex-wrap: wrap; }
+  .online { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 960px) {
+  .tunnel-hero svg { max-width: 465px; margin: auto; }
+  .tunnel-check small { display: block; margin: 0; }
+  #tunnel-matrix table { min-width: 660px; }
+  #tunnel-matrix th { font-size: 12px; }
+  #tunnel-matrix th:first-child { padding-left: 12px; box-shadow: 1px 0 0 var(--line); }
+}
+@media (max-width: 710px) {
+  .tunnel-hero { padding: 16px; }
+  .tunnel-foot, .tunnel-shell-row, #ssh-status { padding-inline: 12px; }
+  #tunnel-estimate { padding-left: 0; border-left: 0; }
+  #tunnel-matrix th:first-child { width: 114px; }
+  #tunnel-form label:first-child, #tunnel-form label:nth-child(2) { flex-basis: 100%; }
+  #ssh-node, #ssh-copy { flex-basis: 100%; }
+}

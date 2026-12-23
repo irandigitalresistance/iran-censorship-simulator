@@ -81,17 +81,24 @@ def packet_metadata(frame, link_type, interfaces):
             return fields | {"protocol": "IPv4"}
         source_port, dest_port = struct.unpack_from("!HH", payload)
         client = t.BY_IP.get(src) or t.BY_IP.get(dst)
-        if not client:
+        relayed = (ip_proto == 6 and {src, dst} == {t.SITE_IPS["allowed"], t.SITE_IPS["restricted"]}
+                   and 80 in (source_port, dest_port))
+        if not client and not relayed:
             return fields | {"protocol": "TCP" if ip_proto == 6 else "UDP"}
-        if client.ip == src:
+        initiator = client.ip if client else t.SITE_IPS["allowed"]
+        if initiator == src:
             flow = connect_id(src, source_port, dst, dest_port)
             remote = dst
         else:
             flow = connect_id(dst, dest_port, src, source_port)
             remote = src
         site = next((site for site, address in t.SITE_IPS.items() if address == remote), "")
-        fields.update(flow=flow, client=client.name, site=site, source_port=source_port,
-                      destination_port=dest_port, from_client=client.ip == src)
+        fields.update(flow=flow, site=site, source_port=source_port,
+                      destination_port=dest_port, from_client=bool(client and client.ip == src))
+        if client:
+            fields["client"] = client.name
+        else:
+            fields["relayed"] = True
         transport = payload[8:] if ip_proto == 17 else payload[(payload[12] >> 4) * 4:]
         if 53 in (source_port, dest_port) and (ip_proto == 17 or len(transport) > 14):
             _, flags, _, name, _, _, _ = dnswire.question(transport if ip_proto == 17 else transport[2:])
@@ -114,7 +121,8 @@ def packet_metadata(frame, link_type, interfaces):
             return fields | {"stage": "Reset"}
         if flags & 1:
             return fields | {"stage": "FIN"}
-        if {443, t.DOT_PORT}.intersection((source_port, dest_port)) and len(data) >= 6 and data[1] == 3:
+        if {443, t.DOT_PORT, t.TUNNELS["vless"][1], t.TUNNELS["trojan"][1]}.intersection(
+                (source_port, dest_port)) and len(data) >= 6 and data[1] == 3:
             if data[0] == 22:
                 stage = {1: "ClientHello", 2: "ServerHello"}.get(data[5], "TLS handshake record")
                 name = visible_server_name(data) if stage == "ClientHello" else ""

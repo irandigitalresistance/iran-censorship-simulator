@@ -70,12 +70,17 @@ METHODS = {
                    parameter=(1, 80, 18, "%")),
     "latency": Method("Added latency", "Performance", WEB, "allowed",
                       parameter=(5, 700, 140, "ms")),
+    **{f"tunnel-{key}": Method(f"Drop {title} lab port {port}", "Transport", ("allowed",), "allowed")
+       for key, (title, port) in t.TUNNELS.items()},
 }
 
 
 def method_index():
     result = []
     for key, method in METHODS.items():
+        # Only the tunnel comparison starts listeners on these ports.
+        if key.startswith("tunnel-"):
+            continue
         item = {"id": key, "label": method.label, "stage": method.stage,
                 "sites": method.sites, "default_site": method.default_site}
         if method.parameter:
@@ -184,6 +189,27 @@ def normalize_steps(steps, seconds):
     return normalized
 
 
+def tunnel_steps(tunnel, seconds):
+    if not isinstance(tunnel, dict) or set(tunnel) != {"client", "condition"}:
+        raise ValueError("Choose one tunnel client and a lab condition.")
+    client, condition = tunnel["client"], tunnel["condition"]
+    if not isinstance(client, str) or client not in t.CLIENTS:
+        raise ValueError("Choose a running lab client.")
+    choices = {
+        "dns": ("False DNS answer", "dns", "restricted"),
+        "direct": ("Destination blocked", "ip", "restricted"),
+        "relay": ("Relay blocked", "ip", "allowed"),
+        **{key: (f"Drop TCP {port}", f"tunnel-{key}", "allowed") for key, (_, port) in t.TUNNELS.items()},
+        "shutdown": ("Outside routes down", "shutdown", "outside"),
+    }
+    if not isinstance(condition, str) or condition not in {"all", *choices}:
+        raise ValueError("Unknown tunnel condition.")
+    return normalize_steps([
+        {"label": title, "rules": [{"id": method, "site": site, "clients": [client]}]}
+        for key, (title, method, site) in choices.items() if condition in ("all", key)
+    ], seconds)
+
+
 def make_plan(config):
     seconds = duration(config.get("seconds", 30))
     steady, auto = config.get("steady", False), config.get("auto", True)
@@ -192,7 +218,13 @@ def make_plan(config):
     baseline = {"id": "baseline", "label": "Healthy baseline", "seconds": seconds, "rules": []}
     recovery = {"id": "recovery", "label": "Recovery", "seconds": seconds, "rules": []}
     sequence = config.get("sequence")
-    if sequence is not None:
+    tunnel = config.get("tunnel")
+    if "tunnel" in config:
+        if steady or not auto or set(config) - {"tunnel", "seconds", "auto", "steady"}:
+            raise ValueError("Tunnel comparisons use their own automatic stages.")
+        steps = tunnel_steps(tunnel, seconds)
+        name, scenario, scope = "Tunnel comparison", "tunnel", tunnel["client"]
+    elif sequence is not None:
         sequence, steps = make_sequence(sequence, seconds)
         if steady:
             raise ValueError("A sequence needs an experimental phase.")
@@ -224,6 +256,7 @@ def make_plan(config):
         "auto": auto, "steps": [] if steady else steps, "plan": plan, "total_steps": len(plan),
         "extra_probes": protocols, "transfer_site": transfer_site,
         **({"sequence": sequence} if sequence else {}),
+        **({"tunnel": tunnel} if tunnel else {}),
     }
 
 

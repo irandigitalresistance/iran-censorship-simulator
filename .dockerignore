@@ -4,6 +4,9 @@
 !Dockerfile
 !evidence/
 !evidence/*.json
+!evidence/access-methods/
+!evidence/access-methods/*.md
+!evidence/access-methods/iran-*.csv
 !volunteer/
 !volunteer/__init__.py
 !volunteer/report.py

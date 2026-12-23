@@ -1,0 +1,19 @@
+# A single SSH connection arrives via Docker's standard streams.
+HostKey /run/lab-ssh/host
+AuthorizedKeysFile /run/lab-ssh/authorized_keys
+AllowUsers lab
+AuthenticationMethods publickey
+PubkeyAuthentication yes
+PermitRootLogin no
+PasswordAuthentication no
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+UsePAM no
+UseDNS no
+LogLevel ERROR
+DisableForwarding yes
+PermitUserEnvironment no
+PermitTunnel no
+PrintMotd no
+PrintLastLog no
+Subsystem sftp internal-sftp

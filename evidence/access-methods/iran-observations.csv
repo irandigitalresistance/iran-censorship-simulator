@@ -1,0 +1,59 @@
+method_id,start,end,providers,conditions,evidence,outcome,sources,observation
+1,2025-03,,AS201295,dns,Measured,failed,,"In mid-March, changing the ordinary resolver failed to recover the restricted lookup at a hosted location in Mashhad."
+2,2020-05-29,2020-05-30,AS197207 AS58224 AS44244 AS31549,dns,Measured,worked,,Thirteen resolver endpoints worked across all four providers. The other 17 had problems on at least one network. The study does not attribute all 17 failures to each ISP.
+2,2025-03,,AS201295,dns,Measured,worked,dns,Some DoT endpoints resolved the restricted name in the mid-March study at a hosted location in Mashhad. Results varied by resolver and TLS setup.
+3,2025-03,,AS201295,dns,Measured,worked,dns,Some DoH endpoints resolved the restricted name in the mid-March study in Mashhad. The cause of an HTTP denial on one resolver is unknown.
+4,2025-03,,AS201295,dns,Measured,worked,1,"In mid-March, compatible resolvers returned an answer for the restricted name at a hosted location in Mashhad. The test did not establish residential website access."
+6,2022-11-12,,unknown,dns,Reported,worked,1,An account described DNSCrypt working with NaïveProxy. No independent DNSCrypt result was recorded.
+10,2025-03,,AS201295,dns,Measured,unverified,,A study found interference with encrypted DNS that could hinder ECH setup. It did not establish that a blocked page loaded.
+11,2025-06-19,,unknown,shutdown selective,Reported,worked,1,One user reported viewing Google Maps in Firefox during the outage. No paired control was available.
+11,2025-06-23,,AS44244,selective recovery,Reported,worked,2,An Irancell user reported access to several Google services during partial recovery. Other sites were not verified.
+12,2022-09-22,2022-09-29,AS44244,transport,Unverified,unverified,,IPv6 failures were recorded. No trace linked a failure to an automatic IPv4 retry that completed the same request.
+13,2025-12-31,,AS44244,transport before,Unverified,unverified,,Irancell's HTTP/3 share fell sharply. The report did not pair a failed request with a successful fallback.
+13,2026-01-01,2026-01-03,AS58224,transport before,Unverified,unverified,,TCI's share of HTTP/3 requests fell below 5%. An automatic retry of the same request was not verified.
+16,2023-01-10,,unknown,transport,Unverified,unverified,,A product report does not isolate a standalone HTTP CONNECT exchange.
+17,2023-01-10,,unknown,transport,Reported,worked,,A user reported that the HTTPS mode of NaïveProxy worked during suspected UDP restrictions.
+18,2022-09-24,,AS44244 AS58224,curfew dns,Unverified,unverified,ooni,Local SOCKS5 use was recorded inside Psiphon. A standalone SOCKS5 connection through the filter remains unverified.
+19,2023-12-19,,unknown,selective,Unverified,unverified,,An accessible RSF mirror does not establish a publisher-operated reverse proxy.
+20,2025-06-13,2025-06-17,national,before performance,Telemetry,indirect,,BeePass outbound traffic declined faster than the count of connected addresses.
+20,2025-06-18,2025-06-21,national,shutdown,Telemetry,indirect,,BeePass usage fell sharply during the blackout. No per-carrier transaction counts were published.
+20,2025-06-25,,national,recovery,Telemetry,indirect,,BeePass usage recovered to about half its previous level.
+21,2023-01-07,,AS44244,performance,Reported,mixed,1,A user described Trojan with XTLS as barely working. The report does not isolate the cause.
+21,2023-01-08,,AS44244,performance,Reported,worked,2,A separate user reported successful data transfer on Irancell LTE with Trojan and XTLS.
+22,2025-02-10,,unknown,unknown,Reported,worked,1,A user reported roughly eight months of Hysteria 2 use in Iran.
+22,2025-09-24,,unknown,unknown,Reported,failed,2,A user reported a server becoming unreachable months earlier. The date shown is the report date.
+23,2022-12-24,,AS44244 AS197207 AS34369 AS43754 AS31549,transport,Reported,worked,1,One tester reported TUIC working across this group of mobile and fixed networks. No individual logs were available.
+23,2022-12-28,2022-12-29,unknown,transport,Reported,failed,2,The tester reported losing connectivity to the same server. The follow-up did not identify affected providers individually.
+24,2025-06-12,2025-06-20,national,performance,Telemetry,indirect,,Lantern reported a decline from 0.24 GB per device on 12 June to 0.01 GB on 20 June.
+24,2025-06-18,2025-06-21,AS197207,shutdown,Telemetry,indirect,,Lantern traffic dropped sharply on MCI. Examples of successful service access were not attributed to this provider.
+24,2025-06-30,,national,recovery,Telemetry,indirect,,By month-end Lantern traffic had recovered to about 65% of its earlier level.
+25,2022-09,2022-10,unknown,messaging,Reported,mixed,,Proxy operators reported some working connections. Other accounts described failures and registration problems. Delivery remains unverified.
+26,2019-05-30,,unknown,messaging,Reported,worked,,CHRI described proxy use following the Telegram ban. The report lacks independent message tests.
+27,2023-01-10,,unknown,transport,Reported,worked,,A user described limited two-way traffic. Browsing was not verified.
+28,2026-01-10,,national,shutdown,Telemetry,indirect,,Amnezia Free connections were near zero. No protocol-specific success rate was supplied.
+28,2026-01,,national,recovery,Telemetry,indirect,,Some Amnezia Free connections returned about ten days after 10 January. No specific provider outcome was recorded.
+30,2023-01-12,,unknown,performance,Reported,worked,,An Android user reported a working OpenConnect session to ocserv with severely asymmetric transfer speeds.
+31,2026-10-09,,unknown,unknown,Reported,worked,,A Windscribe user reported a successful IKEv2 connection with strongSwan on Linux.
+32,2023-01-07,2023-01-08,AS44244,performance,Reported,worked,,Users described traffic over SSH on Irancell TD-LTE and LTE. Reports differ about throttling.
+33,2022-09-24,,unknown,protests,Reported,worked,1,A user reported working SoftEther connections during the protests.
+33,2022-10-25,,unknown,protests,Reported,worked,2,A separate user described SoftEther's SSTP mode. No independent trial was available.
+35,2024-11,,unknown,unknown,Unverified,unverified,,The discussion did not document a CONNECT-UDP exchange or delivery to the UDP destination.
+36,2024-11,,unknown,unknown,Unverified,unverified,,The discussion did not identify CONNECT-IP negotiation and subsequent IP traffic.
+39,2025-06-18,2025-06-21,national,shutdown,Telemetry,indirect,1 tor,Bridge estimates indicated some activity during the outage. Support accounts varied by region and provider.
+39,2026-01,,AS58224,shutdown,Reported,mixed,2,Tor support reported very limited bridge success on TCI. The accounts did not specify the bridge transport.
+39,2026-01-12,,national,shutdown,Telemetry,indirect,2 tor,Some bridges still reported activity associated with Iran. These estimates have no ISP breakdown.
+40,2023-02-01,,AS61173,comparison,Measured,mixed,ooni,"Of 277 OpenVPN tests with obfs4, 34 met the test criterion and 32 recorded URL retrieval. This is the same sample as method 29 and does not establish Tor access."
+42,2026-11,,national,selective,Telemetry,indirect,,Tor support described declining WebTunnel use. The national trend cannot establish availability on a specific carrier.
+44,2026-01,,national,shutdown recovery,Telemetry,indirect,,Psiphon attributed nearly half its bandwidth into Iran to Conduit stations as the response expanded. User counts cover all Psiphon paths.
+45,2019,,unknown,selective,Unverified,unverified,,The study compared I2P website and mirror blocking. Access to the overlay remains unverified.
+46,2022-09-22,2022-09-28,AS58224 AS44244,curfew,Telemetry,indirect,,Fixed-line TCI traffic rose during Irancell outages. The measurements do not identify an individual switching providers.
+47,2026-01-12,,starlink,shutdown,Reported,worked,,Three interviewees described Starlink service in some locations during the outage. Coverage and quality remain unknown.
+48,2023-08,,AS58224,performance,Measured,worked,,"In the Conjure comparison, average early upstream and downstream bytes rose 37% and 69% across 623 experiment and 618 control connections. No significant gain in connection establishment."
+48,2023-08,,AS197207,performance,Measured,failed,,"Early transfer did not improve. Average upstream and downstream bytes fell 7% and 3% across 2,738 experiment and 2,952 control connections. This does not imply a failed connection."
+48,2023-08,,AS44244,performance,Measured,failed,,Early transfer did not improve. Average upstream and downstream bytes fell 27% and 73% across 227 experiment and 210 control connections. The cause is unknown.
+49,2023-12-19,,unknown,selective,Reported,worked,,RSF reported access to its BBC News Persian mirror while the original publication was blocked.
+50,2022-09,2022-12,national,protests,Telemetry,indirect,1,Ceno reported browser activity during Iranian restrictions. There was no ISP-specific cache-hit measurement.
+50,2025-06-18,2025-06-21,AS31549,shutdown,Telemetry,indirect,2,Ceno recorded external check-ins from Aria Shatel. This does not identify a particular peer-cached article retrieval.
+51,2026-04-19,,unknown,shutdown,Reported,mixed,,A user reported retrieving a file from a domestic server. Direct retrieval from a peer stalled.
+52,2025-06-17,,unknown,before,Unverified,unverified,,Peer discovery visibility was interrupted around this date. No complete BitTorrent file transfer was verified.
+54,2026-01,,local,shutdown,Unverified,unverified,,Reports of app adoption during the blackout did not confirm delivery between a sender and recipient.

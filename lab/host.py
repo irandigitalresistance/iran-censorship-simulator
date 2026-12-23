@@ -64,7 +64,8 @@ def find_controller(port):
         ports = item["NetworkSettings"]["Ports"].get("8080/tcp") or ()
         if not any(row["HostIp"] == "127.0.0.1" and row["HostPort"] == str(port) for row in ports):
             continue
-        mounts = [row for row in item["Mounts"] if row["Destination"] == "/data" and row["Type"] == "bind"]
+        mounts = [row for row in item["Mounts"] if row["Destination"] in ("/data", compose.PRIVATE_DATA)
+                  and row["Type"] == "bind"]
         labels = item["Config"]["Labels"]
         if len(mounts) != 1 or labels.get("com.docker.compose.project.working_dir") != str(PROJECT.parent):
             raise ValueError("The controller at that port does not belong to this checkout.")

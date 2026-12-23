@@ -152,6 +152,8 @@ function showPage(name, {key = "", record = true, focus = false} = {}) {
     window.scrollTo(0, 0);
   }
   if (name === "methods" || name === "history") window.LabGuide?.show(name, key);
+  if (name === "access") window.LabAccess.show(key);
+  if (name === "tunnels") window.LabTunnels.show(key);
   if (name === "feedback") window.LabFeedback?.show();
   if (name === "providers") window.LabProviders?.show().catch(error => window.LabProviders.tell(error.message, true));
   if (name === "runs") loadRuns().catch(error => message(error.message, true));
@@ -162,7 +164,7 @@ function showPage(name, {key = "", record = true, focus = false} = {}) {
 function readLocation() {
   const [name, encoded = ""] = location.hash.slice(1).split("/", 2);
   let key = "";
-  try { key = decodeURIComponent(encoded); } catch {}
+  try { key = name === "access" ? encoded : decodeURIComponent(encoded); } catch {}
   showPage(name || "live", {key, record: false});
 }
 
@@ -231,12 +233,13 @@ function renderControl() {
   $("phase").textContent = status.review_busy ? "Local comparison" :
     live ? (state.step_label || titleCase(controlledPhase)) : titleCase(controlledPhase);
   $("phase").className = "pill " + severity(controlledPhase);
-  const advanceable = controlledPhase === "baseline" || (controlledPhase === "experiment" && !!state.steps?.length);
+  $("running-tunnels").hidden = !state.tunnel;
+  const advanceable = !state.tunnel && (controlledPhase === "baseline" || (controlledPhase === "experiment" && !!state.steps?.length));
   const applied = status.acks.filter(node => !node.error).length;
   $("apply").disabled = !advanceable || !!state.steady || requestPending || applied !== topology.nodes.length;
   $("apply").textContent = controlledPhase === "experiment" ? "Advance a step" : "Apply change";
   $("apply").dataset.action = controlledPhase === "experiment" ? "next" : "apply";
-  $("restore").disabled = controlledPhase !== "experiment" || requestPending || applied !== topology.nodes.length;
+  $("restore").disabled = !!state.tunnel || controlledPhase !== "experiment" || requestPending || applied !== topology.nodes.length;
   const canRevise = live && controlledPhase === "experiment" && !state.auto && !state.trial && !!state.steps?.length;
   $("revise").hidden = !canRevise;
   $("revise").disabled = !canRevise || requestPending || applied !== topology.nodes.length;
@@ -246,7 +249,7 @@ function renderControl() {
     applied + " / " + topology.nodes.length + " applied revision " + state.revision;
   $("control-note").textContent = live ?
     [runName(state), topology.scopes[state.scope],
-      state.diagnostic ? "Short probes across the lab" : state.transfer_site ?
+      state.tunnel ? state.tunnel.client : state.diagnostic ? "Short probes across the lab" : state.transfer_site ?
         "Download from " + topology.sites[state.transfer_site] : ""].filter(Boolean).join(" · ") :
     status.review_busy ? "A local evidence comparison is in progress." :
       "Choose a scenario to establish a baseline, apply the change, and capture recovery.";
@@ -595,6 +598,7 @@ function eventLabel(event) {
   if (event.kind === "packet") return event.stage || "Packet";
   if (event.kind === "decision") return event.method || "Filter decision";
   if (event.kind === "probe") return event.protocol + " visit";
+  if (event.kind === "tunnel") return event.path === "direct" ? "Direct HTTP check" : event.protocol + " tunnel check";
   if (event.kind === "transfer") return "Download";
   return titleCase(clean(event.kind));
 }
@@ -658,7 +662,7 @@ async function openTrace(run, event) {
   const selection = ++traceSequence;
   $("trace-title").textContent = eventLabel(event);
   $("trace-meta").textContent = [
-    clientLabel(effectiveTopology().clients.find(c => c.name === event.client)), event.site ? topology.sites[event.site] : "",
+    event.client_label || clientLabel(effectiveTopology().clients.find(c => c.name === event.client)), event.site ? topology.sites[event.site] : "",
     event.step_label || stepLabel(event.step_id, event.phase), time(event.time_ms),
   ].filter(value => value && value !== "—").join(" · ");
   $("trace-events").replaceChildren(element("p", "Loading packet and decision references…"));
@@ -667,7 +671,7 @@ async function openTrace(run, event) {
   if (event.flow || event.dns_flow || event.request) {
     const query = new URLSearchParams();
     for (const key of ["flow", "dns_flow", "request"]) if (event[key]) query.set(key, event[key]);
-    if (event.kind === "probe" && event.started_ms) {
+    if (["probe", "tunnel"].includes(event.kind) && event.started_ms) {
       query.set("since_ms", event.started_ms - 800);
       query.set("until_ms", event.time_ms + 1200);
     }
@@ -679,7 +683,8 @@ async function openTrace(run, event) {
     }
   }
   if (selection !== traceSequence || !$("trace").open) return;
-  const stages = event.kind === "probe" ? connectionStages(event) : null;
+  const stages = event.kind === "probe" || (event.kind === "tunnel" && event.path === "direct") ?
+    connectionStages(event) : null;
   const evidence = details.map(item => {
     const row = element("div", undefined, "trace-item");
     row.append(element("strong", (item.node || "Lab") + " · " + eventLabel(item)));
@@ -688,6 +693,8 @@ async function openTrace(run, event) {
       item.interface, item.direction, item.file ? item.file + " · frame " + item.frame : "",
     ].filter(Boolean).join(" · ")));
     const fragments = [item.outcome, item.detail, item.field, item.qname, item.dns_answer, item.tls,
+      event.kind === "tunnel" ? item.flow : "",
+      item.kind === "tunnel" ? item.elapsed_ms + " ms · " + item.resolution : "",
       item.wire_bytes != null ? item.wire_bytes + " bytes on the wire" : ""];
     if (item.stages) for (const [name, ms] of Object.entries(item.stages)) fragments.push(clean(name).toUpperCase() + " " + ms + " ms");
     if (item.end_revision && item.end_revision !== item.revision) fragments.push("Request overlapped a control change");
@@ -695,6 +702,17 @@ async function openTrace(run, event) {
     return row;
   });
   if (stages) evidence.unshift(stages);
+  if (event.kind === "tunnel") {
+    const overview = element("section", undefined, "tunnel-evidence");
+    const route = event.path === "direct" ? "Direct HTTP with domestic DNS" :
+      event.protocol + " to allowed-web on TCP " + event.relay_port + ", then HTTP to restricted.test";
+    overview.append(element("strong", route),
+      element("p", event.outcome === "ok" ? "The destination returned HTTP 200 and the matching response token." :
+        "Client outcome · " + clean(event.outcome) + (event.reason ? " · " + event.reason : "")));
+    if (event.relay_port) overview.append(element("p",
+      "Relay packets are matched by client, port and probe time. The request token identifies the destination exchange."));
+    evidence.unshift(overview);
+  }
   $("trace-events").replaceChildren(...evidence);
 }
 
@@ -735,7 +753,7 @@ function connectionStages(event) {
 async function loadRuns() {
   runList = await api("/api/runs");
   const records = runList.map(run => {
-    const select = button(runName(run.config), () => showPage("live", {key: run.id}));
+    const select = button(runName(run.config), () => showPage(run.config.tunnel ? "tunnels" : "live", {key: run.id}));
     const actions = element("div");
     if (run.status !== "active") {
       const link = element("a", "Export ZIP");
@@ -745,7 +763,7 @@ async function loadRuns() {
         $("remove-dialog").showModal();
       }));
     }
-    const scope = (run.config.topology?.scopes || {})[run.config.scope] || (run.config.steps?.length ? "Assigned per method" : run.config.scope);
+    const scope = run.config.tunnel?.client || (run.config.topology?.scopes || {})[run.config.scope] || (run.config.steps?.length ? "Assigned per method" : run.config.scope);
     return [timestamp(run.start_ms), select, scope,
       badge(run.status, severity(run.status)), run.note || "—", actions];
   });
@@ -910,6 +928,10 @@ async function refresh() {
       await window.LabProviders?.refresh(status);
       return;
     }
+    if (page === "tunnels") {
+      await window.LabTunnels.refresh(info);
+      return;
+    }
     if (page !== "live") return;
     if (!manualRun && !info.state.run && !info.last_run && !runList.length) {
       runList = await api("/api/runs");
@@ -962,6 +984,7 @@ async function refresh() {
     $("online").textContent = "Controller unavailable";
     document.querySelector(".online .dot").classList.remove("ok");
     if (page === "live") message(error.message, true);
+    if (page === "tunnels") window.LabTunnels.error(error.message);
   } finally {
     refreshing = false;
   }
@@ -1021,13 +1044,16 @@ async function initialize() {
   const protocols = ["HTTP", "HTTPS", "DNS TCP", "DoT", "DoH", "HTTP path", "TLS name", "UDP", "Protocol", "QUIC model", "IPv6 model"];
   optionList($("matrix-protocol"), (topology.methods?.length ? protocols : protocols.slice(0, 2)).map(p => [p, p]), "HTTP");
   refreshClients(topology);
-  optionList($("filter-protocol"), [["", "All protocols"], ...[...protocols, "DNS", "IP", "TLS", "TCP", "ICMP"].map(p => [p, p])]);
+  optionList($("filter-protocol"), [["", "All protocols"], ...[...protocols, "DNS", "IP", "TLS", "TCP", "ICMP",
+    ...(topology.tunnels || []).map(p => p.label)].map(p => [p, p])]);
   selectedClient = topology.clients[0].name;
   const context = {$, api, badge, button, clean, clientLabel, locationName, providerName, element, message, optionList, table, titleCase, topology,
     navigate: showPage, activePage: () => page, getStatus: () => status,
     command: (path, data) => command(path, data, {report: false}),
-    build: prepareExperiment, renderEstimate};
+    build: prepareExperiment, renderEstimate, openTrace};
   window.LabGuide?.init(context);
+  window.LabAccess.init(context);
+  window.LabTunnels.init(context);
   window.LabProviders?.init(context);
   window.LabExperiments?.init(context);
   if (topology.feedback_review) window.LabFeedback?.init(context);

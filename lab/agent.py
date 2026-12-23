@@ -12,7 +12,7 @@ import threading
 import time
 import uuid
 
-from . import fixtures, routing, topology as t, workload
+from . import fixtures, routing, topology as t, tunnels, workload
 from .common import CONTROL, control_request, unix_now
 
 IDLE = {"phase": "idle", "run": None, "revision": 0}
@@ -21,6 +21,8 @@ IDLE = {"phase": "idle", "run": None, "revision": 0}
 class Agent:
     def __init__(self, node):
         self.node = node
+        self.peer = tunnels.Peer(node)
+        self.expired_batch = None
         self.state = IDLE
         self.events = collections.deque()
         self.events_lock = threading.Lock()
@@ -142,8 +144,8 @@ class Agent:
         old = self.state
         revision = (new.get("run"), new["revision"], new["layout"])
         if (old.get("run"), old["revision"], old.get("layout")) == revision:
-            if "sequence_ready" in new:
-                self.state = old | {"sequence_ready": new["sequence_ready"]}
+            if "sequence_ready" in new or "tunnel_ready" in new:
+                self.state = old | {k: new[k] for k in ("sequence_ready", "tunnel_ready") if k in new}
             if self.last_ack != revision:
                 self.acknowledge(new, self.apply_error)
                 self.last_ack = revision
@@ -155,6 +157,7 @@ class Agent:
             if starting and self.capture_run != new["run"]:
                 self.stop_capture(old)
                 self.start_capture(new)
+            self.peer.apply(new)
             conditions = routing.apply_conditions(self.node, new, old)
             self.state = new
             for client, rule, method, detail in conditions:
@@ -210,6 +213,13 @@ class Agent:
                         routing.clear_conditions(self.node)
                         self.cleanup_pending = False
                     self.apply(new)
+                    if self.peer.process is not None and self.peer.process.poll() is not None:
+                        self.peer.close()
+                        self.emit("fault", detail="Xray exited during the tunnel comparison")
+                    # A dropped SYN may otherwise retry after the next policy takes effect.
+                    if self.expired_batch == (new.get("run"), new["revision"]):
+                        self.expired_batch = None
+                        self.peer.close()
                     if self.capture is not None and self.capture.poll() is not None:
                         self.stop_capture(self.state)
                         self.emit("fault", detail="Recorder exited during the run")
@@ -228,6 +238,7 @@ class Agent:
                         previous = self.state
                         self.state = IDLE
                         self.cleanup_pending = True
+                        self.peer.close()
                         self.stop_capture(previous)
                         self.emit("fault", state=previous, detail="Control connection interrupted")
                         try:
@@ -238,6 +249,7 @@ class Agent:
                 time.sleep(.2)
         finally:
             try:
+                self.peer.close()
                 routing.clear_conditions(self.node)
             finally:
                 self.stop_capture(self.state)
