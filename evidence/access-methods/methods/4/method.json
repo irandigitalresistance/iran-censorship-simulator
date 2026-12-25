@@ -1,0 +1,38 @@
+{
+  "id": "4",
+  "name": "DNS over QUIC (DoQ)",
+  "family": "DNS resolution",
+  "concept": "Carry DNS messages over QUIC streams using a dedicated DNS transport.",
+  "limits": "Requires compatible endpoints and working UDP along the path. DoQ and DoH carried over HTTP/3 are distinct application protocols.",
+  "grade": "Measured",
+  "scope": "Mid-March 2025 · AS201295, hosted in Mashhad, under ordinary DNS interference.",
+  "note": "Researchers obtained answers for the restricted name over DoQ from compatible resolvers. The study distinguishes DoQ from DoH over HTTP/3. It does not cover residential carriers or prove reachability through the later June QUIC disruption.",
+  "sources": [
+    [
+      "DNS study §6.2.2",
+      "https://www.petsymposium.org/foci/2026/foci-2026-0001.pdf#page=6"
+    ],
+    [
+      "June protocol study",
+      "https://www.petsymposium.org/foci/2026/foci-2026-0016.php"
+    ]
+  ],
+  "aliases": [
+    "DNS over QUIC (DoQ)"
+  ],
+  "references": [
+    [
+      "RFC 9250",
+      "https://www.rfc-editor.org/rfc/rfc9250.html"
+    ],
+    [
+      "dnsproxy source",
+      "https://github.com/AdguardTeam/dnsproxy"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

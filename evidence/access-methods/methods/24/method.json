@@ -1,0 +1,30 @@
+{
+  "id": "24",
+  "name": "Lantern",
+  "family": "Application proxies",
+  "concept": "Connect applications to Lantern through a managed relay path. The headless client exposes local HTTP and SOCKS proxy interfaces.",
+  "limits": "Availability depends on connecting to the Lantern service and fetching the intended resource through it. The client repository describes its interfaces.",
+  "grade": "Telemetry",
+  "scope": "12–30 June 2025 · MCI traffic and national Lantern usage during shutdown and recovery.",
+  "note": "MCI traffic dropped. Across Lantern’s service, data per device fell from 0.24 GB on 12 June to 0.01 GB on 20 June. Traffic recovered to about 65% by month-end. The team reported some early Instagram and YouTube access without naming a carrier for those requests.",
+  "sources": [
+    [
+      "Joint shutdown study, Lantern",
+      "https://filter.watch/wp-content/uploads/sites/2/2026/01/Irans-Stealth-Blackout_-A-Multi-stakeholder-Analysis-of-the-June-2025-Internet-Shutdown.pdf#page=18"
+    ]
+  ],
+  "aliases": [
+    "Lantern"
+  ],
+  "references": [
+    [
+      "Lantern client source",
+      "https://github.com/getlantern/lantern-headless-client"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

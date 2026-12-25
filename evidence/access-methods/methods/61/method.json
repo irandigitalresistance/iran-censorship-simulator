@@ -1,0 +1,28 @@
+{
+  "id": "61",
+  "name": "TapDance",
+  "aliases": [],
+  "family": "Relay networks",
+  "concept": "A refraction networking design evaluated with participating network infrastructure.",
+  "limits": "A controlled relay path cannot establish that an independent network deployed a station.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "TapDance · USENIX 2014",
+      "https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/wustrow"
+    ]
+  ],
+  "references": [
+    [
+      "TapDance · USENIX 2014",
+      "https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/wustrow"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Network station",
+    "Service"
+  ]
+}

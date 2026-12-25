@@ -1,0 +1,38 @@
+{
+  "id": "23",
+  "name": "TUIC",
+  "family": "Application proxies",
+  "concept": "Relay TCP and UDP traffic over a QUIC connection. Several independent projects implement the protocol.",
+  "limits": "Compatible versions and a usable UDP path are required. Results from one implementation and version describe that combination.",
+  "grade": "Reported",
+  "scope": "24–29 December 2022 · Irancell, MCI, Shatel Mobile, Asiatech and Shatel fixed or TD-LTE connections named in the test set.",
+  "note": "One tester reported TUIC working across the tested networks, then reported loss of connectivity to the same server starting 28 December. The follow-up gives no separate result for each carrier or definitive cause.",
+  "sources": [
+    [
+      "24 December",
+      "https://github.com/net4people/bbs/issues/181#issuecomment-1364483720"
+    ],
+    [
+      "29 December",
+      "https://github.com/net4people/bbs/issues/181#issuecomment-1367331873"
+    ]
+  ],
+  "aliases": [
+    "TUIC"
+  ],
+  "references": [
+    [
+      "TUIC specification project",
+      "https://github.com/tuic-protocol/tuic"
+    ],
+    [
+      "sing-box source",
+      "https://github.com/SagerNet/sing-box"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

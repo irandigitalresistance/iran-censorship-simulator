@@ -1,0 +1,34 @@
+{
+  "id": "22",
+  "name": "Hysteria 2",
+  "family": "Application proxies",
+  "concept": "Carry proxied TCP and UDP traffic through a QUIC-based connection.",
+  "limits": "The client needs working UDP to a compatible relay. An origin connection can fail independently of the relay connection.",
+  "grade": "Reported",
+  "scope": "10 February and 24 September 2025 · two Iran reports, carriers unspecified.",
+  "note": "A user reported about eight months of Hysteria 2 use. A later report described a server becoming unreachable months earlier. Exact date, cause and comparability are unknown. Reports from 2022 concern an earlier version.",
+  "sources": [
+    [
+      "Use report",
+      "https://github.com/HyNetworks/hysteria/discussions/1115"
+    ],
+    [
+      "disruption report",
+      "https://github.com/HyNetworks/hysteria/issues/1447"
+    ]
+  ],
+  "aliases": [
+    "Hysteria 2"
+  ],
+  "references": [
+    [
+      "Hysteria source and protocol",
+      "https://github.com/HyNetworks/hysteria"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

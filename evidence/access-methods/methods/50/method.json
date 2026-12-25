@@ -1,0 +1,42 @@
+{
+  "id": "50",
+  "name": "Peer-cached web content with Ceno and Ouinet",
+  "family": "Alternate links and content delivery",
+  "concept": "Retrieve a web resource from an origin, cooperating infrastructure or a distributed cache, depending on availability.",
+  "limits": "Cached content has to exist and be reachable. Content freshness and the ability to submit new application requests are separate outcomes.",
+  "grade": "Telemetry",
+  "scope": "September–December 2022 · national Ceno use. 18–21 June 2025 · Aria Shatel during the international shutdown.",
+  "note": "Ceno recorded completed external check-ins from Aria Shatel during the outage. This confirms some application reachability. It cannot identify which articles were fetched from a peer cache or how many isolated clients obtained a copy.",
+  "sources": [
+    [
+      "Ceno report",
+      "https://ceno.app/ceno-iran/"
+    ],
+    [
+      "check-in study",
+      "https://filter.watch/wp-content/uploads/sites/2/2026/01/Irans-Stealth-Blackout_-A-Multi-stakeholder-Analysis-of-the-June-2025-Internet-Shutdown.pdf#page=23"
+    ]
+  ],
+  "aliases": [
+    "Peer-cached web content with Ceno and Ouinet"
+  ],
+  "references": [
+    [
+      "Ceno design",
+      "https://ceno.app/user-manual/en/introduction.html"
+    ],
+    [
+      "Ceno Android source mirror",
+      "https://github.com/ceno-app/ceno-android"
+    ],
+    [
+      "Ouinet source mirror",
+      "https://github.com/equalitie/ouinet"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

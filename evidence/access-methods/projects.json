@@ -1,0 +1,789 @@
+[
+  {
+    "project": "MHSanaei/3x-ui",
+    "aliases": [],
+    "revision": "eda491a203aba219cb4591ed9d6aaf207cf4b4f3",
+    "methods": [
+      "20",
+      "21",
+      "56",
+      "57"
+    ],
+    "license": "GPL-3.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Management panel",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "vaxilu/x-ui",
+    "aliases": [],
+    "revision": "4e861e6a4aa228114105fd722d77bff54b1a4ca8",
+    "methods": [
+      "56",
+      "57"
+    ],
+    "license": "GPL-3.0",
+    "language": "TypeScript",
+    "archived": false,
+    "role": "Management panel",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "Gozargah/Marzban",
+    "aliases": [],
+    "revision": "7f396db3e703d71a28060bc9ce4a532ec64cb1f4",
+    "methods": [
+      "20",
+      "21",
+      "56",
+      "57"
+    ],
+    "license": "AGPL-3.0",
+    "language": "Python",
+    "archived": false,
+    "role": "Management panel",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "hiddify/Hiddify-Manager",
+    "aliases": [],
+    "revision": "f16d4d4f7a8d4b18da1ec51b253dea1682d861a0",
+    "methods": [
+      "56",
+      "57"
+    ],
+    "license": "GPL-3.0",
+    "language": "Shell",
+    "archived": false,
+    "role": "Management panel",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "remnawave/backend",
+    "aliases": [],
+    "revision": "6853666801d6d1925b6aec55824106100485777a",
+    "methods": [
+      "56",
+      "57"
+    ],
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "archived": false,
+    "role": "Management panel",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "alireza0/x-ui",
+    "aliases": [],
+    "revision": "e0a5907843ef1dda0b8e1d04c46aafee252f0b73",
+    "methods": [
+      "56",
+      "57"
+    ],
+    "license": "GPL-3.0",
+    "language": "JavaScript",
+    "archived": false,
+    "role": "Management panel",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "XTLS/Xray-core",
+    "aliases": [],
+    "revision": "cb0b20ee851d7fd68a903756b0c6ae3cd6486349",
+    "methods": [
+      "20",
+      "21",
+      "56",
+      "57"
+    ],
+    "license": "MPL-2.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "v2fly/v2ray-core",
+    "aliases": [],
+    "revision": "1d5839f89560ae1fab46679f029f092511660d24",
+    "methods": [
+      "20",
+      "21",
+      "56"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "SagerNet/sing-box",
+    "aliases": [],
+    "revision": "e4bce070463a079d02a44967ab5bdf53a01b222b",
+    "methods": [
+      "20",
+      "21",
+      "22",
+      "23",
+      "56",
+      "57"
+    ],
+    "license": null,
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "shadowsocks/shadowsocks-c",
+    "aliases": [
+      "shadowsocks/shadowsocks-libev"
+    ],
+    "revision": "50f1ae54f737aa66f8edba05bdbf7250ff7f8a60",
+    "methods": [
+      "20"
+    ],
+    "license": "GPL-3.0",
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "shadowsocks/shadowsocks-go",
+    "aliases": [],
+    "revision": "3e585ff90601765510d31ee1d05b6f63548c7d44",
+    "methods": [
+      "20"
+    ],
+    "license": "Apache-2.0",
+    "language": "Go",
+    "archived": true,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "shadowsocks/shadowsocks-rust",
+    "aliases": [],
+    "revision": "5ba1f03a5fc2b5a3d9923322896c0fba3278ff74",
+    "methods": [
+      "20"
+    ],
+    "license": "MIT",
+    "language": "Rust",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "OutlineFoundation/tunnel-server",
+    "aliases": [
+      "OutlineFoundation/outline-ss-server"
+    ],
+    "revision": "2606848229bf965ad3781ee38d033f6d0b9d3186",
+    "methods": [
+      "20"
+    ],
+    "license": "Apache-2.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "trojan-gfw/trojan",
+    "aliases": [],
+    "revision": "3e7bb9aecdc694f9bcae8d646fae395f773d60f8",
+    "methods": [
+      "21"
+    ],
+    "license": "GPL-3.0",
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "p4gefau1t/trojan-go",
+    "aliases": [],
+    "revision": "2dc60f52e79ff8b910e78e444f1e80678e936450",
+    "methods": [
+      "21"
+    ],
+    "license": "GPL-3.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "HyNetworks/hysteria",
+    "aliases": [
+      "HyNetwork/hysteria"
+    ],
+    "revision": "9e099131c474a699d2c310bab676d0d717c497f0",
+    "methods": [
+      "22"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "tuic-protocol/tuic",
+    "aliases": [],
+    "revision": "8e118f242f24a17a9f487dc344cc50d7e63e557e",
+    "methods": [
+      "23"
+    ],
+    "license": "GPL-3.0",
+    "language": null,
+    "archived": false,
+    "role": "Specification",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "getlantern/lantern-headless-client",
+    "aliases": [],
+    "revision": "32958a854dfb421aa405911718793a7e3a87a003",
+    "methods": [
+      "24"
+    ],
+    "license": "GPL-3.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "signalapp/Signal-TLS-Proxy",
+    "aliases": [],
+    "revision": "bd3ab46affee53a4628c2881ccb5fdbb3fb28e95",
+    "methods": [
+      "25"
+    ],
+    "license": "MIT",
+    "language": "Shell",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "TelegramMessenger/MTProxy",
+    "aliases": [],
+    "revision": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806",
+    "methods": [
+      "26"
+    ],
+    "license": null,
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "WireGuard/wireguard-go",
+    "aliases": [],
+    "revision": "b3bc704ef0ee21a36298601a9e1e5ff90377ac52",
+    "methods": [
+      "27"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "amnezia-vpn/amneziawg-go",
+    "aliases": [],
+    "revision": "1015ffbe5c7c17b1911521bdd9c8f63b8bfc5c11",
+    "methods": [
+      "28"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "OpenVPN/openvpn",
+    "aliases": [],
+    "revision": "f363d0c0cf840e19ed32cd57d69ec47305d1e740",
+    "methods": [
+      "29"
+    ],
+    "license": null,
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "OpenVPN/openvpn3",
+    "aliases": [],
+    "revision": "ec2e6b347a57d2974f75b36c8483a18a78093979",
+    "methods": [
+      "29"
+    ],
+    "license": null,
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "strongswan/strongswan",
+    "aliases": [],
+    "revision": "b969ce45d05c2905fa0d2fd53f0dead351dc72f7",
+    "methods": [
+      "31"
+    ],
+    "license": null,
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "openssh/openssh-portable",
+    "aliases": [],
+    "revision": "fd66e88554168bc97b99762cce2ab0eaf2392cc2",
+    "methods": [
+      "32"
+    ],
+    "license": null,
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "SoftEtherVPN/SoftEtherVPN",
+    "aliases": [],
+    "revision": "b930bfa4cde79b63e582694a89aa0f33d0e2c2a4",
+    "methods": [
+      "33"
+    ],
+    "license": "Apache-2.0",
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "Psiphon-Labs/psiphon-tunnel-core",
+    "aliases": [],
+    "revision": "515c9365b86dda204e0759e870f2ba6690e043f4",
+    "methods": [
+      "34"
+    ],
+    "license": "GPL-3.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "quic-go/masque-go",
+    "aliases": [],
+    "revision": "e67cc7b192363ee6d29dde99f35280c7f3d56b89",
+    "methods": [
+      "35"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "quic-go/connect-ip-go",
+    "aliases": [],
+    "revision": "8a364108d90218932aab16612310265e1eb17acb",
+    "methods": [
+      "36"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "Psiphon-Inc/conduit",
+    "aliases": [],
+    "revision": "162d1ab4113a732675c28b1b42dc70ec49a41a21",
+    "methods": [
+      "44"
+    ],
+    "license": "GPL-3.0",
+    "language": "TypeScript",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "i2p/i2p.i2p",
+    "aliases": [],
+    "revision": "bcef5607326f4f63df9aac7bb491e4e28b9dfde9",
+    "methods": [
+      "45"
+    ],
+    "license": null,
+    "language": "Java",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "refraction-networking/conjure",
+    "aliases": [],
+    "revision": "3d8b86cfcc24e0245ccf60dda4f23d3cf5303dca",
+    "methods": [
+      "48"
+    ],
+    "license": "Apache-2.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "RsyncProject/rsync",
+    "aliases": [],
+    "revision": "61e00a2f09f026251a99475b21d2107a03d38b20",
+    "methods": [
+      "49"
+    ],
+    "license": null,
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "ceno-app/ceno-android",
+    "aliases": [],
+    "revision": "84e3cb9c687ab12d76951631b27ed16cb324cafe",
+    "methods": [
+      "50"
+    ],
+    "license": "MPL-2.0",
+    "language": "Kotlin",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "equalitie/ouinet",
+    "aliases": [],
+    "revision": "33f2f60077712df82d2e1e8f6cf6f465f301685c",
+    "methods": [
+      "50"
+    ],
+    "license": "MIT",
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "ipfs/kubo",
+    "aliases": [],
+    "revision": "8d5e17c3c12149831a3936ea711a51f54f3afead",
+    "methods": [
+      "51"
+    ],
+    "license": null,
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "qbittorrent/qBittorrent",
+    "aliases": [],
+    "revision": "a423f85fc6eac2907716615091979cdde6aa3d3e",
+    "methods": [
+      "52"
+    ],
+    "license": null,
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "kiwix/libkiwix",
+    "aliases": [],
+    "revision": "9ea17433bb5c77f22671783b55f90b53955846a1",
+    "methods": [
+      "53"
+    ],
+    "license": "GPL-3.0",
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "AdguardTeam/dnsproxy",
+    "aliases": [],
+    "revision": "14469f875a974fffc63f7725a6c43c7c5128f4a3",
+    "methods": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "license": "Apache-2.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "DNSCrypt/dnscrypt-proxy",
+    "aliases": [],
+    "revision": "7bee9aefba79494d9092c00935cd80389f76fb17",
+    "methods": [
+      "6",
+      "7"
+    ],
+    "license": "ISC",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "cloudflare/odoh-go",
+    "aliases": [],
+    "revision": "f39fa019b017510690599e895c20cd02ae138742",
+    "methods": [
+      "8"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": true,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "getdnsapi/stubby",
+    "aliases": [],
+    "revision": "72420c4c8aead11d5d24043532c87faa87cce46d",
+    "methods": [
+      "2"
+    ],
+    "license": "BSD-3-Clause",
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "aiortc/aioquic",
+    "aliases": [],
+    "revision": "3578b3d7e4b8e23ff16bffb38f04909f1151f3ab",
+    "methods": [
+      "4",
+      "13"
+    ],
+    "license": "BSD-3-Clause",
+    "language": "Python",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "nginx/nginx",
+    "aliases": [],
+    "revision": "2c612a9a887329d52f140ff912ddc13fdc4d06b4",
+    "methods": [
+      "19",
+      "49"
+    ],
+    "license": "BSD-2-Clause",
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "curl/curl",
+    "aliases": [],
+    "revision": "c81bdc07d1ea94fba33d81dd4e27ca11ca864bd7",
+    "methods": [
+      "3",
+      "9",
+      "10",
+      "12",
+      "13",
+      "14",
+      "16",
+      "17",
+      "18"
+    ],
+    "license": null,
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "NLnetLabs/unbound",
+    "aliases": [],
+    "revision": "e1a99ed411c2a78e704d16e79abb26405ab6e778",
+    "methods": [
+      "1",
+      "2",
+      "3"
+    ],
+    "license": "BSD-3-Clause",
+    "language": "C",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "DNSCrypt/doh-server",
+    "aliases": [],
+    "revision": "d225a3ccf6d1c6b18abef24a315ce2711f0ae039",
+    "methods": [
+      "3"
+    ],
+    "license": "MIT",
+    "language": "Rust",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "coredns/coredns",
+    "aliases": [],
+    "revision": "16061b8e581a72d0edb19e158335f4e10c359939",
+    "methods": [
+      "1",
+      "2",
+      "3"
+    ],
+    "license": "Apache-2.0",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "cloudflare/quiche",
+    "aliases": [],
+    "revision": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+    "methods": [
+      "13"
+    ],
+    "license": "BSD-2-Clause",
+    "language": "Rust",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "quic-go/quic-go",
+    "aliases": [],
+    "revision": "500c021cc0ba52bbf160df3d4ed27fe00d3c6587",
+    "methods": [
+      "13"
+    ],
+    "license": "MIT",
+    "language": "Go",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "klzgrad/naiveproxy",
+    "aliases": [],
+    "revision": "6acbded5dc48d0c5abcb08364c6bcdbf451329b1",
+    "methods": [
+      "17"
+    ],
+    "license": "BSD-3-Clause",
+    "language": "C++",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  },
+  {
+    "project": "guardianproject/orbot-android",
+    "aliases": [],
+    "revision": "6514d1b4f1826796944d727dc8cc6e3c254c10e4",
+    "methods": [
+      "37",
+      "39"
+    ],
+    "license": null,
+    "language": "Kotlin",
+    "archived": false,
+    "role": "Source project",
+    "date": "2026-12-24",
+    "status": "Untested revision"
+  }
+]

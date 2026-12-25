@@ -1,0 +1,31 @@
+{
+  "id": "59",
+  "name": "Format-transforming encryption",
+  "aliases": [
+    "FTE",
+    "LibFTE"
+  ],
+  "family": "Experimental transports",
+  "concept": "Research on representing protected messages within a specified format.",
+  "limits": "A matching format cannot establish delivery or prove which implementation produced a sample.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "LibFTE · USENIX 2014",
+      "https://pages.cs.wisc.edu/~rist/papers/fte-usenix2014.pdf"
+    ]
+  ],
+  "references": [
+    [
+      "LibFTE · USENIX 2014",
+      "https://pages.cs.wisc.edu/~rist/papers/fte-usenix2014.pdf"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

@@ -219,7 +219,7 @@ def probe(agent, client, site, protocol, state):
     agent.emit("probe", state=state, **event)
 
 
-def compare_tunnel(agent, client, state, key):
+def compare_tunnel(agent, client, state, key, repetition):
     if key == "direct":
         event, _, _ = request_start(agent, client, "restricted", "HTTP", state)
     else:
@@ -243,7 +243,10 @@ def compare_tunnel(agent, client, state, key):
             event["outcome"] = "timeout" if isinstance(exc, socket.timeout) else "connection-failed"
             event["detail"] = str(exc)[:160] or type(exc).__name__
         event.update(elapsed_ms=seconds(start), end_revision=agent.state.get("revision"))
-    agent.emit("tunnel", state=state, path=key, **event)
+    spec = state["tunnel"]
+    rep_id = f"{spec['comparison_id']}/{spec['batch_index']}/{state['step_id']}/{key}/{repetition}"
+    agent.emit("tunnel", state=state, path=key, repetition=repetition, repetition_id=rep_id,
+               attempt_id=state["run"] + "/" + event["request"], **event)
     return key != "direct" and event["outcome"] != "ok"
 
 
@@ -259,15 +262,23 @@ def repeated_probes(agent, client):
                 identity = (state["run"], state["step_id"])
                 if state.get("tunnel_ready") and identity != last_session:
                     last_session = identity
-                    jobs = [pool.submit(compare_tunnel, agent, client, state, key)
-                            for key in ("direct", *t.TUNNELS)]
+                    spec = state["tunnel"]
+                    skip = set(map(tuple, spec.get("skip", [])))
                     retrying = False
-                    for job in jobs:
-                        try:
-                            retrying |= job.result()
-                        except Exception as exc:
-                            retrying = True
-                            agent.emit("fault", state=state, detail=f"Tunnel probe failed: {type(exc).__name__}")
+                    for n in range(spec["first"], spec["first"] + spec["trials"]):
+                        if not active(agent, state["run"]) or agent.state.get("revision") != state["revision"]:
+                            break
+                        jobs = [pool.submit(compare_tunnel, agent, client, state, path, n)
+                                for path in ["direct", *spec["paths"]]
+                                if (state["step_id"], path, n) not in skip]
+                        for job in jobs:
+                            try:
+                                retrying |= job.result()
+                            except Exception as exc:
+                                retrying = True
+                                agent.emit("fault", state=state, detail=f"Tunnel probe failed: {type(exc).__name__}")
+                        # Never overlap the same peer's attribution windows.
+                        time.sleep(.025)
                     if retrying:
                         agent.expired_batch = (state["run"], state["revision"])
                 time.sleep(.1)

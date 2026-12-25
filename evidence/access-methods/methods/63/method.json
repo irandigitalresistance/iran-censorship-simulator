@@ -1,0 +1,28 @@
+{
+  "id": "63",
+  "name": "Collage",
+  "aliases": [],
+  "family": "Content delivery",
+  "concept": "An asynchronous publication and retrieval system studied with public content services.",
+  "limits": "Validate retrieved content separately from service reachability. Timing and moderation are outside the model.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "Collage · SIGCOMM 2010",
+      "https://conferences.sigcomm.org/sigcomm/2010/papers/sigcomm/p471.pdf"
+    ]
+  ],
+  "references": [
+    [
+      "Collage · SIGCOMM 2010",
+      "https://conferences.sigcomm.org/sigcomm/2010/papers/sigcomm/p471.pdf"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

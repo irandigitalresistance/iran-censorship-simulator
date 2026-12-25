@@ -1,0 +1,33 @@
+{
+  "id": "43",
+  "name": "meek and CDN-mediated relays",
+  "family": "Relay networks",
+  "concept": "Historically used shared web or CDN infrastructure as part of the path to a relay.",
+  "limits": "Availability depends on the participating infrastructure and its routing rules. Providers can restrict historical domain-fronting behavior across accounts.",
+  "grade": "Telemetry",
+  "scope": "10, 19 and 25 June 2025 · national figures during shutdown and recovery. ISP unknown.",
+  "note": "For meek, the estimated range went from 17–21 to 0 and then 164–174. The zero concerns the observed system only. No conclusion extends to unrelated CDN relays. Earlier 2022 estimates carry known reporting concerns.",
+  "sources": [],
+  "aliases": [
+    "meek and CDN-mediated relays"
+  ],
+  "references": [
+    [
+      "Tor Project transport documentation",
+      "https://support.torproject.org/tor-browser/circumvention/unblocking-tor/"
+    ],
+    [
+      "CloudFront routing policy",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html"
+    ],
+    [
+      "Lyrebird source package",
+      "https://packages.debian.org/source/sid/lyrebird"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

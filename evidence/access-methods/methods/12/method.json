@@ -1,0 +1,34 @@
+{
+  "id": "12",
+  "name": "Happy Eyeballs",
+  "family": "Transport and addressing",
+  "concept": "Try available IPv6 and IPv4 candidates so that a working address family can serve a connection when the other stalls.",
+  "limits": "Requires usable addresses and a reachable path on at least one family. A different family can still share the same underlying restriction.",
+  "grade": "Unverified",
+  "scope": "22–29 September 2022 · Irancell during IPv6 disruptions.",
+  "note": "IPv6 connection failures were observed. The study does not match those failures to successful IPv4 retries by the same client. A provider and date for successful automatic fallback remain unknown.",
+  "sources": [
+    [
+      "Joint measurement report",
+      "https://ooni.org/post/2022-iran-technical-multistakeholder-report/"
+    ]
+  ],
+  "aliases": [
+    "Happy Eyeballs"
+  ],
+  "references": [
+    [
+      "RFC 8305",
+      "https://www.rfc-editor.org/rfc/rfc8305.html"
+    ],
+    [
+      "curl implementation notes",
+      "https://github.com/curl/everything-curl/blob/master/usingcurl/connections/happy.md"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Selected path",
+    "Service"
+  ]
+}

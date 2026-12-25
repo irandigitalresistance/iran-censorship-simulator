@@ -1,0 +1,30 @@
+{
+  "id": "17",
+  "name": "HTTPS proxy",
+  "family": "Application proxies",
+  "concept": "TLS protects the client-to-proxy exchange. A tunneled HTTPS request can also authenticate the destination through a separate TLS session.",
+  "limits": "The client has to trust and reach the proxy. The proxy handles tunnel metadata while the final service remains responsible for the application response.",
+  "grade": "Reported",
+  "scope": "10 January 2023 · Iranian network unspecified, suspected UDP restrictions.",
+  "note": "One user reported that the HTTPS mode of NaïveProxy worked while its QUIC mode failed. No matched test logs or evidence about unrelated HTTPS proxies were provided. This is the same account as method 16.",
+  "sources": [
+    [
+      "Mode comparison",
+      "https://github.com/net4people/bbs/issues/181#issuecomment-1377413369"
+    ]
+  ],
+  "aliases": [
+    "HTTPS proxy"
+  ],
+  "references": [
+    [
+      "libcurl proxy documentation",
+      "https://github.com/curl/curl/blob/master/docs/libcurl/opts/CURLOPT_PROXY.md"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

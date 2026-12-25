@@ -1,0 +1,38 @@
+{
+  "id": "36",
+  "name": "MASQUE CONNECT-IP",
+  "family": "Network tunnels",
+  "concept": "Carry IP packets through a compatible HTTP proxy.",
+  "limits": "There must be a working HTTP connection, proxy authorization and onward IP routing. Its scope is IP forwarding through the proxy.",
+  "grade": "Unverified",
+  "scope": "November 2024 discussion of WARP in Iran. Provider and test date unknown.",
+  "note": "The same report does not document CONNECT-IP negotiation and subsequent IP traffic. Neither a generic WARP connection nor the label MASQUE identifies this specific method.",
+  "sources": [
+    [
+      "Discussion",
+      "https://github.com/net4people/bbs/issues/418#issuecomment-2469233213"
+    ],
+    [
+      "RFC 9484",
+      "https://www.rfc-editor.org/rfc/rfc9484.html"
+    ]
+  ],
+  "aliases": [
+    "MASQUE CONNECT-IP"
+  ],
+  "references": [
+    [
+      "RFC 9484",
+      "https://www.rfc-editor.org/rfc/rfc9484.html"
+    ],
+    [
+      "connect-ip-go source",
+      "https://github.com/quic-go/connect-ip-go"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

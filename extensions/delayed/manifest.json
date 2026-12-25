@@ -1,0 +1,7 @@
+{
+  "id":"delayed", "api":1, "version":"1.0", "kind":"simulator",
+  "title":"Delayed delivery · abstract paper model",
+  "input":"synthetic-series-v1", "output":"delivery-model-v1",
+  "methods":["63","64"], "permissions":[],
+  "limits":{"memory_mib":64,"cpu":0.25}
+}

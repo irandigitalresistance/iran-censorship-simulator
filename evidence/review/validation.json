@@ -1,0 +1,35 @@
+[
+  {
+    "trials": 1,
+    "planned": 50,
+    "valid": 50,
+    "passed": 35,
+    "failed": 15,
+    "excluded": 0,
+    "missing": 0,
+    "sample_traces": 1,
+    "export_matches": true
+  },
+  {
+    "trials": 5,
+    "planned": 250,
+    "valid": 250,
+    "passed": 175,
+    "failed": 75,
+    "excluded": 0,
+    "missing": 0,
+    "sample_traces": 5,
+    "export_matches": true
+  },
+  {
+    "trials": 10,
+    "planned": 500,
+    "valid": 500,
+    "passed": 350,
+    "failed": 150,
+    "excluded": 0,
+    "missing": 0,
+    "sample_traces": 10,
+    "export_matches": true
+  }
+]

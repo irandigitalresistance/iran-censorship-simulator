@@ -14,7 +14,7 @@ Open [the local dashboard](http://127.0.0.1:8090). Wait for all 18 containers, c
 
 Open **Providers** to choose named networks, review dated observations and add locations. Open **Methods** to see the research behind each observable effect, compare normal and affected requests and open a demonstration. **History** filters the sources by period and provider. Open an incident to play a sequence with persistent connections or record one historical condition from a fresh start.
 
-Open [Access methods](http://127.0.0.1:8090/#access) for the historical review of 54 methods. Choose a provider, a sample day or inclusive date range, and a network condition. Select a method and expand a result to see its test criterion, counts, time windows and sources. **With failures** includes mixed samples. **Measured** restricts the view to tests and studies. The [research notes](evidence/access-methods/iran-samples.md) explain gaps in coverage. Viewing the archive runs no network experiments.
+Open [Access methods](http://127.0.0.1:8090/#access) for 67 documented methods, including the original 54 historical entries. The source library indexes 2,905 records. Search leads and project metadata are separate from tested software. Choose a provider, a sample day or inclusive date range, and a network condition. Select a method and expand a result to see its test criterion, counts, time windows and sources. **With failures** includes mixed samples. **Measured** restricts the view to tests and studies. The [research notes](evidence/access-methods/iran-samples.md) explain gaps in coverage. Viewing the archive runs no network experiments.
 
 Closing the launcher leaves the lab and recordings running. To stop the lab, finish any active recording, close the launcher and run the stop command.
 
@@ -56,9 +56,17 @@ python3 -m lab providers start --port 8093 --prefix 10.214 --project filtering-p
 2. Select **Record simulated case**. During the experiment, choose HTTPS and the restricted site. Follow a Shatel request to the unexpected DNS answer, an Irancell request to the TLS reset, and an MCI request to the TCP timeout. Add MobinNet before the run to include its clients.
 3. Open an affected request in the live or saved view to see the failed stage, the local rule, and the frame references. Compare the same provider and location during baseline and recovery in **Saved experiments**. [Published OONI comparison](https://ooni.org/post/2025-iran-censorship-womens-rights/)
 
+## Research workspace
+
+The [review log and validation report](evidence/review/README.md) cover the search, screening gaps and isolated experiments. The catalog links methods to source revisions, public evidence and labeled models. A panel such as 3x-ui can use the same engine as another tool. The current network comparison measures the installed Xray build. It leaves management-panel compatibility unverified.
+
+In **Access methods**, use **All lab coverage** to filter by the most detailed exercise installed for each method. Four methods have a network comparison and two have an offline timing model. All 67 have checklists. A checklist only assesses the observations you enter. Open **Source library** and select **Papers linked to methods** to navigate from an indexed publication to its reading notes and methods.
+
+See the [extension guide](extensions/README.md) to add method records, independent offline simulators, analysis workers or dashboard panels.
+
 ## Compare tunnels
 
-Open [Tunnels](http://127.0.0.1:8090/#tunnels), choose a client network and select **Run comparison**. Choose **All conditions** for ten stages or one condition for a baseline, a change and recovery. Each stage starts after the nodes acknowledge the policy. The default comparison uses five seconds per stage, plus setup and capture time.
+Open [Tunnels](http://127.0.0.1:8090/#tunnels), choose a client network and select **Run comparison**. Choose **All conditions** for ten stages or one condition for a baseline, a change and recovery. Each stage starts after the nodes acknowledge the policy. The default comparison schedules five repetitions per cell. Each stage lasts at least five seconds by default and can extend to finish pending checks.
 
 To upgrade an older running lab, finish any recording, close the launcher, run `python3 -m lab providers stop` and then `python3 -m lab providers start`. This rebuilds the node image and keeps the recording directory. Use the same port, project and data directory settings as before.
 
@@ -74,7 +82,22 @@ The lab uses [Xray-core](https://github.com/XTLS/Xray-core) directly, the engine
 
 The tunneled paths use fixed lab addresses. With the synthetic DNS error or destination address block, only the direct path should fail. Blocking the relay should leave only the direct path working. Each individual port drop should affect one path. Removing both outside routes should interrupt all five. The results describe synthetic conditions. A port drop gives no evidence that a provider recognizes the protocol by inspecting its payload.
 
-Each cell reports one request. A pass requires HTTP 200 and a matching unique response token. Select a result to see the elapsed time, filter decisions and capture frame numbers. The trace matches the outer connection by client address, relay port and time window. The destination exchange uses the token. Allow a moment for the capture index to catch up during a run. Background downloads pause during a comparison. **Saved experiments** reopens the matrix and provides a ZIP export.
+Each cell reports the number of successes among valid trials. Select it to open individual requests. Missing and excluded checks stay visible. A pass requires HTTP 200 and a matching unique response token. Select a result to see the elapsed time, filter decisions and capture frame numbers. The trace matches the outer connection by client address, relay port and time window. The destination exchange uses the token. Allow a moment for the capture index to catch up during a run. Background downloads pause during a comparison. **Saved experiments** reopens the matrix and provides a ZIP export.
+
+### Run a repeatable comparison
+
+The dashboard and CLI share the same loopback coordinator. Preview the estimated time, allocated CPU and memory, and recording space. Automatic grouping uses the reviewed concurrency limit and the remaining recording space. The CLI also accepts ordered paths, a parallel group size and a batch size.
+
+~~~sh
+python3 -m lab compare preview --trials 5
+python3 -m lab compare start --condition dns --trials 5 --parallel 2
+python3 -m lab compare list
+python3 -m lab compare status RUN_ID
+python3 -m lab compare series RUN_ID
+python3 -m lab compare export RUN_ID --output recording.zip
+~~~
+
+Use `stop RUN_ID` and `resume RUN_ID` under the same command. Each recording has its own ZIP. Use **Batch recordings and attempts** for earlier batches and interrupted attempts. The per-recording summary includes direct requests, baseline and recovery. The series summary combines experimental trials from all batches, counting each trial once. The capture allowance is shared across experiments. When the next batch cannot fit, earlier recordings stay intact.
 
 ### Open a shell on any node
 
@@ -194,7 +217,7 @@ docker compose exec -T client-a-north python -m lab verify client-a-north
 
 The topology generator reads the default roster in lab/topology.py and the shared provider catalog in volunteer/networks.json. After editing it, regenerate the checked-in definition with python3 scripts/compose.py and recheck aggregate resource limits.
 
-With Playwright and Chromium installed, set `LAB_BROWSER_URL` to an idle test lab and run `LAB_BROWSER_RUN_TUNNELS=1 node tests/browser_filtering.js`. This opt-in test creates a full comparison, checks each of the 50 results and opens packet traces before and after reload.
+With Playwright and Chromium installed, set `LAB_BROWSER_URL` to an idle test lab and run `LAB_BROWSER_RUN_TUNNELS=1 node tests/browser_filtering.js`. This opt-in test creates a single-repetition comparison, checks each of the 50 results and opens packet traces before and after reload.
 
 Use a distinct project, data directory, port and private prefix for local failure tests. The example below uses 10.204 if that prefix is free.
 

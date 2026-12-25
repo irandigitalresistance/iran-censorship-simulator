@@ -678,6 +678,9 @@ async function openTrace(run, event) {
     try {
       const related = await api("/api/runs/" + run + "/trace?" + query);
       details = related.length ? related : details;
+      if (details.some(row=>row.trace_quality==="ambiguous")) {
+        $("trace-meta").textContent += " · Overlapping requests. Packet attribution is uncertain.";
+      }
     } catch (error) {
       message(error.message, true);
     }

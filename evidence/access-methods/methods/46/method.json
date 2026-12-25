@@ -1,0 +1,30 @@
+{
+  "id": "46",
+  "name": "Alternate access provider",
+  "family": "Alternate links and content delivery",
+  "concept": "Use a separate mobile or fixed-line provider whose route remains available.",
+  "limits": "Providers can share upstream links or restrictions. Coverage depends on the location, provider and time.",
+  "grade": "Telemetry",
+  "scope": "22–28 September 2022 · evening mobile interruptions on Irancell, MCI and RighTel, with TCI fixed service observed.",
+  "note": "Higher fixed-line traffic coincided with mobile outages. This supports partial availability on another access network. No paired observation identifies users who switched providers and completed the same request.",
+  "sources": [
+    [
+      "Joint report, figures 5–6",
+      "https://ooni.org/post/2022-iran-technical-multistakeholder-report/"
+    ]
+  ],
+  "aliases": [
+    "Alternate access provider"
+  ],
+  "references": [
+    [
+      "Comparative Iran outage study",
+      "https://ooni.org/post/2022-iran-technical-multistakeholder-report/"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Access network",
+    "Outside service"
+  ]
+}

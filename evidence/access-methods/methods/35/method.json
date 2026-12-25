@@ -1,0 +1,38 @@
+{
+  "id": "35",
+  "name": "MASQUE CONNECT-UDP",
+  "family": "Network tunnels",
+  "concept": "Carry an application UDP flow through a compatible HTTP proxy.",
+  "limits": "The client needs a usable HTTP path to the proxy. The proxy needs its own UDP path to the destination.",
+  "grade": "Unverified",
+  "scope": "November 2024 discussion of WARP in Iran. Provider and test date unknown.",
+  "note": "A secondhand claim about MASQUE does not identify a successful CONNECT-UDP exchange or delivery to its UDP destination. A qualifying Iranian session remains unverified.",
+  "sources": [
+    [
+      "Discussion",
+      "https://github.com/net4people/bbs/issues/418#issuecomment-2469233213"
+    ],
+    [
+      "RFC 9298",
+      "https://www.rfc-editor.org/rfc/rfc9298.html"
+    ]
+  ],
+  "aliases": [
+    "MASQUE CONNECT-UDP"
+  ],
+  "references": [
+    [
+      "RFC 9298",
+      "https://www.rfc-editor.org/rfc/rfc9298.html"
+    ],
+    [
+      "masque-go source",
+      "https://github.com/quic-go/masque-go"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

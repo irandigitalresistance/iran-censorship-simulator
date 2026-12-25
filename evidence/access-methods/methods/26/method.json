@@ -1,0 +1,30 @@
+{
+  "id": "26",
+  "name": "Telegram MTProxy",
+  "family": "Application proxies",
+  "concept": "A proxy for Telegram's MTProto app traffic.",
+  "limits": "It requires a reachable, compatible proxy and onward access to Telegram. Its reachability describes a Telegram path.",
+  "grade": "Reported",
+  "scope": "30 May 2019 · Iran following the 2018 Telegram ban, carriers unknown.",
+  "note": "The Center for Human Rights in Iran described use of MTProto proxies to reach Telegram. It did not publish provider-specific session counts, independent message tests or verification of the deployed server implementation.",
+  "sources": [
+    [
+      "CHRI report",
+      "https://iranhumanrights.org/2019/05/why-is-the-iranian-government-aiding-the-development-of-a-censorship-circumvention-tool/"
+    ]
+  ],
+  "aliases": [
+    "Telegram MTProxy"
+  ],
+  "references": [
+    [
+      "Telegram MTProxy source",
+      "https://github.com/TelegramMessenger/MTProxy"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

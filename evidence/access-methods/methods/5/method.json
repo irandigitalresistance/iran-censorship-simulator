@@ -1,0 +1,34 @@
+{
+  "id": "5",
+  "name": "DNS over DTLS",
+  "family": "DNS resolution",
+  "concept": "Carry DNS messages over Datagram TLS.",
+  "limits": "An experimental specification. It needs compatible software and reachable datagram transport. Availability is deployment-specific.",
+  "grade": "Unverified",
+  "scope": "Iranian provider, date and working conditions unknown.",
+  "note": "The March 2025 study found no supporting resolver in its tested set. DTLS used inside other products does not establish a DNS lookup over DTLS.",
+  "sources": [
+    [
+      "Resolver support study",
+      "https://www.petsymposium.org/foci/2026/foci-2026-0001.pdf#page=6"
+    ],
+    [
+      "RFC 8094",
+      "https://www.rfc-editor.org/rfc/rfc8094.html"
+    ]
+  ],
+  "aliases": [
+    "DNS over DTLS"
+  ],
+  "references": [
+    [
+      "RFC 8094",
+      "https://www.rfc-editor.org/rfc/rfc8094.html"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

@@ -147,6 +147,21 @@ class Store:
                 "SELECT * FROM runs WHERE ? OR NOT COALESCE(json_extract(config, '$.trial'),0) "
                 "ORDER BY start_ms DESC LIMIT 100", (include_trials,))]
 
+    def comparisons(self, *, start=0, limit=30):
+        with self.lock:
+            rows = self.db.execute("""SELECT * FROM runs WHERE json_type(config, '$.tunnel')='object'
+                AND NOT COALESCE(json_extract(config,'$.trial'),0)
+                ORDER BY start_ms DESC,id DESC LIMIT ? OFFSET ?""", (limit, start))
+            return [self.hydrate(row) for row in rows]
+
+    def comparison_history(self, series):
+        # Pull only the index fields. Saved topologies can be much larger than the trial summary.
+        with self.lock:
+            rows = self.db.execute("""SELECT id,status,json_extract(config,'$.comparison.index') AS batch
+                FROM runs WHERE json_extract(config,'$.comparison.id')=?
+                AND NOT COALESCE(json_extract(config,'$.trial'),0) ORDER BY start_ms DESC,id DESC""", (series,))
+            return [dict(id=r["id"], status=r["status"], index=r["batch"]) for r in rows]
+
     def run(self, key):
         with self.lock:
             row = self.db.execute("SELECT * FROM runs WHERE id=?", (key,)).fetchone()
@@ -317,8 +332,7 @@ class Store:
         if not keys:
             return []
         if values.get("request"):
-            # One probe per dedicated relay port per stage. Include all captured
-            # connection attempts in that window, even if the handshake failed.
+            # Match one repetition. Never attach a neighboring attempt by port alone.
             with self.lock:
                 row = self.db.execute(
                     "SELECT * FROM events WHERE run=? AND kind='tunnel' AND request=? LIMIT 1",
@@ -329,6 +343,18 @@ class Store:
                         if check.get(field) and check[field] not in keys:
                             keys.append(check[field])
                     if check.get("relay_port"):
+                        others = self.db.execute(
+                            "SELECT * FROM events WHERE run=? AND kind='tunnel' AND request!=? AND step_id=?",
+                            (run, check["request"], check.get("step_id")))
+                        for other in others:
+                            row = self.row_event(other)
+                            if (row.get("relay_port") == check["relay_port"] and
+                                    row.get("source") == check["source"] and
+                                    row.get("started_ms",0) <= check["time_ms"]+1 and
+                                    row["time_ms"] >= check["started_ms"]-1):
+                                return [check | {"trace_quality":"ambiguous", "detail":"Overlapping requests"}]
+                        timeline_bounds = (check["started_ms"]-1,check["time_ms"]+1)
+                        values = dict(values, since_ms=timeline_bounds[0], until_ms=timeline_bounds[1])
                         outer = f"{check['source']}:%>{check['relay']}:{check['relay_port']}"
                         keys.extend(item[0] for item in self.db.execute(
                             "SELECT DISTINCT flow FROM events WHERE run=? AND kind='packet' "
@@ -403,6 +429,26 @@ class Store:
         return {"probes": grouped, "decisions": decisions, "sessions": sessions, "timeline": timeline,
                 "ingest_p95_ms": delay[int((len(delay) - 1) * .95)] if delay else None,
                 "packets": self.packet_counts(run)}
+
+    def export_captures(self, run, manifest):
+        """Check finished segments before sending response headers, including rotated files."""
+        directory = self.directory(run) / "captures"
+        items = {}
+        for record in manifest.get("captures", []):
+            name = record["name"]
+            if not re.fullmatch(r"[a-zA-Z0-9_-]+[.]pcap", name) or name in items:
+                raise ValueError("Invalid capture filename in recording manifest")
+            file = directory / name
+            if file.is_symlink() or not file.is_file() or file.stat().st_size != record["bytes"]:
+                raise ValueError(f"Missing or incomplete capture {name}. Export stopped.")
+            items[name] = (file, record.get("sha256"))
+        # Interrupted runs may also contain unfinished segments that were never indexed.
+        if not items or manifest["run"]["status"] != "complete":
+            if directory.is_dir():
+                for path in directory.iterdir():
+                    if path.suffix == ".pcap" and not path.is_symlink() and path.is_file():
+                        items.setdefault(path.name, (path, None))
+        return list(items.values())
 
     def export_events(self, run, stream):
         cursor = 0

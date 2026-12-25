@@ -1,0 +1,38 @@
+{
+  "id": "13",
+  "name": "HTTP/3 fallback",
+  "family": "Transport and addressing",
+  "concept": "A client can use TCP-based HTTP when it cannot establish the QUIC connection for HTTP/3.",
+  "limits": "Both the origin and a usable TCP path must support the fallback. The practical outcome can be slower setup or full success on the second transport.",
+  "grade": "Unverified",
+  "scope": "31 December 2025 · Irancell. 1–3 January 2026 · TCI, before the wider outage.",
+  "note": "Cloudflare observed HTTP/3’s share falling from peaks around 40% to roughly 5% or below. Other HTTP versions were still visible. No paired requests establish that the same failed transaction completed via fallback.",
+  "sources": [
+    [
+      "Cloudflare protocol observations",
+      "https://blog.cloudflare.com/iran-protests-internet-shutdown/"
+    ]
+  ],
+  "aliases": [
+    "HTTP/3 fallback"
+  ],
+  "references": [
+    [
+      "RFC 9114",
+      "https://www.rfc-editor.org/rfc/rfc9114.html#section-3.1"
+    ],
+    [
+      "curl HTTP/3 notes",
+      "https://github.com/curl/curl/blob/master/docs/HTTP3.md"
+    ],
+    [
+      "aioquic source",
+      "https://github.com/aiortc/aioquic"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Selected path",
+    "Service"
+  ]
+}

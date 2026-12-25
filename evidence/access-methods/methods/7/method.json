@@ -1,0 +1,38 @@
+{
+  "id": "7",
+  "name": "Anonymized DNSCrypt",
+  "family": "DNS resolution",
+  "concept": "Use an intermediate relay to forward an encrypted DNSCrypt query. The resolver sees the relay as its network peer.",
+  "limits": "Both hops must be usable. The privacy design depends on the relay and resolver having separate views of the exchange.",
+  "grade": "Unverified",
+  "scope": "Iranian provider, date and working conditions unknown.",
+  "note": "The account for method 6 did not identify a DNSCrypt relay. I found no Iran-specific observation showing both the relay exchange and a successful answer.",
+  "sources": [
+    [
+      "Protocol distinction",
+      "https://github.com/DNSCrypt/dnscrypt-protocol"
+    ],
+    [
+      "scope of the account",
+      "https://github.com/net4people/bbs/issues/153#issuecomment-1312425599"
+    ]
+  ],
+  "aliases": [
+    "Anonymized DNSCrypt"
+  ],
+  "references": [
+    [
+      "Protocol source",
+      "https://github.com/DNSCrypt/dnscrypt-protocol"
+    ],
+    [
+      "dnscrypt-proxy source",
+      "https://github.com/DNSCrypt/dnscrypt-proxy"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

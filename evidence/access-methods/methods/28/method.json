@@ -1,0 +1,34 @@
+{
+  "id": "28",
+  "name": "AmneziaWG",
+  "family": "Network tunnels",
+  "concept": "A WireGuard-derived VPN with changes to its observable traffic characteristics.",
+  "limits": "Requires compatible versions at both ends and a reachable UDP path. The project documentation describes the design.",
+  "grade": "Telemetry",
+  "scope": "January 2026 shutdown · Amnezia Free, national. Operator mentions Irancell and MCI as restrictive.",
+  "note": "The operator describes using AmneziaWG. Active connections fell to nearly zero by 10 January, with some returning roughly ten days later. The report gives no success count for either named carrier or separate protocol trial.",
+  "sources": [
+    [
+      "Amnezia retrospective",
+      "https://amnezia.org/blog/internet-censorship-in-iran-q1-2026-and-forecast"
+    ]
+  ],
+  "aliases": [
+    "AmneziaWG"
+  ],
+  "references": [
+    [
+      "AmneziaWG documentation",
+      "https://docs.amnezia.org/documentation/amnezia-wg/"
+    ],
+    [
+      "AmneziaWG Go source",
+      "https://github.com/amnezia-vpn/amneziawg-go"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

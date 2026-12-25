@@ -1,0 +1,38 @@
+{
+  "id": "39",
+  "name": "Tor bridges",
+  "family": "Relay networks",
+  "concept": "Use an entry relay outside the public directory of ordinary relays.",
+  "limits": "Bridge availability and a working path to that bridge are prerequisites. Its transport and method of distribution are distinct pieces.",
+  "grade": "Telemetry",
+  "scope": "June 2025 and January 2026 outages · national estimates. TCI named in January feedback.",
+  "note": "Bridges reported some activity even on 19 June and 12 January. Tor support reported serious regional variation and very limited success on TCI in January. The TCI accounts do not identify a transport. Snowflake-specific measurements appear under 41.",
+  "sources": [
+    [
+      "June feedback",
+      "https://forum.torproject.org/t/tor-project-user-support-report-for-june-2025/19840"
+    ],
+    [
+      "January feedback",
+      "https://forum.torproject.org/t/tor-project-user-support-report-for-january-2026/21221"
+    ]
+  ],
+  "aliases": [
+    "Tor bridges"
+  ],
+  "references": [
+    [
+      "Tor bridge architecture",
+      "https://spec.torproject.org/intro/"
+    ],
+    [
+      "Tor bridge distribution project",
+      "https://blog.torproject.org/making-connections-from-bridgedb-to-rdsys/"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

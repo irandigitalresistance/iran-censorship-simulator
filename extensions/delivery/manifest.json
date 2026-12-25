@@ -1,0 +1,5 @@
+{
+  "id": "delivery", "api": 1, "version":"1.0", "kind":"panel",
+  "title":"Response time by path", "input":"delivery-v1", "output":"html",
+  "permissions":["aggregate-results"], "limits":{"rows":64}
+}

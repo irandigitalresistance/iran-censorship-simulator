@@ -1,0 +1,29 @@
+{
+  "id": "18",
+  "name": "SOCKS5",
+  "family": "Application proxies",
+  "concept": "A relay opens TCP streams or relays UDP on behalf of an application. A client can request a destination by name or address.",
+  "limits": "Name resolution can occur on different sides of the relay. The application or a negotiated protection mechanism supplies privacy for the forwarded data.",
+  "grade": "Unverified",
+  "scope": "24 September 2022 and other sample days · TCI, Irancell and others, across several restrictions.",
+  "note": "A local SOCKS5 interface appears in all 1,375 qualifying Psiphon fetches on IR-registered networks. TCI had 131/139 Psiphon positives on 24 September. The external service was Psiphon. A standalone SOCKS5 path across the filter remains unverified.",
+  "sources": [],
+  "aliases": [
+    "SOCKS5"
+  ],
+  "references": [
+    [
+      "RFC 1928",
+      "https://www.rfc-editor.org/rfc/rfc1928.html"
+    ],
+    [
+      "libcurl proxy documentation",
+      "https://github.com/curl/curl/blob/master/docs/libcurl/opts/CURLOPT_PROXY.md"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

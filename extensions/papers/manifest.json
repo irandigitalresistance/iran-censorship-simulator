@@ -1,0 +1,17 @@
+{
+  "id":"papers", "api":1, "version":"1.1", "kind":"model",
+  "title":"Published behavior · evidence checks",
+  "input":"observations-v1", "output":"assessment-v1",
+  "limits":{"rows":128}, "permissions":[],
+  "models":{
+    "55":["TLS name and intended authority recorded","Observed names differ","Authenticated origin response verified"],
+    "58":["Distinct names documented","Intermediary routing observed","Origin response verified"],
+    "61":["Station on the measured path","Station participation recorded","Origin response verified"],
+    "62":["Participating network present","Station participation recorded","Origin response verified"],
+    "63":["Publication observed","Copy retrieved","Content verified"],
+    "64":["Carrier delivery observed","Reply received","Content verified"],
+    "65":["Audio channel available","Payload delivery observed","Content verified"],
+    "66":["Volunteer available","Session established","Application response verified"],
+    "67":["Relay contacted","Gateway processed request","Application response verified"]
+  }
+}

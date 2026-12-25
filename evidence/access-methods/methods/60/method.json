@@ -1,0 +1,28 @@
+{
+  "id": "60",
+  "name": "ScrambleSuit",
+  "aliases": [],
+  "family": "Experimental transports",
+  "concept": "A historical experimental pluggable transport described in the literature.",
+  "limits": "A successful session alone cannot establish that the specific transport was used.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "ScrambleSuit paper",
+      "https://arxiv.org/abs/1305.3199"
+    ]
+  ],
+  "references": [
+    [
+      "ScrambleSuit paper",
+      "https://arxiv.org/abs/1305.3199"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

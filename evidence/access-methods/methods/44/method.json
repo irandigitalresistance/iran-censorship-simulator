@@ -1,0 +1,34 @@
+{
+  "id": "44",
+  "name": "Psiphon Conduit",
+  "family": "Relay networks",
+  "concept": "Use a volunteer station as an intermediary on the way to a Psiphon server.",
+  "limits": "The client must reach a station, and the station must have onward connectivity to Psiphon. The station and the Psiphon server perform different roles.",
+  "grade": "Telemetry",
+  "scope": "January 2026 · Iran-wide Psiphon service during disruption and recovery. ISP unknown.",
+  "note": "Psiphon attributed nearly half its bandwidth into Iran to Conduit stations as the response expanded. The 30 January daily user figure covers all Psiphon paths. Per-provider outcomes and the fraction of sessions completing requests through Conduit are unknown.",
+  "sources": [
+    [
+      "Psiphon retrospective",
+      "https://blog.psiphon.ca/en/regions/Iran/"
+    ]
+  ],
+  "aliases": [
+    "Psiphon Conduit"
+  ],
+  "references": [
+    [
+      "Conduit design",
+      "https://conduit.psiphon.ca/en/faq"
+    ],
+    [
+      "Conduit source",
+      "https://github.com/Psiphon-Inc/conduit"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

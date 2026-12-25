@@ -1,0 +1,34 @@
+{
+  "id": "25",
+  "name": "Signal TLS Proxy",
+  "family": "Application proxies",
+  "concept": "A relay published by Signal for Signal app traffic.",
+  "limits": "A reachable proxy can help the app connect to Signal. Its service scope is Signal, and app-level delivery still depends on the service.",
+  "grade": "Reported",
+  "scope": "September–October 2022 · Iranian users during messaging restrictions, carriers undisclosed.",
+  "note": "An operator reported active Iranian connections and positive user feedback. Others described failures and inability to obtain registration messages. A proxy connection alone leaves new-account activation and message delivery unresolved.",
+  "sources": [
+    [
+      "Signal project",
+      "https://signal.org/blog/run-a-proxy/"
+    ],
+    [
+      "conflicting accounts",
+      "https://www.reddit.com/r/signal/comments/xrxvpm/"
+    ]
+  ],
+  "aliases": [
+    "Signal TLS Proxy"
+  ],
+  "references": [
+    [
+      "Signal TLS Proxy source",
+      "https://github.com/signalapp/Signal-TLS-Proxy"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

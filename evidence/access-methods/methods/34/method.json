@@ -1,0 +1,34 @@
+{
+  "id": "34",
+  "name": "Psiphon",
+  "family": "Network tunnels",
+  "concept": "Use a managed proxy network with multiple ways to establish a tunnel.",
+  "limits": "A result depends on the client version, available transports, and reachable servers. OONI's experiment measures bootstrap and a resource fetch, with sustained use left unmeasured.",
+  "grade": "Measured",
+  "scope": "24 September 2022 · mobile curfews. 18 June 2025 · shutdown began. 27 May 2026 · partial restoration.",
+  "note": "Psiphon fetched its test page on Irancell 58/58, TCI 131/139 and MCI 2/6 in September. On 18 June, 6 of 7 RighTel tests succeeded. All seven started before the traffic collapse. TCI recorded 2/3 that day, including one late success. No qualifying data on 19 June. In May 2026 TCI had 16/77, MCI 2/16 and Irancell 1/16.",
+  "sources": [
+    [
+      "OONI test",
+      "https://ooni.org/nettest/psiphon/"
+    ]
+  ],
+  "aliases": [
+    "Psiphon"
+  ],
+  "references": [
+    [
+      "Psiphon tunnel-core source",
+      "https://github.com/Psiphon-Labs/psiphon-tunnel-core"
+    ],
+    [
+      "OONI test description",
+      "https://ooni.org/nettest/psiphon"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "33",
+  "name": "SoftEther VPN",
+  "family": "Network tunnels",
+  "concept": "A VPN implementation with its own TLS-based transport and support for other VPN protocols.",
+  "limits": "Its behavior depends on which protocol is selected, whether the server is reachable, and the route available at the exit.",
+  "grade": "Reported",
+  "scope": "24 September and 25 October 2022 · Iran during protests, carrier names unavailable.",
+  "note": "A project issue reported working SoftEther connections. A separate account concerned SoftEther’s SSTP mode. These accounts involve different protocol modes and lack independent measurements.",
+  "sources": [
+    [
+      "September issue",
+      "https://github.com/SoftEtherVPN/SoftEtherVPN/issues/1663"
+    ],
+    [
+      "October account",
+      "https://github.com/net4people/bbs/issues/146"
+    ]
+  ],
+  "aliases": [
+    "SoftEther VPN"
+  ],
+  "references": [
+    [
+      "SoftEther project",
+      "https://www.softether.org/"
+    ],
+    [
+      "SoftEther source",
+      "https://github.com/SoftEtherVPN/SoftEtherVPN"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

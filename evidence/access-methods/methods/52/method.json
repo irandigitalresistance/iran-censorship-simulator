@@ -1,0 +1,34 @@
+{
+  "id": "52",
+  "name": "Peer-distributed files with BitTorrent",
+  "family": "Alternate links and content delivery",
+  "concept": "Obtain published file pieces from multiple peers.",
+  "limits": "Peers must have the needed pieces and be reachable. A successful transfer establishes delivery of the file.",
+  "grade": "Unverified",
+  "scope": "June 2025 · Ceno’s view of Iranian peer discovery was interrupted around 17 June. ISP unknown.",
+  "note": "The study observed the BitTorrent network used by Ceno for discovery. Peer visibility and Ceno check-ins do not verify a complete, integrity-checked BitTorrent file transfer on a named Iranian network.",
+  "sources": [
+    [
+      "Joint shutdown study",
+      "https://filter.watch/wp-content/uploads/sites/2/2026/01/Irans-Stealth-Blackout_-A-Multi-stakeholder-Analysis-of-the-June-2025-Internet-Shutdown.pdf#page=23"
+    ]
+  ],
+  "aliases": [
+    "Peer-distributed files with BitTorrent"
+  ],
+  "references": [
+    [
+      "BitTorrent protocol specification",
+      "https://www.bittorrent.org/beps/bep_0003.html"
+    ],
+    [
+      "qBittorrent source",
+      "https://github.com/qbittorrent/qBittorrent"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

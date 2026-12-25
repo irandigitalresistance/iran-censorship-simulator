@@ -1,0 +1,28 @@
+{
+  "id": "58",
+  "name": "Domain fronting",
+  "aliases": [],
+  "family": "Relay networks",
+  "concept": "A documented relay architecture where the externally visible service name and the application destination at an intermediary differ.",
+  "limits": "The intermediary and successful delivery must be observed. A name mismatch on its own does not establish fronting.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "Fifield et al. · PoPETs 2015",
+      "https://petsymposium.org/popets/2015/popets-2015-0009.php"
+    ]
+  ],
+  "references": [
+    [
+      "Fifield et al. · PoPETs 2015",
+      "https://petsymposium.org/popets/2015/popets-2015-0009.php"
+    ]
+  ],
+  "diagram": [
+    "Visible name",
+    "Intermediary",
+    "Verified response"
+  ]
+}

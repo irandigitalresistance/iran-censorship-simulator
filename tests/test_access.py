@@ -14,12 +14,14 @@ class AccessEvidenceTests(unittest.TestCase):
         cls.samples = [r for method in cls.methods.values() for r in method["results"] if "total" in r]
 
     def test_complete_referenced_catalog(self):
-        self.assertEqual(list(self.methods), [str(n) for n in range(1, 55)])
-        self.assertEqual(len({m["family"] for m in self.methods.values()}), 6)
-        self.assertEqual(Counter(m["grade"] for m in self.methods.values()),
+        legacy = [self.methods[str(n)] for n in range(1, 55)]
+        self.assertGreaterEqual(len(self.methods), 67)
+        self.assertEqual(len({m["family"] for m in legacy}), 6)
+        self.assertEqual(Counter(m["grade"] for m in legacy),
                          {"Measured": 10, "Reported": 16, "Unverified": 18, "Telemetry": 10})
         for method in self.methods.values():
-            self.assertTrue(method["results"])
+            if not method["results"]:
+                self.assertEqual(method["grade"], "Unverified")
             for row in method["results"]:
                 self.assertTrue(set(row["providers"]) <= self.data["providers"].keys())
                 self.assertTrue(set(row["conditions"]) <= self.data["conditions"].keys())
@@ -72,7 +74,7 @@ class AccessEvidenceTests(unittest.TestCase):
         bridge = [r for r in self.methods["41"]["results"] if r["evidence"] == "Telemetry"]
         self.assertEqual(len(bridge), 12)
         self.assertTrue(all(r["providers"] == ["national"] and r["outcome"] == "indirect" for r in bridge))
-        self.assertEqual(self.methods["53"]["results"][0]["providers"], ["local"])
+        self.assertEqual(self.methods["53"]["results"], [])
 
 
 if __name__ == "__main__":

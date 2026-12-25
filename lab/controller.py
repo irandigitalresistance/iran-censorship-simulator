@@ -1,5 +1,6 @@
 """Experiment coordinator, loopback dashboard and Unix socket ingestion."""
 
+import hashlib
 import http.server
 import json
 import os
@@ -12,7 +13,7 @@ import urllib.parse
 import uuid
 import zipfile
 
-from . import catalog, scenarios, topology as t, tunnels
+from . import comparison, catalog, scenarios, topology as t, tunnels
 from .common import CONTROL, PROJECT, ROOT, SOCKET, prepare_certificates, remove_default_routes, unix_now
 from .expansion import ACTIVE_PHASES, Expansion
 from .feedback import Feedback
@@ -39,6 +40,8 @@ class Coordinator:
         self.broken = []
         self.exports = set()
         self.last_run = ""
+        self.pending_comparison = None
+        self.comparison_notice = ""
         self.running = True
         self.policy_history = []
         self.packet_steps = ()
@@ -191,11 +194,42 @@ class Coordinator:
         with self.lock:
             return self.start_locked(config, presets, trial=trial, diagnostic=diagnostic)
 
-    def start_locked(self, config, presets, *, trial=None, diagnostic=False):
+    def preview(self, config):
+        with self.lock:
+            return comparison.schedule(config, self.estimate, self.store.remaining())
+
+    def resume(self, key):
+        with self.lock:
+            run = self.store.run(key) if isinstance(key, str) and RUN_KEY.fullmatch(key) else None
+            if not run or not run["config"].get("comparison") or run["config"].get("trial"):
+                raise ValueError("Select a saved comparison.")
+            saved = run["config"]["comparison"]
+            cid = saved["id"]
+            if saved["signature"] != comparison.identity():
+                raise ValueError("The engine, roster or catalog changed. Start a new comparison.")
+            records = self.store.comparison_history(cid)
+            finished = {r["index"] for r in records if r["status"] == "complete"}
+            index = next((i for i in range(saved["count"]) if i not in finished), None)
+            if index is None:
+                raise ValueError("Every batch is complete.")
+            previous = set()
+            for item in records:
+                if item["index"] == index:
+                    previous.update(comparison.key(row) for row in self.store.trial_events(item["id"], "tunnel")
+                                    if comparison.valid(row))
+            config = saved["definition"]
+            info = self.preview(config)
+            plan = comparison.prepare(info, index, previous, cid)
+            return self.start_locked(config, [], prepared=plan)
+
+    def start_locked(self, config, presets, *, trial=None, diagnostic=False, prepared=None):
         config = {key: value for key, value in config.items()
                   if key not in ("profile_evidence", "preset_kind", "historical_variant", "preset_version")}
         config = catalog.configure(config, presets)
-        plan = scenarios.make_plan(config)
+        if "tunnel" in config:
+            plan = prepared or comparison.prepare(self.preview(config))
+        else:
+            plan = scenarios.make_plan(config)
         if diagnostic:
             plan["name"] = "Feedback diagnostics"
         reference = config.get("reference")
@@ -206,6 +240,9 @@ class Coordinator:
         if snapshot is not None and incident and (type(snapshot) is not int or not 0 <= snapshot < len(incident["steps"])):
             raise ValueError("Choose a historical condition from the source.")
         needed = self.estimate(plan["plan"])
+        if "comparison" in plan:
+            duration = max(plan["seconds"], 3 * plan["tunnel"]["trials"] + 1)
+            needed = self.estimate([{"seconds": duration} for _ in plan["plan"]])
         free = self.store.remaining()
         with self.lock:
             if self.state["run"]:
@@ -217,6 +254,8 @@ class Coordinator:
                 raise ValueError("Waiting for " + ", ".join(sorted(missing)) + ".")
             if min(free, self.store.remaining(check_disk=False)) < needed:
                 raise BudgetError(f"Allow about {needed // MIB} MiB for every stage. Shorten the run or free recording space.")
+            self.pending_comparison = None
+            self.comparison_notice = ""
             self.open_recorders.clear()
             self.joining_recorders.clear()
             self.committed_recorders.clear()
@@ -314,6 +353,8 @@ class Coordinator:
     def action(self, action, expected_revision, payload=None):
         with self.lock:
             phase = self.state["phase"]
+            if payload and payload.get("run") and payload["run"] != self.state.get("run"):
+                raise ValueError("The active recording has changed")
             if type(expected_revision) is not int or self.state["revision"] != expected_revision:
                 raise ValueError("The experiment has already advanced. Refresh its status.")
             if action == "stop" and phase in ("arming", "baseline", "experiment", "recovery"):
@@ -449,6 +490,12 @@ class Coordinator:
             state = self.state
             phase = state["phase"]
             if phase == "idle":
+                if self.pending_comparison:
+                    previous, self.pending_comparison = self.pending_comparison, None
+                    try:
+                        self.resume(previous)
+                    except (ValueError, OSError, sqlite3.Error) as exc:
+                        self.comparison_notice = "Paused before next batch. " + str(exc)
                 return
             elapsed = (unix_now() - self.phase_ms) / 1000
             complete_ack = len(self.acks) == len(t.NODE_NAMES)
@@ -477,16 +524,19 @@ class Coordinator:
                     if self.closed_recorders != set(t.CAPTURE_NODES):
                         self.problem("Capture files may need offline recovery")
                     if "tunnel" in state and not self.broken:
-                        expected = {(step["id"], path) for step in state["plan"] for path in ("direct", *t.TUNNELS)}
-                        measured = {(row["step_id"], row.get("path"))
-                                    for row in self.store.trial_events(state["run"], "tunnel")
-                                    if row.get("revision") == row.get("end_revision")}
-                        if expected != measured:
-                            self.problem("Some tunnel checks were missing or crossed a stage boundary")
+                        rows = self.store.trial_events(state["run"], "tunnel")
+                        counts = comparison.summarize(state, rows)
+                        if counts["valid"] != counts["planned"]:
+                            self.problem("Missing repetitions or network state changed during measurement")
+                        if state["comparison"]["signature"] != comparison.identity():
+                            self.problem("Network roster changed during comparison")
                     self.store.finish(state["run"], "incomplete" if self.broken else "complete",
                                       " · ".join(self.broken))
                     if "tunnel" in state:
                         tunnels.SECRET.unlink(missing_ok=True)
+                        record = state["comparison"]
+                        if not self.broken and record["index"]+1 < record["count"]:
+                            self.pending_comparison = state["run"]
                     self.state = EMPTY
                     self.acks = {}
                 return
@@ -501,7 +551,14 @@ class Coordinator:
                 self.advance("draining")
             elif complete_ack and (state["auto"] or state["steady"] or phase == "recovery"):
                 applied = max(message["time_ms"] for message in self.acks.values())
-                if (unix_now() - max(self.phase_ms, applied)) / 1000 >= phase_wait:
+                waited = (unix_now() - max(self.phase_ms, applied)) / 1000
+                if waited >= phase_wait:
+                    if state.get("comparison"):
+                        required = comparison.expected(state, state["step_id"])
+                        done = {comparison.key(r) for r in self.store.trial_events(state["run"], "tunnel")
+                                if r["step_id"] == state["step_id"] and comparison.valid(r)}
+                        if required - done and waited < max(phase_wait, 3 * state["tunnel"]["trials"] + 1):
+                            return
                     self.next_step()
             elif elapsed > 600:
                 self.advance("draining")
@@ -529,6 +586,8 @@ class Coordinator:
                 "recording_model": self.recording_model,
                 "topology_version": self.expansion.roster.version,
                 "joins": list(self.run_joins) if self.state["run"] else [],
+                "comparison_notice": self.comparison_notice,
+                "pending_comparison": self.pending_comparison,
                 "notes": [] if private_trial else list(self.broken), "last_run": self.last_run,
             }
 
@@ -705,6 +764,14 @@ class DashboardHTTP(QuietHandler):
             self.reply(control.status())
         elif path == "/api/catalog":
             self.reply(catalog.research())
+        elif path == "/api/extensions":
+            from .extensions import views
+            view = views()
+            self.reply(dict(models=view["models"], examples=view["examples"], comparisons=view["comparisons"],
+                            panels=[{"id":p["id"],"title":p["title"]} for p in view["panels"]]))
+        elif path == "/api/review-index":
+            from .access import source_index
+            self.reply(source_index(args))
         elif path == "/api/access-methods":
             from .access import research
             self.reply(research())
@@ -713,6 +780,10 @@ class DashboardHTTP(QuietHandler):
             self.reply(evidence())
         elif path == "/api/presets":
             self.reply({"presets": control.presets()})
+        elif path == "/api/comparisons":
+            start = max(0, int(args.get("offset", 0)))
+            rows = store.comparisons(start=start,limit=31)
+            self.reply(dict(items=[public_run(r) for r in rows[:30]], more=len(rows)>30))
         elif path == "/api/runs":
             self.reply([public_run(run) for run in store.list_runs(include_trials=bool(control.feedback))])
         elif path == "/api/feedback" and control.feedback:
@@ -744,6 +815,17 @@ class DashboardHTTP(QuietHandler):
             run = RUN_KEY.fullmatch(key) and store.run(key)
             if not run or (run["config"].get("trial") and control.feedback is None):
                 self.reply({"error": "No such run"}, 404)
+            elif len(parts)==2 and parts[0]=="panels" and run["config"].get("tunnel") and not run["config"].get("trial"):
+                self.panel(run, parts[1])
+            elif parts == ["series"] and run["config"].get("comparison") and not run["config"].get("trial"):
+                self.reply(comparison.series_summary(store,run))
+            elif parts == ["comparison"] and run["config"].get("tunnel") and not run["config"].get("trial"):
+                rows = store.trial_events(key,"tunnel")
+                summary = comparison.summarize(run["config"],rows)
+                group = run["config"].get("comparison")
+                summary["runs"] = store.comparison_history(group["id"]) if group else [
+                    dict(id=run["id"],status=run["status"],index=0)]
+                self.reply(dict(record=public_run(run), summary=summary))
             elif parts == ["events"]:
                 self.reply(store.events(key, args))
             elif parts == ["trace"]:
@@ -782,7 +864,14 @@ class DashboardHTTP(QuietHandler):
             self.reply(control.feedback.ingest(self.rfile.read(length)), 201)
             return
         config = bounded_json(self, 64 * 1024 if path in ("/api/runs", "/api/action") else 4096)
-        if path == "/api/runs":
+        if path == "/api/models":
+            from .extensions import simulate
+            self.reply(simulate(config))
+        elif path == "/api/comparisons/preview":
+            self.reply(control.preview(config))
+        elif path == "/api/comparisons/resume":
+            self.reply(control.resume(config.get("run")),201)
+        elif path == "/api/runs":
             self.reply(control.start(config), 201)
         elif path == "/api/diagnostics":
             if config:
@@ -868,6 +957,26 @@ class DashboardHTTP(QuietHandler):
             else:
                 self.reply({"error": "Unknown provider operation"}, 404)
 
+    def panel(self,run,name):
+        from .extensions import views
+        panel = next((p for p in views()["panels"] if p["id"]==name),None)
+        if not panel:
+            raise ValueError("Panel unavailable")
+        events=self.server.coordinator.store.trial_events(run["id"],"tunnel")
+        summary=comparison.summarize(run["config"],events)
+        data = json.dumps(summary,ensure_ascii=True).replace("<",r"\u003c")
+        body=panel["html"].replace("__AGGREGATE_JSON__",data).encode()
+        self.send_response(200)
+        self.send_header("Content-Type","text/html; charset=utf-8")
+        self.send_header("Content-Security-Policy", "sandbox allow-scripts; default-src 'none'; "
+                         "frame-ancestors 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+                         "base-uri 'none'; form-action 'none'; connect-src 'none'")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Cache-Control","no-store")
+        self.send_header("Content-Length",str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def asset(self, path):
         assets = {
             "/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
@@ -913,18 +1022,37 @@ class DashboardHTTP(QuietHandler):
             diagnostic = run["config"].get("diagnostic", False)
             filename = "filtering-feedback" if diagnostic else "filtering-lab"
             compression = zipfile.ZIP_DEFLATED if diagnostic else zipfile.ZIP_STORED
+            manifest = public_manifest(store.manifest(key))
+            files = store.export_captures(key, manifest)
             self.send_response(200)
             self.send_header("Content-Type", "application/zip")
             self.send_header("Content-Disposition", f'attachment; filename="{filename}-{key}.zip"')
             self.end_headers()
-            with zipfile.ZipFile(self.wfile, "w", compression=compression, allowZip64=True) as archive:
-                archive.writestr("manifest.json", json.dumps(public_manifest(store.manifest(key)), indent=2))
+            archive = zipfile.ZipFile(self.wfile, "w", compression=compression, allowZip64=True)
+            try:
+                archive.writestr("manifest.json", json.dumps(manifest, indent=2))
+                if run["config"].get("tunnel"):
+                    counts = comparison.summarize(run["config"], store.trial_events(key, "tunnel"))
+                    archive.writestr("comparison.json", json.dumps(counts, indent=2))
                 if diagnostic:
                     archive.writestr("summary.json", json.dumps(store.summary(key), indent=2))
                 with archive.open("events.jsonl", "w") as stream:
                     store.export_events(key, stream)
-                for path in sorted((store.directory(key) / "captures").glob("*.pcap")):
-                    archive.write(path, f"captures/{path.name}")
+                for path, digest in files:
+                    checksum = hashlib.sha256()
+                    with path.open("rb") as source, archive.open(f"captures/{path.name}", "w") as dest:
+                        while block := source.read(65536):
+                            checksum.update(block)
+                            dest.write(block)
+                    if digest and digest != checksum.hexdigest():
+                        raise ValueError("Capture checksum changed during export")
+                archive.close()
+            except Exception:
+                # The HTTP stream is already open. Do not seal a partial ZIP or append a JSON response.
+                archive.fp = None
+                self.close_connection = True
+                print("Recording export interrupted before ZIP finalization.", flush=True)
+                return
         finally:
             with control.lock:
                 control.exports.discard(key)

@@ -1,0 +1,29 @@
+{
+  "id": "37",
+  "name": "Tor public relays",
+  "family": "Relay networks",
+  "concept": "Build a circuit through a series of relays. A final relay can open the connection to a public service.",
+  "limits": "The client must reach enough Tor infrastructure to build the circuit. A reachable circuit and a successful destination request are separate results.",
+  "grade": "Measured",
+  "scope": "24 September and 5 October 2022 · Irancell, TCI and Shatel during changing restrictions.",
+  "note": "Direct bootstraps went from 8/19 to 0/5 on Irancell, 12/47 to 0/24 on TCI and 6/29 to 0/25 on Shatel. The aggregate dashboard labels disagree with raw bootstrap results. A bootstrap cannot establish use of any particular site.",
+  "sources": [],
+  "aliases": [
+    "Tor public relays"
+  ],
+  "references": [
+    [
+      "Tor architecture",
+      "https://spec.torproject.org/intro/"
+    ],
+    [
+      "Tor source package",
+      "https://packages.debian.org/source/sid/tor"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

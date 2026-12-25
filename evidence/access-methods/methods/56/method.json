@@ -1,0 +1,28 @@
+{
+  "id": "56",
+  "name": "VMess",
+  "aliases": [],
+  "family": "Application proxies",
+  "concept": "A proxy protocol represented in several independent software projects.",
+  "limits": "The built-in comparison checks a fixed synthetic response. An engine result cannot verify a panel.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "V2Fly source tree",
+      "https://github.com/v2fly/v2ray-core/tree/master/proxy/vmess"
+    ]
+  ],
+  "references": [
+    [
+      "V2Fly source tree",
+      "https://github.com/v2fly/v2ray-core/tree/master/proxy/vmess"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "48",
+  "name": "Carrier-assisted refraction networking",
+  "family": "Alternate links and content delivery",
+  "concept": "A cooperating transit operator supplies relay functionality along a network path.",
+  "limits": "Requires participating infrastructure and a usable path to it. Availability varies by path and period.",
+  "grade": "Measured",
+  "scope": "August 2023 · Conjure comparison on TCI, MCI and Irancell. Longer study across ten major networks.",
+  "note": "TCI showed more early data transfer in the experimental group. MCI and Irancell did not show the same gain. Connection establishment did not improve significantly. The study captured at most the first 100 packets per connection. Sustained browsing is unverified.",
+  "sources": [
+    [
+      "Study, tables 1 and 2",
+      "https://ericw.us/trow/iran-proxy.pdf#page=10"
+    ]
+  ],
+  "aliases": [
+    "Carrier-assisted refraction networking"
+  ],
+  "references": [
+    [
+      "Refraction Networking project",
+      "https://refraction.network/"
+    ],
+    [
+      "Published deployment study",
+      "https://refraction.network/papers/deployment-pets20.pdf"
+    ],
+    [
+      "Conjure station source",
+      "https://github.com/refraction-networking/conjure"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Network station",
+    "Service"
+  ]
+}

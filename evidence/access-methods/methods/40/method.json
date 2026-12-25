@@ -1,0 +1,29 @@
+{
+  "id": "40",
+  "name": "obfs4",
+  "family": "Relay networks",
+  "concept": "Use a pluggable transport designed to make the client-to-bridge exchange harder to identify as Tor.",
+  "limits": "The bridge address and the access path still have to work. A reachability result describes the sampled bridge.",
+  "grade": "Telemetry",
+  "scope": "10, 19 and 25 June 2025 · Tor bridges nationally. 1 February 2023 · Green Web (AS61173), a separate OpenVPN experiment.",
+  "note": "Tor estimates were 1,351–2,150 before the shutdown, 1,730–1,861 during it and 7,218–7,716 during recovery. No provider breakdown. In the separate OpenVPN test, 32/277 obfs4 records also showed URL retrieval. Those trials say nothing about Tor access on Green Web.",
+  "sources": [],
+  "aliases": [
+    "obfs4"
+  ],
+  "references": [
+    [
+      "Tor Project transport documentation",
+      "https://support.torproject.org/tor-browser/circumvention/unblocking-tor/"
+    ],
+    [
+      "Lyrebird source package",
+      "https://packages.debian.org/source/sid/lyrebird"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

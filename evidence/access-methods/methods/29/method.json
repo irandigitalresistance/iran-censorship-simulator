@@ -1,0 +1,29 @@
+{
+  "id": "29",
+  "name": "OpenVPN",
+  "family": "Network tunnels",
+  "concept": "A VPN that can carry traffic over UDP or TCP, depending on the peer configuration.",
+  "limits": "Both endpoints must agree on the mode. The origin still needs to be reachable from the tunnel exit.",
+  "grade": "Measured",
+  "scope": "1 February 2023 · Green Web hosting. 9 October 2024 and 14 February 2025 · multiple carriers, policy unknown.",
+  "note": "Only the obfs4 variant recorded positives on Green Web. In October Irancell had 24/48, TCI 6/40, Asiatech 2/4, MCI 0/3 and Shatel 0/8. In February 2025 Asiatech had 8/18, Pars Online 2/37 and TCI 0/30. The later tests document handshake success.",
+  "sources": [],
+  "aliases": [
+    "OpenVPN"
+  ],
+  "references": [
+    [
+      "OpenVPN source",
+      "https://github.com/OpenVPN/openvpn"
+    ],
+    [
+      "OpenVPN manual",
+      "https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual/"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

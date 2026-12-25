@@ -1,0 +1,373 @@
+[
+  {
+    "project": "MHSanaei/3x-ui",
+    "revision": "eda491a203aba219cb4591ed9d6aaf207cf4b4f3",
+    "file": "go.mod",
+    "sha256": "341dee0286efbb28608948d2b0d9d969bbbdcd627c31bbba456ebc027c272ed9",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "vaxilu/x-ui",
+    "revision": "4e861e6a4aa228114105fd722d77bff54b1a4ca8",
+    "file": "README.md",
+    "sha256": "9f992569e799bbeb6dec822e3e5ce09caa4e34836876563ed53c20e87377525a",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "Gozargah/Marzban",
+    "revision": "7f396db3e703d71a28060bc9ce4a532ec64cb1f4",
+    "file": "requirements.txt",
+    "sha256": "61ecb9f6ff098b95eea5a52f13cbc0b50333c16376d6bd7ea5c445c8ad2a9bc6",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "hiddify/Hiddify-Manager",
+    "revision": "f16d4d4f7a8d4b18da1ec51b253dea1682d861a0",
+    "file": "Dockerfile",
+    "sha256": "9ba7cf51eda2e9f7c91d553ea758c85741faf6eb993d2a75c9a73b2083c6708e",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "remnawave/backend",
+    "revision": "6853666801d6d1925b6aec55824106100485777a",
+    "file": "package.json",
+    "sha256": "70cee48b7eb023e4763fe008b2d42822caf46d23b78c042ece378025c88aea11",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "alireza0/x-ui",
+    "revision": "e0a5907843ef1dda0b8e1d04c46aafee252f0b73",
+    "file": "README.md",
+    "sha256": "523132635e01baa05f4c7d33f4ed05fbccc6684d2e08045ff3b174de875c885e",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "XTLS/Xray-core",
+    "revision": "cb0b20ee851d7fd68a903756b0c6ae3cd6486349",
+    "file": "go.mod",
+    "sha256": "d4aab251536211d9ed050dd777d563a310e230a9af1cac20e0dbccdc79751924",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "v2fly/v2ray-core",
+    "revision": "1d5839f89560ae1fab46679f029f092511660d24",
+    "file": "go.mod",
+    "sha256": "341be7684e41105753c377acb1355ae43dfa061067af06daec9d0bc6fb04e395",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "SagerNet/sing-box",
+    "revision": "e4bce070463a079d02a44967ab5bdf53a01b222b",
+    "file": "go.mod",
+    "sha256": "178c0162f2bf4f33ae115391dae9a47ed55bb5321ff8a616bd36ee547eeb6d6f",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "shadowsocks/shadowsocks-c",
+    "revision": "50f1ae54f737aa66f8edba05bdbf7250ff7f8a60",
+    "file": "CMakeLists.txt",
+    "sha256": "e1e342f0bec525e30edf01fa69ebd1d1031726389c2a01d3ba6b3d6c38811abe",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "shadowsocks/shadowsocks-go",
+    "revision": "3e585ff90601765510d31ee1d05b6f63548c7d44",
+    "file": "README.md",
+    "sha256": "93a710a295fb6c4b263ba3bad841a60d577a8dedae902b584bb56ead88591cca",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "shadowsocks/shadowsocks-rust",
+    "revision": "5ba1f03a5fc2b5a3d9923322896c0fba3278ff74",
+    "file": "Cargo.toml",
+    "sha256": "4e029c2c500bc91bb52f31668e22d52a959e4f78546234b88d9e06ae258cd8b5",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "OutlineFoundation/tunnel-server",
+    "revision": "2606848229bf965ad3781ee38d033f6d0b9d3186",
+    "file": "go.mod",
+    "sha256": "c2d9b17367132898b4c87c57ff3fa1f555fed3bfde229ccf22e6f74d561cac9a",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "trojan-gfw/trojan",
+    "revision": "3e7bb9aecdc694f9bcae8d646fae395f773d60f8",
+    "file": "CMakeLists.txt",
+    "sha256": "0021f2b6faa7cd6b444981a07b775717b2295e79cdb12779e8405d8655ee8834",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "p4gefau1t/trojan-go",
+    "revision": "2dc60f52e79ff8b910e78e444f1e80678e936450",
+    "file": "go.mod",
+    "sha256": "3e56334775dffb4fc38d7366db262a841c33e36b4ff9bc021e78cfe4bd5e1a62",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "HyNetworks/hysteria",
+    "revision": "9e099131c474a699d2c310bab676d0d717c497f0",
+    "file": "README.md",
+    "sha256": "ee78e56176f579ef01f9a5d24474b5070774cbe77d919816c0b7b99c746dd598",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "tuic-protocol/tuic",
+    "revision": "8e118f242f24a17a9f487dc344cc50d7e63e557e",
+    "file": "README.md",
+    "sha256": "a64298ddebe3a565d5cb8d16812ca52ea3280990bd618c549f6162538d777a77",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "getlantern/lantern-headless-client",
+    "revision": "32958a854dfb421aa405911718793a7e3a87a003",
+    "file": "go.mod",
+    "sha256": "669eb561eb674cdaf3c3aac8341e45e5d71e9f7b303987c207dd39d9b91ea9a8",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "signalapp/Signal-TLS-Proxy",
+    "revision": "bd3ab46affee53a4628c2881ccb5fdbb3fb28e95",
+    "file": "README.md",
+    "sha256": "0ab957a02c362f2ecc64851e204722f3ebe5f93db64fb187b246e8d324c3b93c",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "TelegramMessenger/MTProxy",
+    "revision": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806",
+    "file": "Makefile",
+    "sha256": "acf91e3611342657faa05e630d25229b6e1a969359df3f049edfd499229546b5",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "WireGuard/wireguard-go",
+    "revision": "b3bc704ef0ee21a36298601a9e1e5ff90377ac52",
+    "file": "go.mod",
+    "sha256": "87e5574c17f1c8d3badd9195d933237c289c07b5813f4e60ceae36c7b270e288",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "amnezia-vpn/amneziawg-go",
+    "revision": "1015ffbe5c7c17b1911521bdd9c8f63b8bfc5c11",
+    "file": "go.mod",
+    "sha256": "9fd0084da2acc4f96225daee85c0f866a0ec1079d5bdc4cf98c50e8a8fa0baf6",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "OpenVPN/openvpn",
+    "revision": "f363d0c0cf840e19ed32cd57d69ec47305d1e740",
+    "file": "CMakeLists.txt",
+    "sha256": "c37b8db8c7c05aa09de2ae7c9d1bf1e245abdd95bdafa342e9f0dc54e412f10e",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "OpenVPN/openvpn3",
+    "revision": "ec2e6b347a57d2974f75b36c8483a18a78093979",
+    "file": "CMakeLists.txt",
+    "sha256": "8f019c740197e6ca7c7457ece8006f15e1e972c1c9380461a7ee7cfd47e08b16",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "strongswan/strongswan",
+    "revision": "b969ce45d05c2905fa0d2fd53f0dead351dc72f7",
+    "file": "configure.ac",
+    "sha256": "7ebd548d2d52aab17c6ecbb1be2dbaaa5249b80785d1e83ab1cb41609e982e45",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "openssh/openssh-portable",
+    "revision": "fd66e88554168bc97b99762cce2ab0eaf2392cc2",
+    "file": "configure.ac",
+    "sha256": "f31f94e361204f19d7169f3579f6dd9d8e890bc97c43b09be1d3b714bcb22cf5",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "SoftEtherVPN/SoftEtherVPN",
+    "revision": "b930bfa4cde79b63e582694a89aa0f33d0e2c2a4",
+    "file": "CMakeLists.txt",
+    "sha256": "15fe891b2f1fb617b4e3f07382bc0ab37e6f58c4a662286ae28a34441c7e7f58",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "Psiphon-Labs/psiphon-tunnel-core",
+    "revision": "515c9365b86dda204e0759e870f2ba6690e043f4",
+    "file": "go.mod",
+    "sha256": "8ada0490b94dce2d74c49fe3a7aa5c4545675e85007805c9f8ff086138de47f3",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "quic-go/masque-go",
+    "revision": "e67cc7b192363ee6d29dde99f35280c7f3d56b89",
+    "file": "go.mod",
+    "sha256": "cc48991ad8002e4f6b22be733a7e48fbd80670c4ae350ebf9aca0ed7aafa2140",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "quic-go/connect-ip-go",
+    "revision": "8a364108d90218932aab16612310265e1eb17acb",
+    "file": "go.mod",
+    "sha256": "32b6a5033e3daf1c50869f839ba864487e2bc76e58da975f124fc99c22f5873c",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "Psiphon-Inc/conduit",
+    "revision": "162d1ab4113a732675c28b1b42dc70ec49a41a21",
+    "file": "package.json",
+    "sha256": "bcb837dac5a223ffbc9129920b10e543877d933857b4982f81603fcff7366957",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "i2p/i2p.i2p",
+    "revision": "bcef5607326f4f63df9aac7bb491e4e28b9dfde9",
+    "file": "build.gradle",
+    "sha256": "34bdaac22dc6bdd48ed0499e14b974140215bf66c8947d9c069724c6bd94a7b5",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "refraction-networking/conjure",
+    "revision": "3d8b86cfcc24e0245ccf60dda4f23d3cf5303dca",
+    "file": "go.mod",
+    "sha256": "e935748ed19b97fd1aa2864b5b72209c084478891db0f039b93ebbfb4c55a147",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "RsyncProject/rsync",
+    "revision": "61e00a2f09f026251a99475b21d2107a03d38b20",
+    "file": "configure.ac",
+    "sha256": "2de0e0e6955fd60350fe4b21293755ef0c169f1540b283c04d8a81133dab9988",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "ceno-app/ceno-android",
+    "revision": "84e3cb9c687ab12d76951631b27ed16cb324cafe",
+    "file": "build.gradle",
+    "sha256": "2395fc5e40b2f11026a759d7e57afdfd6eb27c1d3b1b9b9e843d4c70de7eba85",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "equalitie/ouinet",
+    "revision": "33f2f60077712df82d2e1e8f6cf6f465f301685c",
+    "file": "CMakeLists.txt",
+    "sha256": "95760fa8c0cf500dd974d7ad68bc0ce685b69200c157b151de5b45a16a00b379",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "ipfs/kubo",
+    "revision": "8d5e17c3c12149831a3936ea711a51f54f3afead",
+    "file": "go.mod",
+    "sha256": "92d2c157da83a5eeaf57815e21b096fb3ba7a49bab73b386f0840a14b652f727",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "qbittorrent/qBittorrent",
+    "revision": "a423f85fc6eac2907716615091979cdde6aa3d3e",
+    "file": "CMakeLists.txt",
+    "sha256": "e0ec72e906483cd409504249b2adbea5b466d619c2bed7e83a7d2a16c9465c0e",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "kiwix/libkiwix",
+    "revision": "9ea17433bb5c77f22671783b55f90b53955846a1",
+    "file": "README.md",
+    "sha256": "b64844ee10b16eb3fae53a6fc8ffd4d414975a0b20dacd60144df36210b23bba",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "AdguardTeam/dnsproxy",
+    "revision": "14469f875a974fffc63f7725a6c43c7c5128f4a3",
+    "file": "go.mod",
+    "sha256": "d92b560a47ce81d2f09d71b083c8502203afa0941a330bdd6ec4b6ed0547a1d2",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "DNSCrypt/dnscrypt-proxy",
+    "revision": "7bee9aefba79494d9092c00935cd80389f76fb17",
+    "file": "go.mod",
+    "sha256": "1c1fc4a3af2fdf1f7bd564bcb2f97e55392c53d39ac45d126b4bc5df48331461",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "cloudflare/odoh-go",
+    "revision": "f39fa019b017510690599e895c20cd02ae138742",
+    "file": "go.mod",
+    "sha256": "11f79833b51acbc5c42568da5687b34fe318876d0badcd02209c429da447de2c",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "getdnsapi/stubby",
+    "revision": "72420c4c8aead11d5d24043532c87faa87cce46d",
+    "file": "CMakeLists.txt",
+    "sha256": "81e925182fc5fa50b98adbb86d4a7818899664d9dd61802946c6b04a6b0a4b0c",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "aiortc/aioquic",
+    "revision": "3578b3d7e4b8e23ff16bffb38f04909f1151f3ab",
+    "file": "pyproject.toml",
+    "sha256": "1deebab82a96dc9c1ae6c309511b92fe2f08af34f138ccf17724037c7053b013",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "nginx/nginx",
+    "revision": "2c612a9a887329d52f140ff912ddc13fdc4d06b4",
+    "file": "README.md",
+    "sha256": "c20b11d05d64038c63fe78ed177b692ac48d686344be464f326bb48e7d2c224b",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "curl/curl",
+    "revision": "c81bdc07d1ea94fba33d81dd4e27ca11ca864bd7",
+    "file": "CMakeLists.txt",
+    "sha256": "a92e30aab7243adb9d6ddf1fa7856551ee16208e25e1e5adc2222b2368205d34",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "NLnetLabs/unbound",
+    "revision": "e1a99ed411c2a78e704d16e79abb26405ab6e778",
+    "file": "configure.ac",
+    "sha256": "cf104ad1afa336d447a84503c703da5b037fc99f8e519b236623b32fcec77188",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "DNSCrypt/doh-server",
+    "revision": "d225a3ccf6d1c6b18abef24a315ce2711f0ae039",
+    "file": "Cargo.toml",
+    "sha256": "2fb3e6a9c0173b5e463966e24c9bc046d70f02cd3f03fa0f214ff09c3e4339b0",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "coredns/coredns",
+    "revision": "16061b8e581a72d0edb19e158335f4e10c359939",
+    "file": "go.mod",
+    "sha256": "01f56f44ec32e53e3bcc9e831c430f25f2b2913d0cfc5d0c8d470fe9662f7002",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "cloudflare/quiche",
+    "revision": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+    "file": "Cargo.toml",
+    "sha256": "efb619a43d8e2e0b071e4f343241a0c28e27ffc61add27da8c931380b223f79b",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "quic-go/quic-go",
+    "revision": "500c021cc0ba52bbf160df3d4ed27fe00d3c6587",
+    "file": "go.mod",
+    "sha256": "50593c0feec74056ef9b5583e426fdb9fed80bcdf8186e83c3d16a099093f609",
+    "assessment": "build metadata"
+  },
+  {
+    "project": "klzgrad/naiveproxy",
+    "revision": "6acbded5dc48d0c5abcb08364c6bcdbf451329b1",
+    "file": "README.md",
+    "sha256": "4971acc8a60924aeb55020072637888dd4235b60a495378cddea020b3138dd89",
+    "assessment": "documentation only"
+  },
+  {
+    "project": "guardianproject/orbot-android",
+    "revision": "6514d1b4f1826796944d727dc8cc6e3c254c10e4",
+    "file": "build.gradle.kts",
+    "sha256": "69b38210a20915b172643cbcd22fc68d193e5cae6f423b9d643523671a610c15",
+    "assessment": "build metadata"
+  }
+]

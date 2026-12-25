@@ -1,0 +1,34 @@
+{
+  "id": "10",
+  "name": "Encrypted Client Hello (ECH)",
+  "family": "Transport and addressing",
+  "concept": "Encrypt the inner TLS ClientHello, including the requested server name, on compatible client and server paths.",
+  "limits": "Destination IP and connection timing remain observable. Ordinary DNS can still expose the name. The client must obtain the service's ECH information and successfully negotiate ECH.",
+  "grade": "Measured",
+  "scope": "March 2025 · AS201295, Mashhad. 7 January and 27 May 2026 · selected retail providers.",
+  "note": "The study found interference with encrypted DNS that could prevent ECH setup. It found no direct blocking of the ECH extension on that path. OONI recorded 7/7 configured TLS handshakes on Irancell in January. During partial restoration in May, TCI had 3/3, Shatel 2/2, MCI and Irancell 1/1 each. No blocked page was verified by those tests.",
+  "sources": [
+    [
+      "ECH study §5",
+      "https://www.petsymposium.org/foci/2025/foci-2025-0016.pdf#page=7"
+    ]
+  ],
+  "aliases": [
+    "Encrypted Client Hello (ECH)"
+  ],
+  "references": [
+    [
+      "RFC 9849",
+      "https://www.rfc-editor.org/rfc/rfc9849.html"
+    ],
+    [
+      "Firefox ECH documentation",
+      "https://support.mozilla.org/en-US/kb/understand-encrypted-client-hello"
+    ]
+  ],
+  "diagram": [
+    "Intended service",
+    "TLS identity",
+    "Verified response"
+  ]
+}

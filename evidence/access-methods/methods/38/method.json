@@ -1,0 +1,30 @@
+{
+  "id": "38",
+  "name": "Onion services",
+  "family": "Relay networks",
+  "concept": "A publisher serves an application at an address within Tor. The client and service meet inside the relay network.",
+  "limits": "The client still needs Tor connectivity, and the publisher must offer the resource as an onion service.",
+  "grade": "Unverified",
+  "scope": "Iranian provider, date and working conditions unknown.",
+  "note": "Neither a direct bootstrap nor a bridge user estimate confirms reaching an onion service. The reviewed Tor onion-service series aggregates global traffic without a matched Iranian provider and successful application response.",
+  "sources": [
+    [
+      "Tor onion-service metrics",
+      "https://metrics.torproject.org/hidserv-rend-v3-relayed-cells.html"
+    ]
+  ],
+  "aliases": [
+    "Onion services"
+  ],
+  "references": [
+    [
+      "Tor onion-service architecture",
+      "https://community.torproject.org/onion-services/overview/"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

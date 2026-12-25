@@ -1,0 +1,42 @@
+{
+  "id": "32",
+  "name": "SSH forwarding",
+  "family": "Network tunnels",
+  "concept": "Move selected TCP connections through channels on an authenticated SSH session.",
+  "limits": "The SSH server must be reachable and permit forwarding. Coverage is limited to the traffic assigned to the forwarded channels.",
+  "grade": "Reported",
+  "scope": "7–8 January 2023 · Irancell TD-LTE and LTE, with reports of variable performance.",
+  "note": "Participants described forwarding traffic through SSH and one reported successful data transfer on LTE. Their results differ on throttling. A successful login alone would give weaker evidence than the reported transfer.",
+  "sources": [
+    [
+      "SSH discussion",
+      "https://github.com/net4people/bbs/issues/191"
+    ],
+    [
+      "TD-LTE account",
+      "https://github.com/net4people/bbs/issues/191#issuecomment-1374883432"
+    ],
+    [
+      "LTE comparison",
+      "https://github.com/net4people/bbs/issues/191#issuecomment-1374906488"
+    ]
+  ],
+  "aliases": [
+    "SSH forwarding"
+  ],
+  "references": [
+    [
+      "RFC 4254",
+      "https://www.rfc-editor.org/rfc/rfc4254.html#section-7"
+    ],
+    [
+      "OpenSSH source",
+      "https://github.com/openssh/openssh-portable"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

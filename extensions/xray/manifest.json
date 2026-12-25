@@ -1,0 +1,8 @@
+{
+  "id": "xray", "api": 1, "version": "1.0", "kind": "adapter",
+  "engine": "Xray-core", "build": "26.11.9",
+  "image_digest": "sha256:9812e382e229e9ed63fd179bf1a4e3fe244c12ff3ae4fd8128745d79c87575ab",
+  "project": "XTLS/Xray-core", "methods": {"vless":"57","vmess":"56","trojan":"21","shadowsocks":"20"},
+  "limits": {"concurrent_paths": 4}, "permissions":["fixed-lab-peers"],
+  "input":"synthetic-http", "output":"delivery-v1"
+}

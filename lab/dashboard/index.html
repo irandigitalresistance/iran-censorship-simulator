@@ -220,6 +220,22 @@
         <div class="hero-meta"><strong>Research archive · 2017–2026</strong>
           <p>Results describe the observed test or report. Current availability can differ.</p></div>
       </header>
+      <details class="panel source-library" id="access-library">
+        <summary>Source library <span id="access-library-count"></span></summary>
+        <p id="access-lead-stats" role="status">Search the offline source index.</p>
+        <p>Linked papers have reading notes and matching methods. The title screen is automated. A title match or repository listing cannot verify a working implementation.</p>
+        <div class="lead-controls">
+          <input type="search" id="access-lead-query" aria-label="Search source library" placeholder="Search papers or repositories" maxlength="160">
+          <select id="access-lead-filter" aria-label="Source type">
+            <option value="">All search results</option><option value="repository lead">Repository leads</option>
+            <option value="declared dependency">Declared engine dependency</option>
+            <option value="linked">Papers linked to methods</option>
+            <option value="paper lead">Paper leads</option><option value="pinned">Pinned projects</option>
+            <option value="outside title screen">Outside title screen</option>
+          </select>
+        </div>
+        <div id="access-leads"></div>
+      </details>
       <div id="access-status" role="status" class="notice">Loading access evidence…</div>
       <section id="access-controls" class="panel" aria-label="Filter access evidence" hidden>
         <div class="access-filters">
@@ -242,8 +258,9 @@
         <aside class="panel" aria-label="Matching methods">
           <div class="access-search">
             <div><h2>Methods</h2><span id="access-count" role="status"></span></div>
-            <input id="access-search" type="search" aria-label="Search access methods" placeholder="Name or number">
+            <input id="access-search" type="search" aria-label="Search access methods" placeholder="Method, project or ID">
             <select id="access-family" aria-label="Method family"></select>
+            <select id="access-coverage" aria-label="Available in the lab"></select>
             <label class="access-mobile">Select a method<select id="access-picker"></select></label>
           </div>
           <div id="access-list"></div>
@@ -291,10 +308,13 @@
         <form class="experiment" id="tunnel-form">
           <label>Client network<select id="tunnel-client" required></select></label>
           <label>Network condition<select id="tunnel-condition" required></select></label>
-          <label>Seconds per stage<input id="tunnel-seconds" type="number" value="5" min="3" max="600" required></label>
+          <label>Minimum seconds per stage<input id="tunnel-seconds" type="number" value="5" min="3" max="600" required></label>
+          <label>Trials per cell<input id="tunnel-trials" type="number" value="5" min="1" max="1000" required></label>
+          <label>Simultaneous paths<select id="tunnel-parallel"><option value="">Automatic</option></select></label>
           <button type="submit" class="primary" id="tunnel-start" disabled>Run comparison</button>
           <button type="button" id="tunnel-stop" hidden>Stop comparison</button>
         </form>
+        <fieldset id="tunnel-paths"><legend>Compare with direct HTTP</legend></fieldset>
         <div class="tunnel-foot"><span id="tunnel-duration"></span><span id="tunnel-estimate"></span>
           <button type="button" class="table-link" id="tunnel-shell-link">SSH into a container ↓</button></div>
         <p id="tunnel-error" role="alert" hidden></p>
@@ -304,7 +324,11 @@
           <div><h2>Protocol results</h2><p id="tunnel-subtitle" role="status"></p></div>
           <select id="tunnel-record" aria-label="Choose a tunnel recording" hidden></select>
         </div>
+        <div class="tunnel-foot"><button id="tunnel-newer" hidden>Newer</button><button id="tunnel-older" hidden>Older</button>
+          <button type="button" id="tunnel-resume" hidden>Resume comparison</button>
+          <span id="tunnel-notice" role="status"></span><div id="tunnel-batch"></div></div>
         <div id="tunnel-matrix" tabindex="0" role="region" aria-label="Tunnel checks by network condition"></div>
+        <div id="tunnel-attempts" aria-live="polite"></div><div id="tunnel-panels"></div>
         <div class="tunnel-foot" id="tunnel-links" hidden>
           <p>Select any result to inspect the packets and decisions behind it.</p>
           <div><a id="tunnel-live">Traffic log</a><a id="tunnel-export" download>Export ZIP</a></div>
@@ -322,7 +346,7 @@
         <p id="ssh-status" role="status">Local Docker opens a key-only SSH session on demand. No SSH port is published.</p>
       </section>
       <details class="panel" id="tunnel-guide"><summary>How to read a comparison</summary>
-        <p>Each stage begins after every node acknowledges the policy. Each path gets one fresh request. A pass requires HTTP 200 and the exact unique response token within the probe timeout. A failure reports the observed symptom. A missing check stays unmeasured.</p>
+        <p>Each stage begins after every node acknowledges the policy. Each selected path gets five fresh requests by default. Change the count before starting. Open a cell to inspect individual trials. Each batch repeats the baseline and recovery controls. A pass requires HTTP 200 and the exact unique response token within the probe timeout. A failure reports the observed symptom. A missing check stays unmeasured.</p>
         <p>The direct request uses domestic DNS. The tunnels use fixed lab addresses and carry the request to Xray on allowed-web. The relay can contact only restricted.test on TCP 80, through the gateway. TLS peers verify the local relay certificate.</p>
         <p>Each protocol has a dedicated TCP port. Dropping that port tests the gateway rule. It does not establish that a filter can identify the protocol by inspecting its payload. The provider label describes a simulated client. See <a href="#access">Access methods</a> for historical evidence.</p>
       </details>
@@ -359,7 +383,7 @@
       </section>
     </section>
     <section id="page-evidence" class="workspace" hidden>
-      <header class="hero"><div><h1>Research evidence</h1><p>Offline observations used to compare the simulated network with published measurements.</p></div><a href="#access">Explore 54 access methods</a></header>
+      <header class="hero"><div><h1>Research evidence</h1><p>Offline observations used to compare the simulated network with published measurements.</p></div><a href="#access">Explore access methods</a></header>
       <div id="reference-list" class="reference-list"></div>
       <div id="reference-pages" class="guide-meta" hidden>
         <button type="button" id="reference-next">Load more evidence</button>

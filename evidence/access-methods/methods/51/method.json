@@ -1,0 +1,34 @@
+{
+  "id": "51",
+  "name": "Addressed content with IPFS",
+  "family": "Alternate links and content delivery",
+  "concept": "Retrieve a known content identifier from an available holder.",
+  "limits": "A holder, discovery path or gateway must remain available. A successful retrieval establishes access to that content version.",
+  "grade": "Reported",
+  "scope": "19 April 2026 · Iran during international isolation, carrier unknown.",
+  "note": "A user reported that two computers could retrieve a file stored on a reachable domestic server. Direct retrieval from the other peer stalled. This supports a limited domestic exchange. External IPFS access remains unverified.",
+  "sources": [
+    [
+      "IPFS support thread",
+      "https://discuss.ipfs.tech/t/cannot-make-p2p-connection-in-ipfs-work-in-real-but-isolated-network-currently-internet-cutoff-in-iran-even-with-custom-bootstrap-node/20097"
+    ]
+  ],
+  "aliases": [
+    "Addressed content with IPFS"
+  ],
+  "references": [
+    [
+      "IPFS content identifiers",
+      "https://docs.ipfs.tech/concepts/content-addressing/"
+    ],
+    [
+      "Kubo source",
+      "https://github.com/ipfs/kubo"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

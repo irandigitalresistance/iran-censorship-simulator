@@ -1,8 +1,8 @@
 # Research on existing censorship circumvention methods
 
-Reviewed in December 2026. This catalog covers 54 published access methods, open-source implementations and research relevant to the network states in Filtering Lab. The lab comparisons describe expected behavior from the published designs.
+The original 54-method archive is preserved below. The [current catalog](methods) contains 67 entries. The [source review](../review/README.md) records implementation coverage, test results and outstanding gaps. The lab comparisons describe expected behavior from the published designs.
 
-**[Which methods worked in Iran?](iran-results.md)** The review covers every method by provider, date and network conditions. It distinguishes direct measurements, telemetry, user reports and unverified outcomes.
+**[Which methods worked in Iran?](iran-results.md)** The historical review covers the original 54 entries by provider, date and network conditions. It distinguishes direct measurements, telemetry, user reports and unverified outcomes.
 
 Use the [provider data](iran-provider-results.csv) to filter by method and network. The [measurement notes](iran-samples.md) explain the sample dates, success criteria and conflicting records.
 

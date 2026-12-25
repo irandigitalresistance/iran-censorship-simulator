@@ -1,0 +1,38 @@
+{
+  "id": "6",
+  "name": "DNSCrypt",
+  "family": "DNS resolution",
+  "concept": "Encrypt and authenticate the exchange with a compatible resolver using the DNSCrypt protocol.",
+  "limits": "The client needs a trusted, reachable resolver. Query privacy applies to the DNS exchange and the resolver can read the query.",
+  "grade": "Reported",
+  "scope": "12 November 2022 · Iran, carrier unspecified. Encrypted resolver failures were being discussed.",
+  "note": "A user described NaïveProxy working together with DNSCrypt. There was no separate resolver trace. The March 2023 follow-up quotes the same account, so it adds no independent confirmation.",
+  "sources": [
+    [
+      "Original account",
+      "https://github.com/net4people/bbs/issues/153#issuecomment-1312425599"
+    ],
+    [
+      "follow-up",
+      "https://github.com/net4people/bbs/issues/224#issuecomment-1462268182"
+    ]
+  ],
+  "aliases": [
+    "DNSCrypt"
+  ],
+  "references": [
+    [
+      "DNSCrypt specification",
+      "https://dnscrypt.info/protocol/"
+    ],
+    [
+      "dnscrypt-proxy source",
+      "https://github.com/DNSCrypt/dnscrypt-proxy"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

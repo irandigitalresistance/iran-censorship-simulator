@@ -1,0 +1,28 @@
+{
+  "id": "57",
+  "name": "VLESS",
+  "aliases": [],
+  "family": "Application proxies",
+  "concept": "A protocol implemented by several proxy engines. The built-in comparison uses the existing lab TLS fixture.",
+  "limits": "Record the exact build and settings. The protocol name alone cannot identify the application or policy.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "Xray source tree",
+      "https://github.com/XTLS/Xray-core/tree/main/proxy/vless"
+    ]
+  ],
+  "references": [
+    [
+      "Xray source tree",
+      "https://github.com/XTLS/Xray-core/tree/main/proxy/vless"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

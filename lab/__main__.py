@@ -32,13 +32,30 @@ def main():
     sub.add_parser("launcher-key", help=argparse.SUPPRESS)
     # Keep host-only dependencies out of the small data-plane containers.
     selected = sys.argv[1:2]
-    if selected == ["providers"]:
+    compare = sub.add_parser("compare", help="Preview and manage isolated lab comparisons")
+    extension = sub.add_parser("extensions", help="Check reviewed research extensions")
+    extension.add_argument("action", choices=("check","list","run","simulate"))
+    extension.add_argument("name", nargs="?")
+    extension.add_argument("--states", nargs="+", choices=("unknown","yes","no"), default=[])
+    extension.add_argument("--image",default=os.environ.get("LAB_IMAGE","filtering-lab:local"))
+    if selected == ["compare"]:
+        from . import compare_cli
+        compare_cli.configure(compare)
+    elif selected == ["providers"]:
         from . import host
         host.configure(launcher)
     elif selected == ["review"]:
         from . import review_cli
         review_cli.configure(review)
     args = parser.parse_args()
+    if args.command == "compare":
+        raise SystemExit(compare_cli.main(args))
+    if args.command == "extensions":
+        from . import extensions
+        try:
+            raise SystemExit(extensions.command(args))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     if args.command == "controller":
         from . import controller
         controller.run()

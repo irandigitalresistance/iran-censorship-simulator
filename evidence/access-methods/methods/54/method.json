@@ -1,0 +1,38 @@
+{
+  "id": "54",
+  "name": "Local message synchronization",
+  "family": "Alternate links and content delivery",
+  "concept": "An app such as Briar can synchronize messages with nearby contacts using local links when Internet connectivity is unavailable.",
+  "limits": "Requires a reachable peer or an available local sync channel. The result describes local message delivery.",
+  "grade": "Unverified",
+  "scope": "Local links can operate without an ISP. January 2026 · blackout-related interest in messaging tools.",
+  "note": "Briar guidance and reports of Bitchat adoption do not document a matched sender and recipient successfully synchronizing a message offline in Iran. A verified delivery date and network conditions remain unknown.",
+  "sources": [
+    [
+      "Filterwatch’s Briar guide",
+      "https://filter.watch/irandarkhamooshi/step-by-step-guidelines-briar/"
+    ],
+    [
+      "Bitchat reporting",
+      "https://bisi.org.uk/reports/bitchat-bluetooth-mesh-networks-and-internet-shutdowns"
+    ]
+  ],
+  "aliases": [
+    "Local message synchronization"
+  ],
+  "references": [
+    [
+      "Briar design",
+      "https://briarproject.org/how-it-works/"
+    ],
+    [
+      "Briar source",
+      "https://code.briarproject.org/briar/briar"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

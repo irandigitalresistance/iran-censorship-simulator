@@ -1,0 +1,34 @@
+{
+  "id": "9",
+  "name": "HTTPS",
+  "family": "Transport and addressing",
+  "concept": "Use the publisher's secure service, which protects HTTP content in transit. A policy that depends on seeing a plain HTTP path or response has less material to inspect.",
+  "limits": "The publisher needs a reachable HTTPS endpoint. TLS and IP policies can still disrupt it. Compare the authenticated content with the expected resource.",
+  "grade": "Measured",
+  "scope": "2017 · Irancell, MCI, Pars Online and other ASNs during reported HTTP blocking of Global Voices.",
+  "note": "OONI classified HTTPS as OK in 218/219 Irancell, 168/170 MCI and 209/209 Pars Online records. Its cited HTTP block used a different hostname. Whether HTTPS alone restored that exact request remains unverified.",
+  "sources": [
+    [
+      "OONI field report",
+      "https://ooni.org/post/iran-internet-censorship/"
+    ]
+  ],
+  "aliases": [
+    "HTTPS"
+  ],
+  "references": [
+    [
+      "HTTPS semantics",
+      "https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme"
+    ],
+    [
+      "curl source",
+      "https://github.com/curl/curl"
+    ]
+  ],
+  "diagram": [
+    "Intended service",
+    "TLS identity",
+    "Verified response"
+  ]
+}

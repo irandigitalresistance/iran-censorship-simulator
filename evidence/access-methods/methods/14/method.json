@@ -1,0 +1,38 @@
+{
+  "id": "14",
+  "name": "HTTP Alternative Services (Alt-Svc)",
+  "family": "Transport and addressing",
+  "concept": "A publisher advertises another service endpoint or protocol for the same HTTP origin.",
+  "limits": "The client needs a valid advertisement and must still authenticate the original origin. An unreachable initial endpoint may prevent learning an uncached advertisement.",
+  "grade": "Unverified",
+  "scope": "Iranian provider, date and working conditions unknown.",
+  "note": "No trace in the reviewed sources links a received Alt-Svc advertisement to a working alternate endpoint after the original path failed. The HTTP version shift in method 13 cannot establish this.",
+  "sources": [
+    [
+      "RFC 7838",
+      "https://www.rfc-editor.org/rfc/rfc7838.html"
+    ],
+    [
+      "traffic context",
+      "https://blog.cloudflare.com/iran-protests-internet-shutdown/"
+    ]
+  ],
+  "aliases": [
+    "HTTP Alternative Services (Alt-Svc)"
+  ],
+  "references": [
+    [
+      "RFC 7838",
+      "https://www.rfc-editor.org/rfc/rfc7838.html"
+    ],
+    [
+      "curl source",
+      "https://github.com/curl/curl"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Selected path",
+    "Service"
+  ]
+}

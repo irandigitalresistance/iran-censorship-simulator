@@ -1,0 +1,137 @@
+{
+  "scope": "Synthetic model only",
+  "method": "64",
+  "references": [
+    [
+      "SWEET publication record",
+      "https://experts.illinois.edu/en/publications/sweet-serving-the-web-by-exploiting-email-tunnels/"
+    ]
+  ],
+  "model": "delayed",
+  "version": "1.0",
+  "digest": "0332f00e5b211347311607ca04b956fad9b3d29a4a8a03ed7acb079369287c66",
+  "inputs": {
+    "method": "64",
+    "cases": [
+      {
+        "available": [
+          true,
+          true,
+          true
+        ],
+        "delay_ms": [
+          10,
+          80,
+          5
+        ],
+        "deadline_ms": 100
+      },
+      {
+        "available": [
+          true,
+          false,
+          true
+        ],
+        "delay_ms": [
+          10,
+          80,
+          5
+        ],
+        "deadline_ms": 100
+      },
+      {
+        "available": [
+          true,
+          true,
+          true
+        ],
+        "delay_ms": [
+          10,
+          140,
+          5
+        ],
+        "deadline_ms": 100
+      },
+      {
+        "available": [
+          true,
+          null,
+          true
+        ],
+        "delay_ms": [
+          10,
+          0,
+          5
+        ],
+        "deadline_ms": 100
+      }
+    ]
+  },
+  "results": [
+    {
+      "outcome": "delivered",
+      "events": [
+        {
+          "stage": "Request accepted",
+          "time_ms": 10,
+          "state": "observed"
+        },
+        {
+          "stage": "Response received",
+          "time_ms": 90,
+          "state": "observed"
+        },
+        {
+          "stage": "Content verification",
+          "time_ms": 95,
+          "state": "observed"
+        }
+      ]
+    },
+    {
+      "outcome": "interrupted",
+      "events": [
+        {
+          "stage": "Request accepted",
+          "time_ms": 10,
+          "state": "observed"
+        },
+        {
+          "stage": "Response received",
+          "time_ms": 90,
+          "state": "interrupted"
+        }
+      ]
+    },
+    {
+      "outcome": "late",
+      "events": [
+        {
+          "stage": "Request accepted",
+          "time_ms": 10,
+          "state": "observed"
+        },
+        {
+          "stage": "Response received",
+          "time_ms": 150,
+          "state": "late"
+        }
+      ]
+    },
+    {
+      "outcome": "unknown",
+      "events": [
+        {
+          "stage": "Request accepted",
+          "time_ms": 10,
+          "state": "observed"
+        },
+        {
+          "stage": "Response received",
+          "time_ms": 10,
+          "state": "unknown"
+        }
+      ]
+    }
+  ]
+}

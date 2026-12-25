@@ -1,0 +1,38 @@
+{
+  "id": "53",
+  "name": "Offline content packages",
+  "family": "Alternate links and content delivery",
+  "concept": "Read a previously distributed snapshot using an offline reader such as Kiwix.",
+  "limits": "Content must arrive before use or through another delivery channel. The snapshot can become stale.",
+  "grade": "Unverified",
+  "scope": "Provider inapplicable to offline reading. Iranian field date and outcome unknown.",
+  "note": "Persian-language guidance describes offline Wikipedia access with Kiwix. I found no dated Iranian field record verifying that a saved collection was opened during an outage. A guide establishes capability only.",
+  "sources": [
+    [
+      "Persian-language coverage",
+      "https://www.shahrsakhtafzar.com/fa/articles-guides/internet-operator/59890-how-to-use-offline-wikipedia-kiwix"
+    ],
+    [
+      "Kiwix project",
+      "https://kiwix.org/en/"
+    ]
+  ],
+  "aliases": [
+    "Offline content packages"
+  ],
+  "references": [
+    [
+      "Kiwix project",
+      "https://kiwix.org/en/"
+    ],
+    [
+      "Kiwix source",
+      "https://github.com/kiwix"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

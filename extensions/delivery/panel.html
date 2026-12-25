@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Mean delivery time</title>
+<style>
+body{font:13px system-ui;margin:0;color:#28425e}.row{display:grid;grid-template-columns:98px 1fr 90px;align-items:center;gap:12px;padding:4px 0}
+i{border-radius:4px;background:#128479;height:8px;display:block}b{text-transform:capitalize;font-weight:550}
+strong{font-variant-numeric:tabular-nums;text-align:right;font-weight:550}
+</style>
+<body><main id="chart"></main>
+<script>
+const summary = __AGGREGATE_JSON__;
+const root = document.getElementById("chart");
+const largest = Math.max(...summary.latency.map(r=>r.mean_ms),1);
+for (const item of summary.latency) {
+  const row = document.createElement("div");
+  row.className="row";
+  const name=document.createElement("b"),bar=document.createElement("i"),value=document.createElement("strong");
+  name.textContent=item.path;
+  bar.style.width=Math.max(1,item.mean_ms/largest*100)+"%";
+  value.textContent=item.mean_ms+" ms";
+  row.title=item.count+" successful responses";
+  row.append(name,bar,value);
+  root.append(row);
+}
+if (!summary.latency.length) root.textContent="No successful responses measured.";
+</script></body></html>

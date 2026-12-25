@@ -1,0 +1,32 @@
+{
+  "id": "55",
+  "name": "SNI spoofing and name mismatch",
+  "aliases": [
+    "SNI mismatch",
+    "TLS name discrepancy",
+    "SNI spoofing"
+  ],
+  "family": "Transport and addressing",
+  "concept": "The server name signaled in TLS differs from the intended application identity. Literature uses several names for this discrepancy.",
+  "limits": "Require independent observations of the TLS name, intended authority and authenticated response. A port drop, a hidden name or an alert alone is inconclusive.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "RFC 8744 · SNI and fronting",
+      "https://www.rfc-editor.org/rfc/rfc8744.html"
+    ]
+  ],
+  "references": [
+    [
+      "RFC 8744 · SNI and fronting",
+      "https://www.rfc-editor.org/rfc/rfc8744.html"
+    ]
+  ],
+  "diagram": [
+    "Intended service",
+    "TLS identity",
+    "Verified response"
+  ]
+}

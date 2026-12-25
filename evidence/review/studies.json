@@ -1,0 +1,255 @@
+[
+  {
+    "title": "Measuring the Accessibility of Domain Name Encryption and Its Impact on Internet Filtering",
+    "kind": "Measurement",
+    "methods": [
+      "2",
+      "3"
+    ],
+    "note": "Resolver reachability and a successful website request are separate outcomes. The paper's ESNI results cannot establish current ECH availability.",
+    "records": [
+      "https://doi.org/10.1007/978-3-030-98785-5_23"
+    ]
+  },
+  {
+    "title": "Measuring the Adoption of TLS Encrypted Client Hello Extension and Its Forebear in the Wild",
+    "kind": "Deployment",
+    "methods": [
+      "10"
+    ],
+    "note": "Count clients that actually negotiate ECH separately from services that advertise support.",
+    "records": [
+      "https://doi.org/10.1007/978-3-031-25460-4_10"
+    ]
+  },
+  {
+    "title": "Towards a Complete View of Encrypted Client Hello Deployments",
+    "kind": "Deployment",
+    "methods": [
+      "10"
+    ],
+    "note": "Deployment coverage describes the observed population. A particular client's session needs its own observation.",
+    "records": [
+      "https://doi.org/10.1145/3744969.3748401"
+    ]
+  },
+  {
+    "title": "Privacy Analysis of Oblivious DNS over HTTPS",
+    "kind": "Privacy study",
+    "methods": [
+      "8"
+    ],
+    "note": "Privacy and response delivery answer different questions. This reference contributes no availability count.",
+    "records": [
+      "https://doi.org/10.1109/dsn64029.2025.00048"
+    ]
+  },
+  {
+    "title": "PTPerf",
+    "kind": "Performance study",
+    "methods": [
+      "39",
+      "40",
+      "41",
+      "43"
+    ],
+    "note": "Compares twelve Tor transports. Performance measurements belong to the tested builds and workloads. A transfer time cannot establish an Iranian provider outcome.",
+    "records": [
+      "https://doi.org/10.1145/3618257.3624817",
+      "https://arxiv.org/abs/2309.14856v1"
+    ]
+  },
+  {
+    "title": "Snowflake, a censorship circumvention system using temporary WebRTC proxies",
+    "kind": "System description",
+    "methods": [
+      "41"
+    ],
+    "note": "Keep evidence about relay availability, circuit setup and delivered content separate.",
+    "records": [
+      "https://openalex.org/W7242674212"
+    ]
+  },
+  {
+    "title": "Evaluating Snowflake as an Indistinguishable Censorship Circumvention Tool",
+    "kind": "Evaluation",
+    "methods": [
+      "41"
+    ],
+    "note": "An assessment of distinguishability does not measure application delivery.",
+    "records": [
+      "https://arxiv.org/abs/2008.03254v3",
+      "https://doi.org/10.48550/arxiv.2008.03254"
+    ]
+  },
+  {
+    "title": "Evading Censorship with Browser-Based Proxies",
+    "kind": "System description",
+    "methods": [
+      "66"
+    ],
+    "note": "The original browser proxy design and later volunteer systems need individual compatibility records.",
+    "records": [
+      "https://doi.org/10.1007/978-3-642-31680-7_13"
+    ]
+  },
+  {
+    "title": "Blocking-resistant communication through domain fronting",
+    "kind": "System description",
+    "methods": [
+      "43",
+      "55",
+      "58"
+    ],
+    "note": "A difference between names alone cannot confirm intermediary behavior or successful service delivery.",
+    "records": [
+      "https://doi.org/10.1515/popets-2015-0009"
+    ]
+  },
+  {
+    "title": "Discovering and Measuring CDNs Prone to Domain Fronting",
+    "kind": "Measurement",
+    "methods": [
+      "58"
+    ],
+    "note": "A study of participating services cannot be generalized to every current deployment.",
+    "records": [
+      "https://doi.org/10.1145/3589334.3645656"
+    ]
+  },
+  {
+    "title": "Protocol misidentification made easy with format-transforming encryption",
+    "kind": "System description",
+    "methods": [
+      "59"
+    ],
+    "note": "The proposed format and the ability to deliver content are independent parts of the evaluation.",
+    "records": [
+      "https://doi.org/10.1145/2508859.2516657"
+    ]
+  },
+  {
+    "title": "LibFTE",
+    "kind": "Library paper",
+    "methods": [
+      "59"
+    ],
+    "note": "A library paper and a deployed application are different units of review. Keep build and integration tests separate.",
+    "records": [
+      "https://openalex.org/W2180738388"
+    ]
+  },
+  {
+    "title": "ScrambleSuit",
+    "kind": "System description",
+    "methods": [
+      "60"
+    ],
+    "note": "The protocol description does not identify a particular client build. An observed handshake does not confirm delivery.",
+    "records": [
+      "https://doi.org/10.1145/2517840.2517856",
+      "https://doi.org/10.48550/arxiv.1305.3199"
+    ]
+  },
+  {
+    "title": "Decoy Routing",
+    "kind": "System description",
+    "methods": [
+      "48"
+    ],
+    "note": "Infrastructure participation is an explicit assumption. A lab relay cannot supply evidence of actual deployment.",
+    "records": [
+      "https://openalex.org/W2397223326"
+    ]
+  },
+  {
+    "title": "Running Refraction Networking for Real",
+    "kind": "Deployment",
+    "methods": [
+      "48"
+    ],
+    "note": "Deployment observations are specific to the study network and time window.",
+    "records": [
+      "https://doi.org/10.2478/popets-2020-0075"
+    ]
+  },
+  {
+    "title": "Conjure",
+    "kind": "System description",
+    "methods": [
+      "48"
+    ],
+    "note": "Separate the design from observations collected in a particular deployment.",
+    "records": [
+      "https://doi.org/10.1145/3319535.3363218"
+    ]
+  },
+  {
+    "title": "Proxies as Sensors",
+    "kind": "Iran measurement",
+    "methods": [
+      "48"
+    ],
+    "note": "The study observes one side of connections. Measurements at the proxy do not establish which pages a user received. The existing provider records retain their original scope.",
+    "records": [
+      "https://doi.org/10.1145/3708821.3733879"
+    ]
+  },
+  {
+    "title": "TapDance",
+    "kind": "System description",
+    "methods": [
+      "61"
+    ],
+    "note": "The paper describes a design. A deployment needs a separate record of station participation.",
+    "records": [
+      "https://openalex.org/W2139674816"
+    ]
+  },
+  {
+    "title": "An ISP-Scale Deployment of TapDance",
+    "kind": "Deployment",
+    "methods": [
+      "61"
+    ],
+    "note": "Record the participating network and deployment period. Avoid transferring measurements to another operator.",
+    "records": [
+      "https://doi.org/10.1145/3232755.3232787"
+    ]
+  },
+  {
+    "title": "Telex",
+    "kind": "System description",
+    "methods": [
+      "62"
+    ],
+    "note": "The design depends on network participation. A synthetic station event cannot confirm the presence of a real station.",
+    "records": [
+      "https://openalex.org/W139582188"
+    ]
+  },
+  {
+    "title": "Circumventing censorship with Collage",
+    "kind": "System description",
+    "methods": [
+      "63"
+    ],
+    "note": "The timing example models publication, retrieval and content checks. It does not estimate carrier delays.",
+    "records": [
+      "https://doi.org/10.1145/1851182.1851269",
+      "https://doi.org/10.1145/1851275.1851269"
+    ]
+  },
+  {
+    "title": "SWEET",
+    "kind": "System description",
+    "methods": [
+      "64"
+    ],
+    "note": "An email receipt and delivery of the requested content are separate events. The timing example uses invented delays.",
+    "records": [
+      "https://doi.org/10.1109/tnet.2016.2640238",
+      "https://arxiv.org/abs/1211.3191v2"
+    ]
+  }
+]

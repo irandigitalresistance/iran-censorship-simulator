@@ -1,0 +1,38 @@
+{
+  "id": "3",
+  "name": "DNS over HTTPS (DoH)",
+  "family": "DNS resolution",
+  "concept": "Exchange DNS messages over HTTPS with a resolver.",
+  "limits": "An intermediary can still affect reachability of the resolver. Some clients can revert to their ordinary resolver when DoH fails, which changes the confidentiality of the lookup.",
+  "grade": "Measured",
+  "scope": "16 and 24 September 2022 · MCI. 24 September · Irancell and TCI. 10 November 2026 · Shatel, TCI and MCI.",
+  "note": "MCI control answers fell from 313/360 to 55/333 during the protests. Irancell had 211/1,681 and TCI 500/4,592 on the 24th. The later sample showed Shatel 234/272, TCI 0/544 and MCI 0/80. Resolver selection varied. A lookup can succeed while the site remains blocked.",
+  "sources": [
+    [
+      "OONI findings",
+      "https://ooni.org/post/2022-iran-blocks-social-media-mahsa-amini-protests/"
+    ]
+  ],
+  "aliases": [
+    "DNS over HTTPS (DoH)"
+  ],
+  "references": [
+    [
+      "RFC 8484",
+      "https://www.rfc-editor.org/rfc/rfc8484.html"
+    ],
+    [
+      "Firefox DoH behavior",
+      "https://support.mozilla.org/en-US/kb/firefox-dns-over-https"
+    ],
+    [
+      "dnsproxy source",
+      "https://github.com/AdguardTeam/dnsproxy"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

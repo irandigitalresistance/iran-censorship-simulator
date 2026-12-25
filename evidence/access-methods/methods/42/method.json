@@ -1,0 +1,34 @@
+{
+  "id": "42",
+  "name": "WebTunnel",
+  "family": "Relay networks",
+  "concept": "Reach a Tor bridge using a transport designed to resemble ordinary HTTPS web traffic.",
+  "limits": "Still needs a reachable cooperating web endpoint and a usable Tor circuit. A successful visit to a public web page establishes only that web access.",
+  "grade": "Telemetry",
+  "scope": "7, 12 and 29 January 2026 · national estimates before, during and after severe disruption. ISP unknown.",
+  "note": "Estimated daily clients fell from 996–1,040 to 1, then rose to 3,971–4,017. The November support report also described declining WebTunnel use. Neither source confirms a particular user’s page fetch or provider.",
+  "sources": [
+    [
+      "November support report",
+      "https://forum.torproject.org/t/tor-project-user-support-report-for-november-2026/22789"
+    ]
+  ],
+  "aliases": [
+    "WebTunnel"
+  ],
+  "references": [
+    [
+      "Tor Project release",
+      "https://blog.torproject.org/introducing-webtunnel-evading-censorship-by-hiding-in-plain-sight/"
+    ],
+    [
+      "Lyrebird source package",
+      "https://packages.debian.org/source/sid/lyrebird"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

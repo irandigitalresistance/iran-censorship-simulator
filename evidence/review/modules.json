@@ -1,0 +1,1386 @@
+[
+  {
+    "project": "1takawa/whitelist-panel",
+    "assessment": "no matching declaration",
+    "revision": "cf0fe5293ffd8843d8c8aa8372ec7caa2f6dcb74",
+    "sha256": "66735c7a283195ef884ed055ff968ae082cdf2c1a94a5d7b573b1e684dbd264d",
+    "dependencies": []
+  },
+  {
+    "project": "AbolDev/xrayscope",
+    "assessment": "no matching declaration",
+    "revision": "63f8704356a37a2fac46a695c57e327144749196",
+    "sha256": "0da3da84b8204964ac03c9d83de1f0961a2f374eba579e7202f689a7e0214fc8",
+    "dependencies": []
+  },
+  {
+    "project": "AlexeyLCP/lucx-ui",
+    "assessment": "declared dependency",
+    "revision": "b51055067f64688bd29a28da79ec127ebbdfbb7d",
+    "sha256": "602f9d42d8312bfc2f14ceba6f7462d5ef69b2db749ddbf7b2d65ecbce296cb1",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "AmirDezyani/xui-shop",
+    "assessment": "no matching declaration",
+    "revision": "49dbbeee43b08c2114d9cfd4912086cad8bb1e2c",
+    "sha256": "415dc2b20947da995b991104bd3c5a76c948b488ca5c88162150e006029832a8",
+    "dependencies": []
+  },
+  {
+    "project": "AnonymousFamily/3x-ui-lite",
+    "assessment": "declared dependency",
+    "revision": "307e8606ba44b927f0ac40a56738563e6679551a",
+    "sha256": "f9fadb7960239c196c0b901d528912a0764d0231e0701a3d58045387f0bc680f",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261021115930-1b1647cd9ddf",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "AresQQQQQ/3x-ui-ghostlink",
+    "assessment": "declared dependency",
+    "revision": "0046d162c4fe8a68f6b48110a8b9d549a5d7da2a",
+    "sha256": "acc89165b8f788d264ceae54d0e1c0bd693135ef070b42016d86393a4979d647",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Arm0ne/Alien-Panel",
+    "assessment": "root manifest unavailable",
+    "revision": "b33b4235f1ba2a08a485be1854d9f6bafed59e94"
+  },
+  {
+    "project": "Astrenix/nexcore-x-ui",
+    "assessment": "declared dependency",
+    "revision": "e656d4d56d25f4f437fd287627051150eea89eac",
+    "sha256": "8e412349e897757a965310ad203a4c842563b075cbc133e7bb4ca844a8fd4189",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Chien-W/vpn-panel",
+    "assessment": "no matching declaration",
+    "revision": "c05ad8f74b6cff632d44391bccde05eb50298a1a",
+    "sha256": "f67c16a43fd2ae284d43c1f723b3b5516780434098e4453abc7654c3913b4b4a",
+    "dependencies": []
+  },
+  {
+    "project": "Conkormedia/xkeen-ui",
+    "assessment": "no matching declaration",
+    "revision": "7c2af415396e14158c0f1df8fefe55f28cd3ecdb",
+    "sha256": "47a41fdf58c7039ad30eb5b68bf7805cdc6f433497003f6ff352549e34009e31",
+    "dependencies": []
+  },
+  {
+    "project": "Dark-Sky07/PHOENIX",
+    "assessment": "declared dependency",
+    "revision": "c170c55bdc502e4965d1a5bd7e2009a7540fa970",
+    "sha256": "5ad789456df5d6a195b1b7174b330386420584e9ecfcb82b6704e7d98226760d",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260710210335-64fada32b5b9",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Deeerain/ubm-xui-exporter",
+    "assessment": "no matching declaration",
+    "revision": "e94815fd3c675429622c8c4073bb5769cc2c6b2e",
+    "sha256": "e43b7b468003ce895dc035090bafd8a57e774b9edd6ef6cd3f0419142cbd6dfe",
+    "dependencies": []
+  },
+  {
+    "project": "Dv2Corn/still-ui",
+    "assessment": "declared dependency",
+    "revision": "f14e3721bfcd1284fb378e09b20586aac8861d9e",
+    "sha256": "73da34057397b8b91b74f8bd0142de039daa55791ad4b7866db2c5a84ad7fc9a",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Dv2Corn/xui-doctor",
+    "assessment": "no matching declaration",
+    "revision": "7d896fad9c6e6ac8591fcaa0a7ae8ae3267ffff0",
+    "sha256": "806f84fee2bfad70c95c0e6178f0fe1b509b60ca5f3b5f0f7ccddeea33b61229",
+    "dependencies": []
+  },
+  {
+    "project": "EchoDev7/Mikrozia",
+    "assessment": "declared dependency",
+    "revision": "8c575c460add716ccd9baa46eda9925f0ff06890",
+    "sha256": "d8a91efd4f260e7907ebee4b2650df6023aba61d94f3c47008c07a03668d88c6",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Everything-is-one/panelvps",
+    "assessment": "no matching declaration",
+    "revision": "33c3d53155a03e9e5f45934b7c769c07a23de1e1",
+    "sha256": "df6ec69729294287e9f74fdfb2c9664f57360bd5af94a18794b9746760538980",
+    "dependencies": []
+  },
+  {
+    "project": "FunTinker/3x-ui",
+    "assessment": "declared dependency",
+    "revision": "c33bb0961b92a2e260062bf842657f20f22dbb53",
+    "sha256": "3a79c8f825ea7e5f1f9a157c9254f369b760c7e2cf24948a9043f33706d8b1a2",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260711155151-50231eaff98c",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Fyzzp0o0/3X-UI_AuTo",
+    "assessment": "declared dependency",
+    "revision": "ac384594902dd5fd72cf2aab7c4fb751897ec5d7",
+    "sha256": "f9fadb7960239c196c0b901d528912a0764d0231e0701a3d58045387f0bc680f",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261021115930-1b1647cd9ddf",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "GeraldZovka/xray-protocol-panel",
+    "assessment": "no matching declaration",
+    "revision": "bfc8521de7fd0fda841c198cbe6dcc949ea9dd90",
+    "sha256": "f7ba84ced3621c3bde776fe630993b28b9f978c430184bc698aa1132187a4d08",
+    "dependencies": []
+  },
+  {
+    "project": "Git-private/XrayR-my",
+    "assessment": "declared dependency",
+    "revision": "c36ab7c796bc8394b181de15977fa8cf9ae45423",
+    "sha256": "8ef2d757c5f882dcc7eed6cd1f9953041cf5178a19e2fb2d52f9e3388bb28804",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.8.20",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Hhz0823/1s-ui",
+    "assessment": "root manifest unavailable",
+    "revision": "bca93729cfa20d7e019084ca045cd23de5816632"
+  },
+  {
+    "project": "HlONGlin/UnifiedProxy",
+    "assessment": "no matching declaration",
+    "revision": "36d12a08f416faf357424cfa9a44a168cc75ef4d",
+    "sha256": "7ffa071279e91c7623a438f601cb10dbb15f8d052f7ff3cbe88a282cb04c3ed0",
+    "dependencies": []
+  },
+  {
+    "project": "Homomimo/flyx-mod",
+    "assessment": "root manifest unavailable",
+    "revision": "97831e81cf8c8823352780d4abccd43f4a96438e"
+  },
+  {
+    "project": "Human1-12/xui-cn-evolved",
+    "assessment": "declared dependency",
+    "revision": "87d5f157b7cb763662dc2dd8a64fdc059bdc3ec4",
+    "sha256": "652167542d15cfa24601ed5c5e9d28ff33ce0ad332023913e8800fc36f11a956",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "ITG-Labs/Sylph",
+    "assessment": "no matching declaration",
+    "revision": "099250c2cac767d361ec8d931418ca6046b2a793",
+    "sha256": "e0a47d71cbf641005644cdacda503ffab053043f6a73da67d90729f515ec7701",
+    "dependencies": []
+  },
+  {
+    "project": "Jetvac/wdtt-router",
+    "assessment": "no matching declaration",
+    "revision": "3ee88fe55e0a8a50b0dcc7538c09e1b923018e67",
+    "sha256": "b41cd077f4cbd4878ff6c36ca766f676655a25c9b3e733783da94a1943076ccd",
+    "dependencies": []
+  },
+  {
+    "project": "Jlz0/XrayX",
+    "assessment": "declared dependency",
+    "revision": "c30feecf6fd93f51e3a0fb601804227279c12321",
+    "sha256": "c2465de4d6a3240e47442e6cc5f016fda491b89a163d8b8ce6304dc0f96b38e4",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "KEVIN-BN79/INFINIX",
+    "assessment": "root manifest unavailable",
+    "revision": "859c075b2c5c2f11d66a6f3247ea60b5661ef796"
+  },
+  {
+    "project": "Kambarro/xkit-panel",
+    "assessment": "declared dependency",
+    "revision": "0d0603f762b447903fdd274029cf43de95eb5538",
+    "sha256": "a655bcf2a81c80b09a5649505b06f79998dd4c6f58841b03ce854cdb27114c94",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "KazuhaHub/Passwall-Node",
+    "assessment": "no matching declaration",
+    "revision": "ea49fbff9f39b1a2fa11bcbfe65d26ccc326d987",
+    "sha256": "c4146c4a0999dc1ca89067935cd24ec5e39afe4e3878573398fe6d8bdc3f3199",
+    "dependencies": []
+  },
+  {
+    "project": "KazuhaHub/Passwall-Sub-Panel",
+    "assessment": "no matching declaration",
+    "revision": "a759c259be6c63e7805864f07e5157b705bc6827",
+    "sha256": "606c947c2f644d5ce5fcfa5847f1ced37530d61e0d5a206bc0e49661963972f4",
+    "dependencies": []
+  },
+  {
+    "project": "Kenny-BBDog/3x-ui-singbox-fork",
+    "assessment": "declared dependency",
+    "revision": "73f57bf06abe16b91bb922565ad45566ea155eae",
+    "sha256": "ef930eb3c58f8f7ac8eb13d675af78d6e8c5649d553213c9ca7a50b3d5123fad",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260908222543-52a412d9e2f5",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Kerberos255/X-port",
+    "assessment": "no matching declaration",
+    "revision": "742dc0479326189f4edffea99266b3713c28c065",
+    "sha256": "dce84919dcadb3adc3f513841abe74ab95d4a251e0c846a7706745c2102f5162",
+    "dependencies": []
+  },
+  {
+    "project": "MHSanaei/3x-ui",
+    "assessment": "declared dependency",
+    "revision": "eda491a203aba219cb4591ed9d6aaf207cf4b4f3",
+    "sha256": "341dee0286efbb28608948d2b0d9d969bbbdcd627c31bbba456ebc027c272ed9",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261222153708-cb0b20ee851d",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Minerchu/v3bx",
+    "assessment": "declared dependency",
+    "revision": "8c9d7ec05dcc4eadecbcc7c691c79d8490d70dd7",
+    "sha256": "78baa9f6b22a21e2690232ec2a260183b362b76f69b454901816836ecae5c54b",
+    "dependencies": [
+      {
+        "module": "github.com/sagernet/sing-box",
+        "version": "v1.13.0",
+        "indirect": false
+      },
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.251202.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Mr-huzhifei/Huzfvpn",
+    "assessment": "declared dependency",
+    "revision": "ce0dd281b998c75d04bd4538f194247bd41b0dbf",
+    "sha256": "03b9a775be7f0de140107e5c6e6ac3da37b264c762d7faffc70433e0463ac9ec",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "NOVA-X-PANEL/NOVA-X-PANEL",
+    "assessment": "declared dependency",
+    "revision": "6324afa6e39d275c32b748b605411ddda5ed2ace",
+    "sha256": "65959016919d8139198f17cef6e7edbc60563effdcadfc6b4391af914d72ba89",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261010092107-701af60772cd",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "NodokaQwQ/EasyNetworkBuilder",
+    "assessment": "root manifest unavailable",
+    "revision": "53a8fa941bb1cb23fe2444f4f8a3d1f519866c0c"
+  },
+  {
+    "project": "Null404-0/XrayR",
+    "assessment": "declared dependency",
+    "revision": "c13a1bbd598f244ca07ecf6e79d02c0402969ceb",
+    "sha256": "c2b4cba4d01f7ad7f5575ca62a2f5ed7e75f799d9c00fc1177eb7b55995178ec",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.250306.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "OffroadOps/mirroxy",
+    "assessment": "no matching declaration",
+    "revision": "7d55aaa19811a23a03767e8215f5170dd41e3674",
+    "sha256": "d998fb6abbe2d6e5cc96a93b1762ad694297d6ec1cdd41079ec7c46356e302f1",
+    "dependencies": []
+  },
+  {
+    "project": "Pad0nak/vpnelka",
+    "assessment": "declared dependency",
+    "revision": "c053b0cdd44c57f132523d13c64d67c72aea11bb",
+    "sha256": "ad064aedb481e760df7f0db3544c256f2aa761f873fc676402d50315162fd710",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "PolarisPanelOrg/Polaris",
+    "assessment": "no matching declaration",
+    "revision": "2f18441f144cd580c2dc7957558f722a7dfab9a1",
+    "sha256": "5ae4c193a7a60238654c049cb16f0b1a12e1f42cfdc464524b982328be83a93b",
+    "dependencies": []
+  },
+  {
+    "project": "PoliticianStep/vless-reality-on-vpn-server",
+    "assessment": "root manifest unavailable",
+    "revision": "e46c799b793ea03855ebf49fe45b32cdc8f69063"
+  },
+  {
+    "project": "Postlog/subgen",
+    "assessment": "no matching declaration",
+    "revision": "cfabf3fd62dce01fb11b664fe8498dc44b3ace7e",
+    "sha256": "d200a19d3c80b40a70e7d2ec668edcd8dbf8c91572c23c6bea5c92801a8ac181",
+    "dependencies": []
+  },
+  {
+    "project": "ProxyCoreWrapper/LLWebPanel",
+    "assessment": "root manifest unavailable",
+    "revision": "1617be630202759c682dd0a86291b522f713625c"
+  },
+  {
+    "project": "ProxyaAnty/proxy-to-vless",
+    "assessment": "declared dependency",
+    "revision": "bafbfcb79d98043a089845f5e43608a2a9b78526",
+    "sha256": "9b88e309709e8c06c88e9888e945ff2f72a742ed82dd6d804e1b5934b6437086",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260622185510-b99c3e56574f",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "R4yya/bizarre-vpn-api",
+    "assessment": "no matching declaration",
+    "revision": "0c78c7cfa8691bc231b6cb1b6913acd654596382",
+    "sha256": "c129c0ab48d801e157276cb13c9d8be050ac9eef8a2bc9784b40219e4811e6d1",
+    "dependencies": []
+  },
+  {
+    "project": "REALalphas/nadkop",
+    "assessment": "no matching declaration",
+    "revision": "43034fc25f0118a628f3c763964e6f857f149877",
+    "sha256": "f942b6571b0d9fbf59b3fd065895dad55d292331f27baa7cb3577a4a07ce039d",
+    "dependencies": []
+  },
+  {
+    "project": "Reiyy/XrayR",
+    "assessment": "declared dependency",
+    "revision": "fb37a277efa26370d095e095294e818ac3a1d64b",
+    "sha256": "636dc8015a95bb1e2ea2da2a724eb4f29c419d1d5da171eca64679ce46ab27ff",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.5.4",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "RioTwWks/RioNexGate",
+    "assessment": "root manifest unavailable",
+    "revision": "1b93894fedf6f29a0e966f3db869cb8c984db5c7"
+  },
+  {
+    "project": "SPW-SL/SPW-XUI",
+    "assessment": "no matching declaration",
+    "revision": "698ff35ecaa3257d38dda1ddd018e90b0fee628d",
+    "sha256": "37b3e6b6d608e6d5b3f7055b39e0ae91443dd02b1a405f852128213bfb3c3f39",
+    "dependencies": []
+  },
+  {
+    "project": "ShAlIow/XrayR3",
+    "assessment": "declared dependency",
+    "revision": "a7451a7da043526ee80189141fa5249ff0cefe4d",
+    "sha256": "a3915ad8e1d26cb53ad36735697b9867fbd448471f8961bbddcd5c9d5ddb4a53",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.8.1",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "SienFeng/AetherUI",
+    "assessment": "declared dependency",
+    "revision": "7816587c93dc552626c6026769cc3773e0cab58a",
+    "sha256": "85ed45249a4f15c594aed9ea5680d0c5bd9b4a883e03237affdbc25b5a363dde",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260728075948-5ca6f4b7d4dc",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Sir-MmD/vpn-ui",
+    "assessment": "declared dependency",
+    "revision": "9b5b5b1d18a8999aedceb5ba1756fb15194c84e2",
+    "sha256": "e7b532f00bdee987fd07417e652e5fafc01d6e09d2e7dcf14faeca312df27453",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Sora39831/3x-ui",
+    "assessment": "declared dependency",
+    "revision": "b2066344f26115b8a72057d257f057ed574b72eb",
+    "sha256": "1df18b60946d08eae886c400dbfe28c15072d93d0a6ac6e185e0e783f18bb644",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261021115930-1b1647cd9ddf",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "SpeedupMaster/vps-panel",
+    "assessment": "no matching declaration",
+    "revision": "73b1dff4d2648aa27f3c300c27bac0b5219273b3",
+    "sha256": "53ec1c8055b14fe6091bf731e25a49d41f7e92befd0194c0ffc3b97c7bb0c24c",
+    "dependencies": []
+  },
+  {
+    "project": "TYKJ749/X-Panel",
+    "assessment": "declared dependency",
+    "revision": "8cc29c4383cec6c0ffba2e45e657399b5d3657b3",
+    "sha256": "4d4559bdaf0c66f44325760efd4f07cf87aa904b9b8c154d4cd3fbaddf177b5d",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Tena-Sen/BoxPanel",
+    "assessment": "no matching declaration",
+    "revision": "857e364db2ef22f6ffdbcbae7b815ac23faafb8e",
+    "sha256": "aa13586434a1a887c6403f2c840d12bc59fa35f372b6eeeb232a1d6388ed9e6a",
+    "dependencies": []
+  },
+  {
+    "project": "XMPlusDev/XMRay",
+    "assessment": "declared dependency",
+    "revision": "f8a8c07a6f728c9e83d03fb3f9df96cc57d6f591",
+    "sha256": "3e36b494646c532a33212d1ef24c0ee975a9065256ccd92d04720f8b4d18a105",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261222153708-cb0b20ee851d",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "Yxnt/v2ray-platform",
+    "assessment": "no matching declaration",
+    "revision": "30498a9e62f9372af500f49d95d58ca9a3ea9a08",
+    "sha256": "3b343d8cce7ec083588606382f3727addde07eae943585f04ec0376b371c585e",
+    "dependencies": []
+  },
+  {
+    "project": "Zlobniy2kx/xray-selector",
+    "assessment": "root manifest unavailable",
+    "revision": "cb0a57da0d94631919aad0a1ba10cc72ffe77305"
+  },
+  {
+    "project": "a736240087/XrayR",
+    "assessment": "declared dependency",
+    "revision": "f65092559727abb39f1ed7b526b814ed144602f1",
+    "sha256": "bb1f2757e821dde09b259ca85372dc0030e8aecde4328a32695fe7ccaf340ccf",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.8.7",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "a923946240/xx-ui",
+    "assessment": "declared dependency",
+    "revision": "5dc5393083f0143c8a2d6256bda69fbfe0aed1b8",
+    "sha256": "3b00c2f48166d43e42fac32fe14d8c0284252c7dd3035fc864b90f3a30f0b240",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261021115930-1b1647cd9ddf",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "abdollahim/portman",
+    "assessment": "no matching declaration",
+    "revision": "69990515d42e219749cbdced356fe043284d74a8",
+    "sha256": "7ae7d0ce0b5a896fd9ec68d88902d451cc3b7515bb40234253afdcc6e06d65eb",
+    "dependencies": []
+  },
+  {
+    "project": "aethxrix/terousd-ui",
+    "assessment": "declared dependency",
+    "revision": "448ad07b93714428066d8057b71332f344516581",
+    "sha256": "9214b67268a8ea2cc779ad83ade905b79f0ca575a50cb925f53c604754198adf",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "arenavak/xui-shop-bot",
+    "assessment": "no matching declaration",
+    "revision": "2346c8eb6b64cf7021cc4f08ba53e685959af448",
+    "sha256": "e607bf1e6810a5e155c13370810aac2b377ba0d1ce5ac4b147b7c9806357fbdb",
+    "dependencies": []
+  },
+  {
+    "project": "ashvvvvv/mini-sb-agent",
+    "assessment": "declared dependency",
+    "revision": "8b4c58a2cf55490c4de0724a826f90887f9f58fa",
+    "sha256": "2ab2d167f0566d3baa7777f15235803b6988ce29ad46d4aedb884de6c84fb9cd",
+    "dependencies": [
+      {
+        "module": "github.com/sagernet/sing-box",
+        "version": "v1.13.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "b1ts23/xray-easy-cascade",
+    "assessment": "no matching declaration",
+    "revision": "261497c99c2caac3d4b585a04de8b54720a36b45",
+    "sha256": "4b1c1c10f4aac97bccc7998f9c86a86229c120df4a0f995072236d2467960eaf",
+    "dependencies": []
+  },
+  {
+    "project": "batonogov/terraform-provider-threexui",
+    "assessment": "no matching declaration",
+    "revision": "b3f11bbee0de7da503408c6fd441229adb65794b",
+    "sha256": "9e758fe8caaf2a251af6eb4cf9106792fcf7ac5cf3e2939e484ab138a57c403a",
+    "dependencies": []
+  },
+  {
+    "project": "batonogov/xray-health-exporter",
+    "assessment": "declared dependency",
+    "revision": "6688ab50ccd348f5096419ea283922a1af42e85d",
+    "sha256": "7f7b1c4fbea7ec395e2e1f54dfa0c8af813aa2fd37bd202bc09f3948de93512b",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "binshao1230/3xui-lite",
+    "assessment": "no matching declaration",
+    "revision": "ed4140a3916cd9bc37955b1e75953fefb51f5fb3",
+    "sha256": "978b72d193c1779337f7b27015182775e535ebe9564bdab1fcca1dafa314f96b",
+    "dependencies": []
+  },
+  {
+    "project": "binshao1230/xpanel",
+    "assessment": "no matching declaration",
+    "revision": "d66024da568cb60d096dd7e2d72aaa5a8b24b5f1",
+    "sha256": "b713fba629c9b91b6013a2749cc2550fd7a7144698fe35d53832f1714f396679",
+    "dependencies": []
+  },
+  {
+    "project": "blackrose76/3x-ui2",
+    "assessment": "declared dependency",
+    "revision": "8a5a9110e11c77fe919a34416a0c9ff83e1e9744",
+    "sha256": "e8fc668f26c0bad2477e68ecacfc35459df30b14329464f156e905bb607b28da",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.250608.1-0.20250724021908-4f45c5faa5f1",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "bychikola/aurora-vpn-panel",
+    "assessment": "root manifest unavailable",
+    "revision": "8209e5fc04a4cd56aee35ead2c8bc91fcf6277ba"
+  },
+  {
+    "project": "cantoblanco/XrayR",
+    "assessment": "declared dependency",
+    "revision": "34b94c6ac9ee20c920d2d5bac42482c08b9d591d",
+    "sha256": "33edd74a990d74d3af31f3df1d6af10be4446125a6e5dd4d61eaf66ca15ddfdd",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "chenxinxin7373-oss/qiming-panel",
+    "assessment": "no matching declaration",
+    "revision": "d3fec35fb45eb0a62179b194ab02071d4ada7eea",
+    "sha256": "8eeb7a7a2b710d3790f9fb6f5a2750ad005301e3dc09e63e14d20474be7286ba",
+    "dependencies": []
+  },
+  {
+    "project": "chethober/xtune",
+    "assessment": "root manifest unavailable",
+    "revision": "ccd0e5608dc8680581f9993a2241a154528eaf82"
+  },
+  {
+    "project": "coding-leaf/xray-panel",
+    "assessment": "no matching declaration",
+    "revision": "96b075500ce81c763298927ced50dfa7cea6210b",
+    "sha256": "33af61076b189bd4bd4b1fddce71aa0a4cbfb9956110a85fceaa3bc7fe65fced",
+    "dependencies": []
+  },
+  {
+    "project": "coinman-dev/3ax-ui",
+    "assessment": "declared dependency",
+    "revision": "fd4533596bca2e90d473424c1f8aa7a964f7e3ec",
+    "sha256": "652167542d15cfa24601ed5c5e9d28ff33ce0ad332023913e8800fc36f11a956",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "cuijianzhuang/Polaris",
+    "assessment": "no matching declaration",
+    "revision": "2f18441f144cd580c2dc7957558f722a7dfab9a1",
+    "sha256": "5ae4c193a7a60238654c049cb16f0b1a12e1f42cfdc464524b982328be83a93b",
+    "dependencies": []
+  },
+  {
+    "project": "digilolnet/client3xui",
+    "assessment": "no matching declaration",
+    "revision": "ad44e701eb06fbabe3f1f6c3be4ffc5e4504aee2",
+    "sha256": "f24a6377ece53117c7c626890e2ddd94d82092b19fec9ace8a27ffdfebf1e470",
+    "dependencies": []
+  },
+  {
+    "project": "ebiraaam/Ebii",
+    "assessment": "no matching declaration",
+    "revision": "dd07bfb3d37e0b2633156d52fd69f484157d0eb8",
+    "sha256": "e0fa60fda78e1193077eb8f24b459e4aecd9d55dfa59b3a48366a311a0f93e1d",
+    "dependencies": []
+  },
+  {
+    "project": "echohorizon614/gucci-3x-ui",
+    "assessment": "declared dependency",
+    "revision": "fcd77b09a2b4690d06caf18aea34f6fbd513b992",
+    "sha256": "0136f7ee7afc17459c2a28c0af787bc56feea7790b32836149a689218bf7949f",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260728075948-5ca6f4b7d4dc",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "erfjab/Mini3xuiBackuper",
+    "assessment": "no matching declaration",
+    "revision": "bb1d6ec905b9cbab9cc0aacb38789cf52d5ff1d1",
+    "sha256": "6968e8d365888850389d2a0c6ea90a0e61632e30ac99794107f0744308d4d37e",
+    "dependencies": []
+  },
+  {
+    "project": "eris4444/ex-ui",
+    "assessment": "declared dependency",
+    "revision": "10434ca81bddd7fb93a4eb0927cca2011b2a5c42",
+    "sha256": "3684340f5b19d6d562c9bf03ef078b7799178cd6583d6117a3e7a6886649eacd",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260728075948-5ca6f4b7d4dc",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "govnoeby/67-Ui",
+    "assessment": "declared dependency",
+    "revision": "1fc500fab49eac68314b8e465ec170f2b20f7bec",
+    "sha256": "2f57d611c8fb49fb2dcc49631bb74828b1011d4e08ee193ac2bf2d7e78fa8472",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "greatxof/3xui-work-sun",
+    "assessment": "root manifest unavailable",
+    "revision": "183b51948bade42dff6caaef88bcb07e2fb63eaa"
+  },
+  {
+    "project": "gunzi-666/XrayR",
+    "assessment": "declared dependency",
+    "revision": "82ee28597664c71ff2a7c48465cb8f9b74f1f8e1",
+    "sha256": "594b80cb11bf4375db5ca5f2deaa0cf9e473d9ccc91063c838857591f98a7934",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260206.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "guxi666/x-vault",
+    "assessment": "no matching declaration",
+    "revision": "1738f1612aae3c341d9cf639f5143e13b405115e",
+    "sha256": "1b58a9d0078a8e181a1b0e88fff48edfc41b0aab7cbf6225e75811eb871b334e",
+    "dependencies": []
+  },
+  {
+    "project": "hamismartsystems/Hami_panel",
+    "assessment": "no matching declaration",
+    "revision": "2620d2aac04427c1c1e1971dcfb2ab39f1e0e95b",
+    "sha256": "7a41463c5a1f182f0bc165d8a2129e2c56a2ee528a29f223440e8d1a9cbf1a9a",
+    "dependencies": []
+  },
+  {
+    "project": "helloandworlder/OpenUI",
+    "assessment": "declared dependency",
+    "revision": "6155f2073107cdc7740c71aabe7973c39fc6bff6",
+    "sha256": "d181dce0044d8ec635b9f76346707b0bc26e7a952ea301c5aff0a5b57073b961",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "iPmartNetwork/VortexUI",
+    "assessment": "declared dependency",
+    "revision": "b2cdad79cc358a79905d3a6714e4721c549c5b9e",
+    "sha256": "651b701e39fe02f774202493b32d842f42784afd0785d38dc591ac8888421de9",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "icomium/keenetic-xray-go-panel",
+    "assessment": "no matching declaration",
+    "revision": "d8060f130e3876255840fa57de6ac5ceaaa01850",
+    "sha256": "b46636a4482fb404a711c301d8df7e40518b30c7191ab47a407173f18bb7bb28",
+    "dependencies": []
+  },
+  {
+    "project": "imrui/xray-pilot",
+    "assessment": "no matching declaration",
+    "revision": "e3bd5b8e891cfb912824d7e85078d9acb69bb5e0",
+    "sha256": "508e680567f989df3ef64658c710abef1ca9a19bc4cdc49f1a68f74569f5a4ca",
+    "dependencies": []
+  },
+  {
+    "project": "internetkafe/deathcore",
+    "assessment": "no matching declaration",
+    "revision": "59750ab5598e53d055e1a0314170045f6f0ce210",
+    "sha256": "898ce311c92f69c7a83f3e3dd7226ec1c80b40ece00cc6d8b44fae5ffa031b40",
+    "dependencies": []
+  },
+  {
+    "project": "itning/3x-ui-traffic-exporter",
+    "assessment": "no matching declaration",
+    "revision": "cf718001839fe1decc8fd3646143f7daec649950",
+    "sha256": "7f5499dba2e525c28d7b80351ef29485aae6d2574b3a2563489f11c44f570281",
+    "dependencies": []
+  },
+  {
+    "project": "k2so-dev/awgx",
+    "assessment": "no matching declaration",
+    "revision": "cce80584acbbb3996e3650cbd2a26f2ba15abd57",
+    "sha256": "1558691250c27de6b02811069ec9f8c374792b472e6a790b83dadabda07311cb",
+    "dependencies": []
+  },
+  {
+    "project": "kereal/rs8kvn_bot",
+    "assessment": "no matching declaration",
+    "revision": "144413ca4d5a591459822507ea6ef0a1ed9b7948",
+    "sha256": "3c9109bdf26d6898a1b9a33edd08050e9dffcff7b03e45a26038f86ad5607e98",
+    "dependencies": []
+  },
+  {
+    "project": "kesaragamage678-ship-it/3x-ui-newmod",
+    "assessment": "declared dependency",
+    "revision": "377aac57f57c81f4f37a70572bb99dab1ce9a4e5",
+    "sha256": "0136f7ee7afc17459c2a28c0af787bc56feea7790b32836149a689218bf7949f",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260728075948-5ca6f4b7d4dc",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "kjxv-1/3x-ui",
+    "assessment": "declared dependency",
+    "revision": "976ef1fbf4b0b1b887a9dddf9fc00362d72c98ce",
+    "sha256": "65959016919d8139198f17cef6e7edbc60563effdcadfc6b4391af914d72ba89",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261010092107-701af60772cd",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "kokmmm33/mysuoha",
+    "assessment": "root manifest unavailable",
+    "revision": "89ba8ad6d97b8cbeadfb4c905b4d43e93efe92f3"
+  },
+  {
+    "project": "kuizw9/XrayR",
+    "assessment": "declared dependency",
+    "revision": "d656239659e2ce249febb3eaaf2736b9d2745792",
+    "sha256": "c2b4cba4d01f7ad7f5575ca62a2f5ed7e75f799d9c00fc1177eb7b55995178ec",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.250306.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "kukumi1/flux-panel-plus",
+    "assessment": "root manifest unavailable",
+    "revision": "03595843962d6bfff9f75180e44e45d06b13453f"
+  },
+  {
+    "project": "lineSence/vpnstack",
+    "assessment": "no matching declaration",
+    "revision": "33cb4995fe2ef74b9b4f1e16bcd2d52421072940",
+    "sha256": "8088d8487675e04cfde99cee5da70418d4699753b8b6189b4311f2c33e07906b",
+    "dependencies": []
+  },
+  {
+    "project": "liyansum/XrayR",
+    "assessment": "declared dependency",
+    "revision": "a9df56584ebd97b68e6987fcf2cd207cbbc27d3f",
+    "sha256": "d8b2f4aa98ca556cdfb33def375b20e52367d439ac90e0cd333d82dea5fdf4ad",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260812055538-6a66a74037d4",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "macrodigital283/lightxray",
+    "assessment": "declared dependency",
+    "revision": "1f328718f629e3d940b0c5d979bc7887ab5bfb92",
+    "sha256": "7fbb986ef314f936e26351ee988d8c0c1f20f117e1243e6b219b7c8346022088",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.250608.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "maxname/xray-console",
+    "assessment": "declared dependency",
+    "revision": "c083acb2b8c98c3cd4148d11157aa454c681bbd5",
+    "sha256": "27563bc1dcdc8cc1833a848eb32797c345a7db852005ed6bede4ad5cb0d6cc43",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261109052709-676eaf66f8f0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "mdaltoon10/D-UI",
+    "assessment": "declared dependency",
+    "revision": "722a7fdc20bdc50961eac9e6932935d9f85f4216",
+    "sha256": "fa634804d8e93b9e0452a7ee2690c9b5009966cbb283fa45e64034040504992b",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260627131803-45cf2898ab12",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "miladrahimi/p-manager",
+    "assessment": "declared dependency",
+    "revision": "5c745f6e0ef3da3ba231fb568b3b7de4f5a46d58",
+    "sha256": "8f34d74ba49faa19b328c2168d1f2a5a4507bc88a4829b5dc32ab8bdbda24531",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "mixin27/xui-telegram-sidecar",
+    "assessment": "no matching declaration",
+    "revision": "f29d315b63320b57a71f0122869978468a432c75",
+    "sha256": "cb1d15aaa263a69ab17fd0cea23cd297e8e2ab574437fa22d1d51b764b02b60f",
+    "dependencies": []
+  },
+  {
+    "project": "moyalx/3xray-exporter",
+    "assessment": "no matching declaration",
+    "revision": "9125df84b2001e2774426b8e4c7bca38bb786624",
+    "sha256": "9334a889bdb97db99122ff94f49bda775bda985e035a3a403351629948a46c92",
+    "dependencies": []
+  },
+  {
+    "project": "mrDuckdevX/nematolahi-Ui",
+    "assessment": "declared dependency",
+    "revision": "7ff9e322388c34e144cabc7614c5b4f38deaa990",
+    "sha256": "3015f1df5944eff03078a676e0f17ab93a7acfbf2a17d67f0a3ccc794211c670",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260930074004-b26a91de4f32",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "navidhaghpanah/sirgsm-vpn-panel",
+    "assessment": "declared dependency",
+    "revision": "bff6d517c421905be54f374734e99c9e23a961a4",
+    "sha256": "18b597d661bb989c5fbccb72f8e421a669a7d4e0cc46a25d3389965c42966d96",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261031132019-a4a3dff5b20c",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "nbbk/zhexuexi-agent",
+    "assessment": "no matching declaration",
+    "revision": "c12def6fed2429074e9bb458114a69c331728fd6",
+    "sha256": "c8c047f11654cddaded74b30fb28dd1b201d45af3e1b04bffd9a18bfee090b97",
+    "dependencies": []
+  },
+  {
+    "project": "nbbk/zhexuexi-node-backend",
+    "assessment": "no matching declaration",
+    "revision": "356d11167b9cabb6e50fe1ef6bd2670f8b173add",
+    "sha256": "dbf078d576b9a056ace0845abeb6b75ce25ac6eb098ab61e13bdef0d439b30de",
+    "dependencies": []
+  },
+  {
+    "project": "neoauroraproject/neoexit",
+    "assessment": "no matching declaration",
+    "revision": "29d8c9570400614ed8aead61d1d2ed8fdbbe6b75",
+    "sha256": "8ecf63c1b0a561a97c93fc77f7be8c1b7190124762666eba7188d141fd89c7a0",
+    "dependencies": []
+  },
+  {
+    "project": "nike38rus/3x-ui-exporter",
+    "assessment": "declared dependency",
+    "revision": "6ff92909b49c3d6869b126140745221e49d4758d",
+    "sha256": "ad1a8a5cc94419112dc24c0c95abcc7e65355bb0c000710af9eb06c6c9402cba",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261222153708-cb0b20ee851d",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "oproskyrin/MikrotikVPN",
+    "assessment": "root manifest unavailable",
+    "revision": "e432c04269f50b12c0b1b25d51ac855dbea6eda3"
+  },
+  {
+    "project": "qwertyhq/xray-analyzer",
+    "assessment": "root manifest unavailable",
+    "revision": "c3182014b5e687fcee780e74deda7741327c40fd"
+  },
+  {
+    "project": "radinmovafaghh-coder/radpanel",
+    "assessment": "declared dependency",
+    "revision": "bd6c83527c031f3fd291b7d0951bf420a49dfd48",
+    "sha256": "43a37d2ce7c641245076a57869d181e218cfd54fe5a22d340c7d488c2ea1c30e",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260908222543-52a412d9e2f5",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "remnaweb/kite",
+    "assessment": "no matching declaration",
+    "revision": "af3c25f0078fd51aa9291e125e598ae0141dcea4",
+    "sha256": "8f796851067726a5cbf1f57c3a443cab6e669300aaecfa261f9686b448409c06",
+    "dependencies": []
+  },
+  {
+    "project": "sachilz/v2ray-personal-gateway",
+    "assessment": "root manifest unavailable",
+    "revision": "d825d1ed03db0464f89da8d0a4f40691546af0d0"
+  },
+  {
+    "project": "shisui1511/xkeen-control-panel",
+    "assessment": "no matching declaration",
+    "revision": "83689312857eb0a2d4017b80ff41ac14d93bf28c",
+    "sha256": "2f9d97d54436060a0ced3817be1181fe7de0781cc43341ac34259e5a56fccaae",
+    "dependencies": []
+  },
+  {
+    "project": "shlima/xray-vars-exporter",
+    "assessment": "no matching declaration",
+    "revision": "e46d0dbeb23d7c7f31cec20bf959624a8c7477bf",
+    "sha256": "783938e428e35e4ff843f20babcdfbc65e8a189d17bdd5eeb57ea4895ee381c0",
+    "dependencies": []
+  },
+  {
+    "project": "sleepingF0x/xui-remote",
+    "assessment": "no matching declaration",
+    "revision": "a72881a0824a93cba6625c50b35619b233358642",
+    "sha256": "f83af92cff9fcff996dfc42a9d08ca804e4e32c0ca38497d762c84c5746aa4c0",
+    "dependencies": []
+  },
+  {
+    "project": "sobhanaz/bobres-3x-ui-telegram-panel",
+    "assessment": "no matching declaration",
+    "revision": "3d2977225c8985dbd1f0e2099f1bc6f0ff0cbd2d",
+    "sha256": "b49f39487823f35e133bc8edaff8456ffb77e43670f0cc35a618b47572f2a12f",
+    "dependencies": []
+  },
+  {
+    "project": "songliqun/SSPanel",
+    "assessment": "root manifest unavailable",
+    "revision": "4067b60b8cec8e4fa718aa5cbb2ec37487b37bab"
+  },
+  {
+    "project": "suiyuebaobao/raypilot-xray-panel",
+    "assessment": "no matching declaration",
+    "revision": "b28377ec3371a784439e37863975df6be88d2811",
+    "sha256": "33dafcda02671d3c6210985f1bf506db135ddb25dcd799624ee24635f2f39d90",
+    "dependencies": []
+  },
+  {
+    "project": "tenadolanter/xcontrol",
+    "assessment": "declared dependency",
+    "revision": "ede69bbb9e7c910c5ba20ac24205fc6a53d5e67e",
+    "sha256": "0990249b87c61c1605e3bb74263d51c804bd3d54d4af29dbd7dfc138c9324e20",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.4.2",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "tpxcer/o-ui",
+    "assessment": "no matching declaration",
+    "revision": "3338184fc7d280053dd518a489dbeed73f9d0b15",
+    "sha256": "17cd1c41aadb3a1d21bc075c29595c6766567b3183575b83de32cc24fc86fa57",
+    "dependencies": []
+  },
+  {
+    "project": "trojanpanel/trojan-panel",
+    "assessment": "no matching declaration",
+    "revision": "a28d67cee3b100b31a5d1e36e6177223796cf2be",
+    "sha256": "fda489682f86193900c7e2fab0da81edcd7f21377fe0587d3c39fa88f07dc42f",
+    "dependencies": []
+  },
+  {
+    "project": "trojanpanel/trojan-panel-core",
+    "assessment": "declared dependency",
+    "revision": "44f674e10deb16f06143c694050f4f1c29427739",
+    "sha256": "508cfdececbb91d270d2cd0ca0ebfacc1b39b86a78930dec5bc5bb2e323f5298",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.8.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "uuigww/home-proxy",
+    "assessment": "no matching declaration",
+    "revision": "db1703e4085940a7f896457287a1bfd46f2fb8ba",
+    "sha256": "fc10dad626991dff5ce331fb2c3a37c29914e6dc91c92e4423f5e34841db100b",
+    "dependencies": []
+  },
+  {
+    "project": "vados-dev/3x-ui",
+    "assessment": "declared dependency",
+    "revision": "2fc9213cd9023c335fabab2571c73cb5c71b68e2",
+    "sha256": "50dd1175beb68964cb17b82ab73cd7009c324ad91217897e86b03c92a968cbeb",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "valkorobov/xray-easy",
+    "assessment": "no matching declaration",
+    "revision": "84b7a5cb38a3692c0e5054a5e2eac567301ad405",
+    "sha256": "a0a97cb6c4f41487a20a33663f83f47dbed726cba5a9d6eff7edb47ba4e08682",
+    "dependencies": []
+  },
+  {
+    "project": "vaxilu/x-ui-xray",
+    "assessment": "root manifest unavailable",
+    "revision": "17a3ccb40d0f6e3b3464d1a9d4e14d6e0ee96834"
+  },
+  {
+    "project": "vyto4ka/vynel",
+    "assessment": "declared dependency",
+    "revision": "28c16b6fe29178b0cd8517405a6009ab7521ada4",
+    "sha256": "9f9615a5a37e95b712941f64f573e290386fb6f979e416169071eaaf386adbbe",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260711155151-50231eaff98c",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "w99betaCODER/Wisp",
+    "assessment": "declared dependency",
+    "revision": "8347ddffc1411dda3a9fdce8b696b7b176cec736",
+    "sha256": "3d9c89cc0f6bc15df13a76beedbc0f4e7d438c91e622ed5559aac67974846fb5",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "wericool/HONOR-XD20-VPN",
+    "assessment": "root manifest unavailable",
+    "revision": "7b12310a49a899d876a4931b5e40b04edbee3eb9"
+  },
+  {
+    "project": "whjacksonli/3x-ui",
+    "assessment": "declared dependency",
+    "revision": "fb7c138a0ad99bb5f12a0b30649786dbdcc2b6ad",
+    "sha256": "23a33a6921091f9a3be477e3eb7cd734eb0ef3c02755fda1ab5b7be7089271b4",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261031132019-a4a3dff5b20c",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "whjacksonli/xmb",
+    "assessment": "declared dependency",
+    "revision": "f331133efe5ccb7227000d92276ed486d902a51f",
+    "sha256": "a8ce80c102abe108e2f3d2bee5054af2cdf8f2728fd576bfc6c2fbf25a1189bb",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261031132019-a4a3dff5b20c",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "wooxi/nodex",
+    "assessment": "declared dependency",
+    "revision": "10dba3f7da68236e4f893e7df69d51925714443b",
+    "sha256": "5337ce5cfa590e11f04c6b4ff744666297ebbfb69e8fd1bb0c1cf358447f5d0f",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "wstimin/shiye-3x-ui",
+    "assessment": "declared dependency",
+    "revision": "ae2bc31ed0e5d9736c2edca5cafc3914cd982698",
+    "sha256": "178485c907bc70d180c2c182cb77a36f93935cd7be2158f2ffb64fa4f87d148a",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20260908222543-52a412d9e2f5",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "yeasinulhoquetuhin/x-ui",
+    "assessment": "declared dependency",
+    "revision": "3572e0d6a24a85f48077105292cd26d686f01f62",
+    "sha256": "4875c049982d7279f61676d05c40691c3f1bfd8354e78e2d3fc0813df597b8b8",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.0",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "yond36/xray-relay-panel",
+    "assessment": "no matching declaration",
+    "revision": "3752d421d7253d0fb636e64a45866be5de2364c5",
+    "sha256": "7e11f523668b7bdef5aa17c35220bb3e1eeade54d82c21d93f5b29ed35e8e56a",
+    "dependencies": []
+  },
+  {
+    "project": "yuchen0x1/Xray-server-management-panel",
+    "assessment": "declared dependency",
+    "revision": "74dae49f54572c8142a7c2afc1d7336c4fa11315",
+    "sha256": "93d6cec5dc506a9d31ba0cae086aeaf56e872fda3f8c4d706fd2cba521ddc750",
+    "dependencies": [
+      {
+        "module": "github.com/xtls/xray-core",
+        "version": "v1.260327.1-0.20261021115930-1b1647cd9ddf",
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "project": "zbndev/3x-ui-exporter",
+    "assessment": "no matching declaration",
+    "revision": "ebeac947319eb22dd98564b7d8b86e31d3778d74",
+    "sha256": "f78591dffa98e97cf19173232570c0eaea6baa464373bc9a6ec2a6d9133ec68e",
+    "dependencies": []
+  }
+]

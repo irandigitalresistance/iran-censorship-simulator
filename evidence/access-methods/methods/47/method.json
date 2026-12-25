@@ -1,0 +1,30 @@
+{
+  "id": "47",
+  "name": "Independent uplink",
+  "family": "Alternate links and content delivery",
+  "concept": "Reach a separate access network, such as a satellite service or another uplink with a physically independent outward path.",
+  "limits": "Local availability and downstream connectivity are prerequisites. A second link with the same international gateway can fail alongside the first.",
+  "grade": "Reported",
+  "scope": "12 January 2026 · Starlink, including western Iran, during the national blackout.",
+  "note": "Three users interviewed by Reuters reported continued service in some locations alongside disruptions elsewhere. Independent reachability in those places is plausible. Exact locations, access quality and population coverage were not measured.",
+  "sources": [
+    [
+      "Reuters interviews",
+      "https://www.investing.com/news/world-news/iranians-tap-musks-starlink-to-skirt-internet-blackout-sources-say-4442937"
+    ]
+  ],
+  "aliases": [
+    "Independent uplink"
+  ],
+  "references": [
+    [
+      "Comparative Iran outage study",
+      "https://ooni.org/post/2022-iran-technical-multistakeholder-report/"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Access network",
+    "Outside service"
+  ]
+}

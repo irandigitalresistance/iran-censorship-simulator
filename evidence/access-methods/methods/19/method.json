@@ -1,0 +1,34 @@
+{
+  "id": "19",
+  "name": "Publisher-operated reverse proxy",
+  "family": "Application proxies",
+  "concept": "The publisher offers a reachable front end that retrieves requests from its own service.",
+  "limits": "The front end needs access to its upstream. The publisher controls origin identity, content and access rules.",
+  "grade": "Unverified",
+  "scope": "19 December 2023 · Iran, no ISP reported for the related mirror.",
+  "note": "A BBC Persian copy was reported accessible through RSF. The report does not establish a publisher-operated reverse proxy forwarding requests to the original site. No qualifying provider or date was found for that architecture.",
+  "sources": [
+    [
+      "RSF description",
+      "https://rsf.org/en/bbc-news-persian-can-be-accessed-again-online-iran-thanks-rsf-mirror-site"
+    ]
+  ],
+  "aliases": [
+    "Publisher-operated reverse proxy"
+  ],
+  "references": [
+    [
+      "nginx proxy documentation",
+      "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+    ],
+    [
+      "nginx source",
+      "https://github.com/nginx/nginx"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

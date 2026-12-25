@@ -1,0 +1,34 @@
+{
+  "id": "20",
+  "name": "Shadowsocks",
+  "family": "Application proxies",
+  "concept": "An encrypted proxy protocol with a client component and a cooperating remote relay.",
+  "limits": "The relay address and its transport remain subject to network conditions. The relay-to-destination leg still needs connectivity.",
+  "grade": "Telemetry",
+  "scope": "13–25 June 2025 · BeePass VPN, national figures. Carrier-specific results unavailable.",
+  "note": "BeePass runs Outline with Shadowsocks. Between 13 and 17 June, outbound traffic fell faster than the count of connected addresses. Service fell sharply during the blackout and usage reached about half its earlier level by 25 June. Connected addresses alone overstate usable traffic.",
+  "sources": [
+    [
+      "Joint shutdown study, BeePass",
+      "https://filter.watch/wp-content/uploads/sites/2/2026/01/Irans-Stealth-Blackout_-A-Multi-stakeholder-Analysis-of-the-June-2025-Internet-Shutdown.pdf#page=21"
+    ]
+  ],
+  "aliases": [
+    "Shadowsocks"
+  ],
+  "references": [
+    [
+      "Shadowsocks Rust source",
+      "https://github.com/shadowsocks/shadowsocks-rust"
+    ],
+    [
+      "Outline server source",
+      "https://github.com/OutlineFoundation/outline-server"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

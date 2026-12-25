@@ -1,0 +1,38 @@
+{
+  "id": "8",
+  "name": "Oblivious DoH (ODoH)",
+  "family": "DNS resolution",
+  "concept": "Separate the relay that sees the client from the resolver that reads the DNS question. The question stays encrypted through the relay.",
+  "limits": "Requires both cooperating roles and a usable path. Its experimental specification describes a DNS privacy mechanism. The later application connection is a separate exchange.",
+  "grade": "Unverified",
+  "scope": "Iranian provider, date and working conditions unknown.",
+  "note": "No source reviewed confirmed a participating oblivious relay and target returning a usable answer in Iran. The ordinary DoH measurements do not identify that pair.",
+  "sources": [
+    [
+      "RFC 9230",
+      "https://www.rfc-editor.org/rfc/rfc9230.html"
+    ],
+    [
+      "DNSCheck coverage",
+      "https://github.com/ooni/spec/blob/master/nettests/ts-028-dnscheck.md"
+    ]
+  ],
+  "aliases": [
+    "Oblivious DoH (ODoH)"
+  ],
+  "references": [
+    [
+      "RFC 9230",
+      "https://www.rfc-editor.org/rfc/rfc9230.html"
+    ],
+    [
+      "ODoH Go source",
+      "https://github.com/cloudflare/odoh-go"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

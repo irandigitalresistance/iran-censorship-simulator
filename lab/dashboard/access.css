@@ -130,7 +130,7 @@
   #access-list { display: none; }
   .access-mobile { display: grid; }
   .access-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .access-search > div, .access-mobile { grid-column: 1 / -1; }
+  .access-search > div, .access-mobile, #access-coverage { grid-column: 1 / -1; }
   #page-access .hero-meta { display: none; }
   #page-access #access-day { width: 100%; }
 }
@@ -158,3 +158,24 @@
 @media (max-width: 370px) {
   .access-outcome::before { display: none !important; }
 }
+.source-library { padding: 14px 18px; font-size: 13px; overflow-wrap: anywhere; }
+.source-library > summary, .source-builds > summary, .evidence-model > summary { cursor:pointer; font-weight:650; }
+#access-library-count { margin-left:12px; color:var(--muted); font-weight:500; }
+.source-library p,.research-card p { margin:8px 0; color:var(--muted); line-height:1.55; }
+.lead-controls,.evidence-model label,.lead-entry summary { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; }
+.lead-controls input,.lead-entry summary span { flex: 3 1 270px; }
+#page-access .lead-controls select { flex:1 1 140px; }
+.lead-entry { border-top:1px solid var(--line); padding:10px 0; }
+.lead-entry summary { cursor:pointer; justify-content:space-between; }
+.lead-entry summary span { color:var(--accent); font-weight:600; }
+.lead-entry small { text-transform:capitalize; color:var(--muted); font-size:12px; }
+.research-card { padding:18px 22px; font-size:13px; border-block:1px solid var(--line); overflow-wrap:anywhere; }
+.research-card h3 { margin:0 0 10px; font-size:15px; }
+.research-flow { display:flex; gap:6px; flex-wrap:wrap; align-items:center; color:var(--teal); }
+.research-flow strong { background:var(--teal-bg); border-radius:6px; padding:6px 10px; font-size:12px; }
+.source-builds,.evidence-model { background:#f6f9fc; padding:12px; border-radius:9px; margin-top:12px; }
+.source-build { padding:10px 0; display:grid; border-top:1px solid var(--line); gap:3px; }
+.source-build small,.source-build span { color:var(--muted); font-size:12px; }
+#page-access .evidence-model select { max-width:142px; margin-left:auto; }
+.evidence-model label { margin:6px 0; }
+.evidence-model output { display:block; font-weight:650; margin-top:12px; }

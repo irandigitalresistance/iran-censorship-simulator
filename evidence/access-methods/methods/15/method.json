@@ -1,0 +1,38 @@
+{
+  "id": "15",
+  "name": "Multipath TCP",
+  "family": "Transport and addressing",
+  "concept": "Allow one logical TCP connection to use multiple available network paths.",
+  "limits": "Requires compatible endpoints and at least one usable path. Paths that share an outage can fail together.",
+  "grade": "Unverified",
+  "scope": "Iranian provider, date and working conditions unknown.",
+  "note": "The 2022 fixed and mobile traffic shifts are compatible with people changing networks. No evidence identified a single Multipath TCP session maintaining service across its subflows.",
+  "sources": [
+    [
+      "RFC 8684",
+      "https://www.rfc-editor.org/rfc/rfc8684.html"
+    ],
+    [
+      "outage observations",
+      "https://ooni.org/post/2022-iran-technical-multistakeholder-report/"
+    ]
+  ],
+  "aliases": [
+    "Multipath TCP"
+  ],
+  "references": [
+    [
+      "RFC 8684",
+      "https://www.rfc-editor.org/rfc/rfc8684.html"
+    ],
+    [
+      "Linux kernel implementation documentation",
+      "https://docs.kernel.org/networking/mptcp.html"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Selected path",
+    "Service"
+  ]
+}

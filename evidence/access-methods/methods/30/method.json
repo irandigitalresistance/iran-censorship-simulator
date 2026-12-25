@@ -1,0 +1,34 @@
+{
+  "id": "30",
+  "name": "OpenConnect and ocserv",
+  "family": "Network tunnels",
+  "concept": "The AnyConnect-compatible mode uses a TLS connection and can use a DTLS UDP channel for data. The TCP/TLS channel can carry data if UDP is unavailable.",
+  "limits": "The server must support that mode and the TCP path must remain reachable for the fallback. Other OpenConnect protocol modes have their own behavior.",
+  "grade": "Reported",
+  "scope": "12 January 2023 · Android client in Iran, ISP unknown, asymmetric throughput.",
+  "note": "A user reported a working OpenConnect session to ocserv with a much slower upload than download. Server and transport behavior varied. Neither the cause nor the scope of the impairment is verified.",
+  "sources": [
+    [
+      "ocserv issue",
+      "https://gitlab.com/openconnect/ocserv/-/work_items/488"
+    ]
+  ],
+  "aliases": [
+    "OpenConnect and ocserv"
+  ],
+  "references": [
+    [
+      "OpenConnect source",
+      "https://gitlab.com/openconnect/openconnect"
+    ],
+    [
+      "ocserv manual",
+      "https://gitlab.com/openconnect/ocserv/-/blob/master/doc/ocserv.8.md"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

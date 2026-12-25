@@ -4,7 +4,7 @@ window.LabAccess = (() => {
   let $, api, element, button, optionList, data, loading;
   let methodId = "3", outcome = "";
   const pageSize = 7;
-  const fields = ["provider", "from", "through", "condition", "evidence", "family", "search"];
+  const fields = ["provider", "from", "through", "condition", "evidence", "family", "coverage", "search"];
   const outcomes = {"": "All", worked: "Worked", mixed: "Mixed", failed: "Failed",
     indirect: "Indirect", unverified: "Unverified"};
   const number = n => n.toLocaleString("en-US");
@@ -140,6 +140,10 @@ window.LabAccess = (() => {
   }
 
   function drawRows(container, {method, rows}) {
+    if (!rows.length) {
+      container.append(element("h3","Historical evidence"),element("p","No matched observations in the archive. This method has no measured success rate."));
+      return;
+    }
     const top = element("div", undefined, "access-row-heading");
     const filter = element("select");
     filter.setAttribute("aria-label", "Show evidence results");
@@ -183,6 +187,166 @@ window.LabAccess = (() => {
     showResults(0);
   }
 
+  function researchCard(method) {
+    const box = element("section", undefined, "research-card");
+    box.append(element("h3", "How the method is documented"));
+    const diagram = element("div", undefined, "research-flow");
+    for (const step of method.diagram) {
+      if (diagram.children.length) diagram.append(element("span", "→"));
+      diagram.append(element("strong", step));
+    }
+    box.append(diagram,element("p", method.limits), sourceLinks(method.references));
+    if (method.studies?.length) {
+      const reading = element("details", undefined, "source-builds study-list");
+      reading.append(element("summary", "Related papers · " + method.studies.length),
+        element("p", "These reading notes group related publications and preprints. They add no observations to the historical results."));
+      for (const study of method.studies) {
+        const row = element("div", undefined, "source-build");
+        row.append(element("strong", study.title), element("small", study.kind), element("span", study.note),
+          sourceLinks(study.records.map(url => [new URL(url).hostname, url])));
+        reading.append(row);
+      }
+      box.append(reading);
+    }
+    const steps = extensionViews.models?.[method.id];
+    if (steps) {
+      const exercise = element("details",undefined,"evidence-model");
+      exercise.append(element("summary","Try an evidence check · illustrative model"),
+        element("p","Choose observations for one synthetic case. This checklist tests whether the observations support the described result. It runs no protocol and leaves the historical record unchanged."));
+      const output = element("output");
+      const choices = steps.map(text => {
+        const name = element("label",text);
+        const select = element("select");
+        optionList(select,[["","Unknown"],["yes","Observed"],["no","Absent"]]);
+        name.append(select);
+        exercise.append(name);
+        return select;
+      });
+      let requestId=0;
+      const compute = async () => {
+        const revision=++requestId;
+        try {
+          const state=await api("/api/models",{method:method.id,states:choices.map(c=>c.value)});
+          if(revision===requestId) {
+            output.textContent=state.outcome;
+            output.title=state.model+" "+state.version+" · "+state.scope;
+          }
+        } catch(e) { if(revision===requestId) output.textContent=e.message; }
+      };
+      for (const c of choices) c.onchange = compute;
+      compute();
+      exercise.append(output);
+      box.append(exercise);
+    }
+    const sample=extensionViews.examples?.[method.id];
+    if (sample) {
+      const timeline=element("details",undefined,"source-builds");
+      timeline.append(element("summary","Synthetic delivery timeline · "+sample.results.length+" cases"),
+        element("p","Example durations are illustrative. This model checks delivery order and a deadline. It does not measure a provider."));
+      sample.results.forEach((result,index)=>{
+        const card=element("div",undefined,"source-build");
+        const inputs=sample.inputs.cases[index];
+        card.append(element("strong","Case "+(index+1)+" · "+result.outcome+" · "+inputs.deadline_ms+" ms deadline"));
+        for (const e of result.events) card.append(element("span",e.time_ms+" ms · "+e.stage+" · "+e.state));
+        timeline.append(card);
+      });
+      box.append(timeline);
+    }
+    const projects = data.projects.filter(p => p.methods.includes(method.id));
+    if (projects.length) {
+      const list = element("details",undefined,"source-builds");
+      list.append(element("summary",projects.length + " pinned source " + (projects.length === 1 ? "project" : "projects")));
+      list.append(element("p","These are source associations. A panel and its engine require separate compatibility checks."));
+      for (const p of projects) {
+        const row = element("div",undefined,"source-build");
+        const link = element("a",p.project + " ↗");
+        link.href = "https://github.com/" + p.project + "/tree/" + p.revision;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        row.append(link,element("small",[p.role, p.language, p.license || "License unknown",p.archived && "Archived"].filter(Boolean).join(" · ")),
+          element("span",[p.revision.slice(0,10),p.check,p.status].join(" · ")));
+        for(const dependency of p.dependencies || []) {
+          row.append(element("span","Declared dependency · "+dependency.module+" "+dependency.version));
+        }
+        list.append(row);
+      }
+      box.append(list);
+    }
+    return box;
+  }
+
+  let extensionViews = {};
+  const levels = {network: "Network comparison", timing: "Offline timing model",
+    checklist: "Evidence checklist only", reference: "Documentation only"};
+  function coverage(id) {
+    if (extensionViews.comparisons?.[id]) return "network";
+    if (extensionViews.examples?.[id]) return "timing";
+    if (extensionViews.models?.[id]) return "checklist";
+    return "reference";
+  }
+  function sourceBrowser() {
+    const section = field("library");
+    const results = field("leads");
+    const search = field("lead-query");
+    const category = field("lead-filter");
+    const stats = field("lead-stats");
+    let ticket=0, timer;
+    async function showPage(offset) {
+      const version=++ticket;
+      try {
+        const args = new URLSearchParams({q:search.value,kind:category.value,offset});
+        const resp = await api("/api/review-index?" + args);
+        if (version !== ticket) return;
+        const blocked = resp.searches.filter(s=>s.status!=="200").map(s=>s.source+" ("+s.status+")");
+        stats.textContent = number(resp.unique)+" indexed records · "+resp.studies+" paper groups linked · "+
+          resp.audited+" Go projects screened · "+resp.dependencies+" with a matching engine dependency. Review in progress."+
+          (blocked.length ? " Search gaps include "+blocked.join(", ")+"." : "");
+        results.replaceChildren();
+        const head = element("div",undefined,"access-pager");
+        const prev = button("Previous",()=>showPage(offset-12),"text-action");
+        const next = button("Next",()=>showPage(offset+12),"text-action");
+        prev.disabled = offset === 0;
+        next.disabled = offset+12 >= resp.total;
+        head.append(element("strong",resp.total ? (offset+1)+"–"+(offset+resp.items.length)+" of "+number(resp.total) : "No results"),prev,next);
+        results.append(head);
+        for (const row of resp.items) {
+          const item = element("details",undefined,"lead-entry");
+          const title = element("summary");
+          title.append(element("span",row.title),element("small",[row.status,row.year,row.archived && "Archived"].filter(Boolean).join(" · ")));
+          const queries = row.searches.map(i=>resp.searches[i]);
+          item.append(title,element("p",queries.map(s=>s.source+" · "+(s.seed || s.query)+" · page "+(s.page||1)).join(" / ") || "From the curated project registry"),
+            sourceLinks([["Original record",row.url]]));
+          if (row.study) {
+            const links = element("div", undefined, "access-links");
+            for (const id of row.study.methods) {
+              const method = data.methods.find(m => m.id === id);
+              const link = element("a", method.name);
+              link.href = "#access/" + id;
+              link.onclick = () => { section.open = false; };
+              links.append(link);
+            }
+            item.append(element("strong", row.study.kind), element("p", row.study.note), links);
+          }
+          if (row.module_check) {
+            const audit=row.module_check;
+            const label=element("p",audit.assessment+" · "+(audit.revision || "Unknown").slice(0,10));
+            item.append(label);
+            if(audit.dependencies) {
+              for(const d of audit.dependencies) item.append(element("p",d.module+" · "+d.version+(d.indirect?" · indirect":"")));
+              item.append(sourceLinks([["Pinned manifest",row.url+"/blob/"+audit.revision+"/go.mod"]]),
+                element("p","A declared dependency alone cannot verify the running engine or a successful connection."));
+            }
+          }
+          results.append(item);
+        }
+      } catch (reason) { stats.textContent=reason.message; }
+    }
+    section.ontoggle=()=>{ if(section.open) showPage(0); };
+    search.oninput=()=>{clearTimeout(timer); timer=setTimeout(()=>showPage(0),160);};
+    category.onchange=()=>showPage(0);
+    field("library-count").textContent=data.methods.length+" methods · "+data.projects.length+" pinned projects";
+  }
+
   function drawDetail(item) {
     const {method, rows, status} = item;
     const header = element("header", undefined, "access-heading");
@@ -190,10 +354,13 @@ window.LabAccess = (() => {
     title.append(element("h2", method.name), resultBadge(status));
     header.append(label("eyebrow", method.family + " · " + method.id.padStart(2, "0")), title,
       element("p", method.concept));
-    if (["Shadowsocks", "Trojan"].includes(method.name)) {
+    const installed = extensionViews.comparisons?.[method.id];
+    if (installed) {
       const link = element("a", "Compare " + method.name + " in the isolated lab");
       link.href = "#tunnels";
-      header.append(link);
+      header.append(link, element("p", "Installed engine · " + installed.engine + " " + installed.build));
+    } else {
+      header.append(element("p", "Lab coverage · " + levels[coverage(method.id)]));
     }
     const grades = new Set(rows.map(row => row.evidence));
     if (grades.size > 1) {
@@ -235,9 +402,9 @@ window.LabAccess = (() => {
     const links = [...method.sources];
     if (method.test) links.push(method.id === "9" ? data.sources.web : data.sources.ooni);
     if (method.results.some(r => r.sources?.some(([, url]) => url === data.sources.tor[1]))) links.push(data.sources.tor);
-    links.push(["Original review", "/research/iran-results.md"], ["Measurement notes", "/research/iran-samples.md"]);
+    if (+method.id <= 54) links.push(["Original review", "/research/iran-results.md"], ["Measurement notes", "/research/iran-samples.md"]);
     context.append(sourceLinks(links));
-    field("detail").replaceChildren(header, records, context);
+    field("detail").replaceChildren(header, researchCard(method), records, context);
   }
 
   function updateAddress() {
@@ -281,7 +448,7 @@ window.LabAccess = (() => {
       row.dataset.method = method.id;
       const name = element("span");
       const grades = [...new Set(rows.map(r => r.evidence))];
-      name.append(element("strong", method.name), element("small", grades.join(" · ")));
+      name.append(element("strong", method.name), element("small", grades.join(" · ") || "No observations"));
       row.append(label("index", method.id.padStart(2, "0")), name, resultBadge(status));
       list.append(row);
     }
@@ -301,9 +468,14 @@ window.LabAccess = (() => {
     const items = [];
     for (const method of data.methods) {
       if (invalid || (filters.family && method.family !== filters.family)) continue;
-      if (query && !method.name.toLowerCase().includes(query) && Number(query) !== Number(method.id)) continue;
+      if (filters.coverage && coverage(method.id) !== filters.coverage) continue;
+      if (query && ![method.name,...method.aliases,...method.projects].some(x => x.toLowerCase().includes(query))
+          && Number(query) !== Number(method.id)) continue;
       const rows = filterResults(method, filters);
-      if (rows.length) items.push({method, rows, status: summarize(rows)});
+      const unknown = !method.results.length && !filters.from && !filters.through && !filters.condition &&
+        (!filters.evidence || filters.evidence === "Unverified") && (!filters.provider || filters.provider === "all" ||
+          (method.id === "53" && filters.provider === "local"));
+      if (rows.length || unknown) items.push({method, rows, status: summarize(rows) || "unverified"});
     }
     for (const control of field("outcomes").children) {
       const key = control.dataset.outcome;
@@ -322,6 +494,13 @@ window.LabAccess = (() => {
 
   function setup() {
     providerOptions();
+    sourceBrowser();
+    const coverageOptions = [["", "All lab coverage"]];
+    for (const [level, name] of Object.entries(levels)) {
+      const count = data.methods.filter(m => coverage(m.id) === level).length;
+      if (count) coverageOptions.push([level, name + " · " + count]);
+    }
+    optionList(field("coverage"), coverageOptions);
     const families = [...new Set(data.methods.map(m => m.family))];
     optionList(field("family"), [["", "All method families"], ...families.map(f => [f, f])]);
     optionList(field("condition"), [["", "All conditions"], ...Object.entries(data.conditions)]);
@@ -347,7 +526,8 @@ window.LabAccess = (() => {
 
   async function show(key) {
     try {
-      if (!loading) loading = api("/api/access-methods").then(value => { data = value; setup(); });
+      if (!loading) loading = Promise.all([api("/api/access-methods"),api("/api/extensions").catch(()=>({}))])
+        .then(([value,views]) => { data = value; extensionViews=views; setup(); });
       await loading;
       const [id, search] = key.split("?", 2);
       const params = new URLSearchParams(search);

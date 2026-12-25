@@ -1,0 +1,38 @@
+{
+  "id": "41",
+  "name": "Snowflake",
+  "family": "Relay networks",
+  "concept": "A temporary volunteer WebRTC proxy relays between the client and a Tor bridge. Rendezvous and a changing proxy pool are part of the design.",
+  "limits": "Availability depends on multiple components, including a usable WebRTC path. It can change during one disruption event.",
+  "grade": "Measured",
+  "scope": "24 September and 5 October 2022 · mobile and fixed networks. 25 June 2025 · partial recovery.",
+  "note": "September bootstraps included Irancell 18/19, TCI 32/42 and Shatel 23/27. During the October disruption Irancell had 5/5, MCI 0/6 and TCI 27/30. On 25 June 2025 the sample had 0/9 despite substantial estimated use. Stored state and client versions can affect bootstrap.",
+  "sources": [
+    [
+      "Deployment paper",
+      "https://www.usenix.org/system/files/usenixsecurity24-bocovich.pdf#page=11"
+    ]
+  ],
+  "aliases": [
+    "Snowflake"
+  ],
+  "references": [
+    [
+      "Snowflake project",
+      "https://snowflake.torproject.org/"
+    ],
+    [
+      "USENIX Security 2024 paper",
+      "https://www.usenix.org/conference/usenixsecurity24/presentation/bocovich"
+    ],
+    [
+      "Lyrebird source package",
+      "https://packages.debian.org/source/sid/lyrebird"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

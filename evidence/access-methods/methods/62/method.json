@@ -1,0 +1,28 @@
+{
+  "id": "62",
+  "name": "Telex",
+  "aliases": [],
+  "family": "Relay networks",
+  "concept": "An early proposal for network operators to participate in intermediary communication.",
+  "limits": "A compatible path and the involvement of a station need separate evidence.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "Telex · USENIX 2011",
+      "https://www.usenix.org/conference/usenix-security-11/telex-anticensorship-network-infrastructure"
+    ]
+  ],
+  "references": [
+    [
+      "Telex · USENIX 2011",
+      "https://www.usenix.org/conference/usenix-security-11/telex-anticensorship-network-infrastructure"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Network station",
+    "Service"
+  ]
+}

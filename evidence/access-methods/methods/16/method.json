@@ -1,0 +1,38 @@
+{
+  "id": "16",
+  "name": "HTTP CONNECT",
+  "family": "Application proxies",
+  "concept": "The client asks an HTTP proxy to open a tunnel and can use TLS to the destination within it.",
+  "limits": "The client must reach the proxy and the proxy must allow and reach the destination. On a plain HTTP proxy connection, observers can see the tunnel request.",
+  "grade": "Unverified",
+  "scope": "10 January 2023 · Iran discussion, carrier unknown.",
+  "note": "An account describes NaïveProxy in HTTPS mode. Its implementation uses CONNECT, but that report cannot isolate ordinary HTTP CONNECT through a standalone proxy. The date and carrier of independent success remain unknown.",
+  "sources": [
+    [
+      "User account",
+      "https://github.com/net4people/bbs/issues/181#issuecomment-1377413369"
+    ],
+    [
+      "implementation description",
+      "https://github.com/klzgrad/naiveproxy"
+    ]
+  ],
+  "aliases": [
+    "HTTP CONNECT"
+  ],
+  "references": [
+    [
+      "RFC 9110",
+      "https://www.rfc-editor.org/rfc/rfc9110.html#name-connect"
+    ],
+    [
+      "libcurl proxy documentation",
+      "https://github.com/curl/curl/blob/master/docs/libcurl/opts/CURLOPT_PROXY.md"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

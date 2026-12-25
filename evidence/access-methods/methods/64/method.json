@@ -1,0 +1,28 @@
+{
+  "id": "64",
+  "name": "SWEET",
+  "aliases": [],
+  "family": "Content delivery",
+  "concept": "A research system for delayed web retrieval using email as the carrier.",
+  "limits": "A delivery receipt cannot establish that the requested web content was received.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "SWEET publication record",
+      "https://experts.illinois.edu/en/publications/sweet-serving-the-web-by-exploiting-email-tunnels/"
+    ]
+  ],
+  "references": [
+    [
+      "SWEET publication record",
+      "https://experts.illinois.edu/en/publications/sweet-serving-the-web-by-exploiting-email-tunnels/"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

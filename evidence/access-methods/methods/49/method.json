@@ -1,0 +1,34 @@
+{
+  "id": "49",
+  "name": "Publisher mirror",
+  "family": "Alternate links and content delivery",
+  "concept": "Offer another copy of a publication or dataset at an independently reachable endpoint.",
+  "limits": "A copy can lag the original. Interactive features depend on the mirror's own implementation and upstream dependencies.",
+  "grade": "Reported",
+  "scope": "19 December 2023 · BBC News Persian via an RSF mirror, Iranian ISP unspecified.",
+  "note": "RSF reported that the mirror was accessible while the original publication was blocked. This supports availability of a copy. No carrier comparison, independent retrieval log or duration was provided.",
+  "sources": [
+    [
+      "RSF announcement",
+      "https://rsf.org/en/bbc-news-persian-can-be-accessed-again-online-iran-thanks-rsf-mirror-site"
+    ]
+  ],
+  "aliases": [
+    "Publisher mirror"
+  ],
+  "references": [
+    [
+      "rsync source",
+      "https://github.com/RsyncProject/rsync"
+    ],
+    [
+      "nginx source",
+      "https://github.com/nginx/nginx"
+    ]
+  ],
+  "diagram": [
+    "Publisher",
+    "Stored copy",
+    "Verified content"
+  ]
+}

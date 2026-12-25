@@ -189,7 +189,7 @@ def normalize_steps(steps, seconds):
     return normalized
 
 
-def tunnel_steps(tunnel, seconds):
+def tunnel_conditions(tunnel):
     if not isinstance(tunnel, dict) or set(tunnel) != {"client", "condition"}:
         raise ValueError("Choose one tunnel client and a lab condition.")
     client, condition = tunnel["client"], tunnel["condition"]
@@ -204,13 +204,19 @@ def tunnel_steps(tunnel, seconds):
     }
     if not isinstance(condition, str) or condition not in {"all", *choices}:
         raise ValueError("Unknown tunnel condition.")
+    return {key: value for key, value in choices.items() if condition in ("all",key)}
+
+
+def tunnel_steps(tunnel, seconds, subset=None):
+    choices = tunnel_conditions(tunnel)
+    client = tunnel["client"]
     return normalize_steps([
         {"label": title, "rules": [{"id": method, "site": site, "clients": [client]}]}
-        for key, (title, method, site) in choices.items() if condition in ("all", key)
+        for key, (title, method, site) in choices.items() if subset is None or key in subset
     ], seconds)
 
 
-def make_plan(config):
+def make_plan(config, *, subset=None):
     seconds = duration(config.get("seconds", 30))
     steady, auto = config.get("steady", False), config.get("auto", True)
     if not isinstance(steady, bool) or not isinstance(auto, bool):
@@ -222,7 +228,7 @@ def make_plan(config):
     if "tunnel" in config:
         if steady or not auto or set(config) - {"tunnel", "seconds", "auto", "steady"}:
             raise ValueError("Tunnel comparisons use their own automatic stages.")
-        steps = tunnel_steps(tunnel, seconds)
+        steps = tunnel_steps(tunnel, seconds, subset)
         name, scenario, scope = "Tunnel comparison", "tunnel", tunnel["client"]
     elif sequence is not None:
         sequence, steps = make_sequence(sequence, seconds)

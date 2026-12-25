@@ -1,0 +1,9 @@
+{
+  "method":"64",
+  "cases":[
+    {"available":[true,true,true],"delay_ms":[10,80,5],"deadline_ms":100},
+    {"available":[true,false,true],"delay_ms":[10,80,5],"deadline_ms":100},
+    {"available":[true,true,true],"delay_ms":[10,140,5],"deadline_ms":100},
+    {"available":[true,null,true],"delay_ms":[10,0,5],"deadline_ms":100}
+  ]
+}

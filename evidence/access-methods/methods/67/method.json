@@ -1,0 +1,30 @@
+{
+  "id": "67",
+  "name": "Oblivious HTTP",
+  "aliases": [
+    "OHTTP"
+  ],
+  "family": "Application proxies",
+  "concept": "An intermediary protocol that separates a request origin from a service handling protected content.",
+  "limits": "Successful relay contact alone cannot establish delivery. This is a privacy protocol with no implied availability under censorship.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "RFC 9458",
+      "https://www.rfc-editor.org/rfc/rfc9458.html"
+    ]
+  ],
+  "references": [
+    [
+      "RFC 9458",
+      "https://www.rfc-editor.org/rfc/rfc9458.html"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

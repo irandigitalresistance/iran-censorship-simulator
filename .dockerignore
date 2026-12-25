@@ -14,3 +14,13 @@
 !volunteer/networks.json
 **/__pycache__/
 **/*.pyc
+!evidence/access-methods/*.json
+!evidence/access-methods/methods/
+!evidence/access-methods/methods/**/method.json
+!extensions/
+!extensions/**/manifest.json
+!extensions/**/adapter.py
+!extensions/**/panel.html
+!extensions/enabled.json
+!evidence/review/
+!evidence/review/*.json

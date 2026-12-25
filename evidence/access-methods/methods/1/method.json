@@ -1,0 +1,34 @@
+{
+  "id": "1",
+  "name": "Alternate recursive resolver",
+  "family": "DNS resolution",
+  "concept": "Obtain the answer from a different resolver. The transport can remain ordinary DNS.",
+  "limits": "Useful when the original resolver supplies the restriction and the alternate query and reply are reachable. On-path interference can affect ordinary DNS to either resolver.",
+  "grade": "Unverified",
+  "scope": "Mid-March 2025 · Shabakeh Ertebatat Artak Towseeh (AS201295), hosted server in Mashhad.",
+  "note": "For a restricted name, every tested ordinary UDP and TCP resolver path showed interference. Switching the resolver alone did not recover that lookup. A positive outcome on other carriers remains unverified.",
+  "sources": [
+    [
+      "FOCI DNS study §6.2.2 and Appendix D",
+      "https://www.petsymposium.org/foci/2026/foci-2026-0001.pdf#page=6"
+    ]
+  ],
+  "aliases": [
+    "Alternate recursive resolver"
+  ],
+  "references": [
+    [
+      "DNS concepts",
+      "https://www.rfc-editor.org/rfc/rfc1034.html"
+    ],
+    [
+      "OONI DNS tests",
+      "https://ooni.org/support/interpreting-ooni-data/"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

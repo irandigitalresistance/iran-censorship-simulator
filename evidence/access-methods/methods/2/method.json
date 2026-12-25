@@ -1,0 +1,34 @@
+{
+  "id": "2",
+  "name": "DNS over TLS (DoT)",
+  "family": "DNS resolution",
+  "concept": "Exchange DNS messages over an authenticated TLS connection to the resolver.",
+  "limits": "The resolver's network address and the transport remain observable. Resolver reachability, identity verification and a valid answer all matter.",
+  "grade": "Measured",
+  "scope": "29–30 May 2020 · MCI, TCI, Irancell and Shatel. 16 and 24 September 2022 · MCI.",
+  "note": "OONI found 13 of 30 evaluable endpoints usable across all four networks. The other 17 had problems on at least one, often at TLS setup. On MCI the control lookup went from 130/241 to 4/210 as resolver restrictions spread. Blocked-site access remains unverified.",
+  "sources": [
+    [
+      "Four-provider study",
+      "https://ooni.org/post/2020-iran-dot/"
+    ]
+  ],
+  "aliases": [
+    "DNS over TLS (DoT)"
+  ],
+  "references": [
+    [
+      "RFC 7858",
+      "https://www.rfc-editor.org/rfc/rfc7858.html"
+    ],
+    [
+      "Stubby source",
+      "https://github.com/getdnsapi/stubby"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Resolver",
+    "DNS answer"
+  ]
+}

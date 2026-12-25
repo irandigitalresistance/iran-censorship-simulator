@@ -8,6 +8,8 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 COPY --from=xray /usr/local/bin/xray /usr/local/bin/xray
 WORKDIR /app
 COPY lab ./lab
+COPY extensions ./extensions
+COPY evidence/review/*.json ./evidence/review/
 COPY evidence/*.json ./bundled-evidence/
 COPY evidence/access-methods/ ./evidence/access-methods/
 COPY volunteer/__init__.py volunteer/report.py volunteer/networks.py volunteer/networks.json ./volunteer/

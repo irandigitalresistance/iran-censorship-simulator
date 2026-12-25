@@ -1,0 +1,28 @@
+{
+  "id": "65",
+  "name": "FreeWave",
+  "aliases": [],
+  "family": "Experimental transports",
+  "concept": "A study of communication through an audio carrier.",
+  "limits": "Channel availability alone cannot demonstrate application delivery.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "FreeWave paper",
+      "https://dedis.cs.yale.edu/dissent/papers/freewave.pdf"
+    ]
+  ],
+  "references": [
+    [
+      "FreeWave paper",
+      "https://dedis.cs.yale.edu/dissent/papers/freewave.pdf"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

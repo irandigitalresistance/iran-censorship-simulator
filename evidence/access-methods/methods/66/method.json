@@ -1,0 +1,28 @@
+{
+  "id": "66",
+  "name": "Flash proxy",
+  "aliases": [],
+  "family": "Relay networks",
+  "concept": "A design involving short-lived volunteer proxy sessions.",
+  "limits": "An available volunteer, an established session and a delivered response are separate observations.",
+  "grade": "Unverified",
+  "scope": "No matched Iranian measurement in this archive.",
+  "note": "The linked publication or source describes the design. Local results apply only to the recorded experiment.",
+  "sources": [
+    [
+      "Stanford research archive",
+      "https://cs.stanford.edu/people/dabo/pubs/abstracts/flashproxy.html"
+    ]
+  ],
+  "references": [
+    [
+      "Stanford research archive",
+      "https://cs.stanford.edu/people/dabo/pubs/abstracts/flashproxy.html"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}

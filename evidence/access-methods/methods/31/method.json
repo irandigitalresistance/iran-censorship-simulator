@@ -1,0 +1,38 @@
+{
+  "id": "31",
+  "name": "IPsec with IKEv2",
+  "family": "Network tunnels",
+  "concept": "Use IKEv2 to establish security associations and IPsec to protect the resulting IP traffic.",
+  "limits": "Availability depends on both negotiation and the protected data path. A route or protocol restriction can affect either stage.",
+  "grade": "Reported",
+  "scope": "9 October 2026 · single Iranian connection, carrier unknown.",
+  "note": "A user reported successful IKEv2 connections to Windscribe using strongSwan on Linux while other VPN options were unreliable. No independent transaction or provider comparison was available.",
+  "sources": [
+    [
+      "Windscribe issue",
+      "https://github.com/Windscribe/Desktop-App/issues/378"
+    ]
+  ],
+  "aliases": [
+    "IPsec with IKEv2"
+  ],
+  "references": [
+    [
+      "IPsec architecture",
+      "https://www.rfc-editor.org/rfc/rfc4301.html"
+    ],
+    [
+      "IKEv2",
+      "https://www.rfc-editor.org/rfc/rfc7296.html"
+    ],
+    [
+      "strongSwan source",
+      "https://github.com/strongswan/strongswan"
+    ]
+  ],
+  "diagram": [
+    "Client",
+    "Transport or relay",
+    "Service"
+  ]
+}
